@@ -3325,6 +3325,20 @@
         el._timer = setTimeout(() => el.classList.add('hidden'), ms || 3200);
       }
 
+      function decodeHtmlEntities(str) {
+        if (str === null || str === undefined) return '';
+        let s = String(str);
+        if (!s.includes('&')) return s;
+        const ta = document.createElement('textarea');
+        for (let i = 0; i < 2; i++) {
+          ta.innerHTML = s;
+          const decoded = ta.value;
+          if (decoded === s) break;
+          s = decoded;
+        }
+        return s;
+      }
+
       function escapeHtml(str) {
         return String(str === undefined || str === null ? '' : str)
           .replace(/&/g, '&amp;')
@@ -4157,17 +4171,17 @@
           '</div>';
 
         if (book.dedicatoria) {
-          bodyHtml += '<div class="detail-dedication">“' + escapeHtml(book.dedicatoria) + '”</div>';
+          bodyHtml += '<div class="detail-dedication">“' + escapeHtml(decodeHtmlEntities(book.dedicatoria)) + '”</div>';
         }
 
         if (meta.descripcion) {
-          bodyHtml += '<p style="font-family:var(--font-reading);font-size:0.95rem;margin:0.75rem 0 0;color:var(--ink-secondary);">' + escapeHtml(meta.descripcion) + '</p>';
+          bodyHtml += '<p style="font-family:var(--font-reading);font-size:0.95rem;margin:0.75rem 0 0;color:var(--ink-secondary);">' + escapeHtml(decodeHtmlEntities(meta.descripcion)) + '</p>';
         }
 
         const hasMeta = meta.editorial || meta.idioma || meta.isbn || meta.paginas;
         if (hasMeta) {
           bodyHtml += '<div class="meta-grid">';
-          if (meta.editorial) bodyHtml += '<div class="meta-item"><span>Editorial</span>' + escapeHtml(meta.editorial) + '</div>';
+          if (meta.editorial) bodyHtml += '<div class="meta-item"><span>Editorial</span>' + escapeHtml(decodeHtmlEntities(meta.editorial)) + '</div>';
           if (meta.idioma) bodyHtml += '<div class="meta-item"><span>Idioma</span>' + escapeHtml(meta.idioma) + '</div>';
           if (meta.paginas) bodyHtml += '<div class="meta-item"><span>Páginas</span>' + escapeHtml(meta.paginas) + '</div>';
           if (meta.isbn) bodyHtml += '<div class="meta-item"><span>ISBN</span>' + escapeHtml(meta.isbn) + '</div>';
