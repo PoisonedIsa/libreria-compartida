@@ -9,7 +9,7 @@
   <script>(function(){try{if(localStorage.getItem("lectura_compartida_app_theme_v3")==="dark"){document.documentElement.setAttribute("data-app-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#141210");}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
   <style>
@@ -2175,12 +2175,15 @@
       display: flex;
       align-items: stretch;
       gap: 0;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
       border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1px solid var(--border-hairline);
       background: var(--surface-card);
       box-shadow: var(--shadow-paper);
-      min-height: 450px;
+      height: 452px;
     }
 
     .gallery-rail {
@@ -2213,27 +2216,41 @@
     }
 
     .gallery-panels {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
       gap: 1px;
       background: var(--border-hairline);
+      scrollbar-width: none;
+    }
+    .gallery-panels::-webkit-scrollbar {
+      display: none;
     }
 
+    /* Cada libro: por defecto es un lomo vertical estilizado */
     .gallery-panel {
       position: relative;
-      min-height: 430px;
+      width: 98px;
+      flex: 0 0 98px;
+      height: 452px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 1.15rem 0.9rem 1.25rem;
+      padding: 1.1rem 0.5rem 1.2rem;
       text-align: center;
-      background: #1C1916;
+      background: #1B1815;
       color: #F4ECE0;
       cursor: pointer;
-      transition: transform 0.25s ease, filter 0.25s ease;
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), flex-basis 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* El libro activo (en lectura / seleccionado) se despliega de frente en proporción 2:3 */
+    .gallery-panel.is-featured {
+      width: 300px;
+      flex: 0 0 300px;
+      padding: 1.1rem 1rem 1.2rem;
     }
 
     .gallery-panel-bg {
@@ -2242,14 +2259,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.82;
+      object-position: center;
+      opacity: 0.72;
       transition: transform 0.45s ease, opacity 0.3s ease;
       z-index: 0;
     }
 
-    .gallery-panel:hover .gallery-panel-bg {
-      transform: scale(1.045);
+    .gallery-panel.is-featured .gallery-panel-bg {
       opacity: 0.94;
+    }
+
+    .gallery-panel:hover .gallery-panel-bg {
+      opacity: 0.98;
     }
 
     .gallery-panel-vignette {
@@ -2257,12 +2278,23 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(14, 12, 10, 0.72) 0%,
-        rgba(14, 12, 10, 0.16) 35%,
-        rgba(14, 12, 10, 0.35) 62%,
-        rgba(12, 10, 8, 0.92) 100%
+        rgba(14, 12, 10, 0.65) 0%,
+        rgba(14, 12, 10, 0.1) 28%,
+        rgba(14, 12, 10, 0.14) 68%,
+        rgba(12, 10, 8, 0.9) 100%
       );
       z-index: 1;
+      transition: background 0.3s ease;
+    }
+
+    .gallery-panel.is-featured .gallery-panel-vignette {
+      background: linear-gradient(
+        180deg,
+        rgba(14, 12, 10, 0.5) 0%,
+        rgba(14, 12, 10, 0.0) 22%,
+        rgba(14, 12, 10, 0.0) 76%,
+        rgba(12, 10, 8, 0.88) 100%
+      );
     }
 
     .gallery-panel-top,
@@ -2278,8 +2310,8 @@
     .gallery-panel-emblem {
       width: 24px;
       height: 24px;
-      color: rgba(244, 236, 224, 0.86);
-      margin-bottom: 0.35rem;
+      color: rgba(244, 236, 224, 0.9);
+      margin-bottom: 0.32rem;
     }
     .gallery-panel-emblem svg {
       width: 22px;
@@ -2293,40 +2325,57 @@
       display: flex;
       align-items: center;
       gap: 0.3rem;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .gallery-panel.is-featured .gallery-panel-badges {
+      opacity: 1;
     }
 
     .gallery-mini-badge {
-      font-size: 0.66rem;
-      padding: 0.14rem 0.42rem;
+      font-size: 0.65rem;
+      padding: 0.14rem 0.44rem;
       border-radius: 999px;
-      background: rgba(18, 15, 13, 0.72);
-      border: 1px solid rgba(244, 236, 224, 0.22);
+      background: rgba(18, 15, 13, 0.78);
+      border: 1px solid rgba(244, 236, 224, 0.26);
       color: #F4ECE0;
       display: inline-flex;
       align-items: center;
       gap: 0.22rem;
     }
 
+    /* En el lomo ocultamos el título y autor repetidos: solo emblema y número */
+    .gallery-panel-meta {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 0.45rem;
+    }
+    .gallery-panel.is-featured .gallery-panel-meta {
+      display: flex;
+    }
+
     .gallery-panel-title {
       font-family: var(--font-display);
-      font-size: 1.28rem;
+      font-size: 1.2rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      line-height: 1.15;
-      margin: 0 0 0.25rem;
+      line-height: 1.12;
+      margin: 0 0 0.15rem;
       color: #F7F1E6;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
+      white-space: nowrap;
       overflow: hidden;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      text-overflow: ellipsis;
+      max-width: 100%;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     .gallery-panel-author {
-      font-size: 0.74rem;
-      color: rgba(244, 236, 224, 0.72);
-      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      color: rgba(244, 236, 224, 0.78);
+      margin: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -2335,22 +2384,22 @@
 
     .gallery-panel-num {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       letter-spacing: 0.12em;
-      color: rgba(244, 236, 224, 0.88);
-      padding-bottom: 0.22rem;
-      border-bottom: 1px solid rgba(244, 236, 224, 0.45);
+      color: rgba(244, 236, 224, 0.92);
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid rgba(244, 236, 224, 0.48);
       min-width: 28px;
       text-align: center;
     }
 
     .gallery-panel-prog {
-      width: 68%;
+      width: 72%;
       height: 2.5px;
-      background: rgba(244, 236, 224, 0.22);
+      background: rgba(244, 236, 224, 0.24);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 0.5rem;
+      margin-top: 0.48rem;
     }
     .gallery-panel-prog > span {
       display: block;
@@ -2506,12 +2555,28 @@
         gap: 0.2rem;
       }
       .gallery-rail { display: none; }
-      .gallery-panels {
-        grid-template-columns: repeat(2, 1fr);
+      .gallery-shell {
+        width: 100%;
+        height: auto;
       }
-      .gallery-panel {
-        min-height: 295px;
-        padding: 0.85rem 0.65rem 0.95rem;
+      .gallery-panels {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+      }
+      .gallery-panel,
+      .gallery-panel.is-featured {
+        width: auto;
+        flex: none;
+        height: auto;
+        aspect-ratio: 2 / 3;
+        padding: 0.7rem 0.55rem 0.8rem;
+      }
+      .gallery-panel .gallery-panel-badges {
+        opacity: 1;
+      }
+      .gallery-panel .gallery-panel-meta {
+        display: flex;
       }
       .gallery-panel-title { font-size: 1.05rem; }
       .book-color-row {
@@ -2717,10 +2782,14 @@
       </div>
 
       <div class="typo-section">
-        <span class="typo-label">Tipografía</span>
-        <div class="segmented-two">
-          <button type="button" class="seg-btn" data-set-font="serif">Serif editorial</button>
-          <button type="button" class="seg-btn" data-set-font="sans">Sans ligera</button>
+        <span class="typo-label">Tipografía de lectura</span>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.38rem;">
+          <button type="button" class="seg-btn" data-set-font="literata" style="font-family:'Literata',Georgia,serif;">Literata</button>
+          <button type="button" class="seg-btn" data-set-font="newsreader" style="font-family:'Newsreader',Georgia,serif;">Newsreader</button>
+          <button type="button" class="seg-btn" data-set-font="lora" style="font-family:'Lora',Georgia,serif;">Lora</button>
+          <button type="button" class="seg-btn" data-set-font="merriweather" style="font-family:'Merriweather',Georgia,serif;">Merriweather</button>
+          <button type="button" class="seg-btn" data-set-font="baskerville" style="font-family:'Libre Baskerville',Georgia,serif;">Baskerville</button>
+          <button type="button" class="seg-btn" data-set-font="sans" style="font-family:'DM Sans',sans-serif;">DM Sans</button>
         </div>
       </div>
 
@@ -3199,6 +3268,7 @@
         searchQuery: '',
         sortBy: ['recent', 'title', 'author', 'progress'].includes(localStorage.getItem(SORT_KEY)) ? localStorage.getItem(SORT_KEY) : 'recent',
         viewMode: localStorage.getItem(VIEW_MODE_KEY) === 'shelf' ? 'shelf' : 'gallery',
+        featuredGalleryBookId: '',
         appTheme: localStorage.getItem(APP_THEME_KEY) === 'dark' ? 'dark' : 'light',
         extractedCoverHexes: [],
         editingBookColorsBook: null,
@@ -3233,13 +3303,13 @@
           return {
             theme: ['cream', 'sepia', 'dark'].includes(saved.theme) ? saved.theme : (localStorage.getItem('lectura_compartida_app_theme_v3') === 'dark' ? 'dark' : 'cream'),
             flow: ['paginated', 'scrolled'].includes(saved.flow) ? saved.flow : 'paginated',
-            font: ['serif', 'sans'].includes(saved.font) ? saved.font : 'serif',
+            font: ['literata', 'newsreader', 'lora', 'merriweather', 'baskerville', 'sans'].includes(saved.font) ? saved.font : (saved.font === 'serif' ? 'newsreader' : 'literata'),
             fontSize: Math.min(155, Math.max(85, Number(saved.fontSize) || 108)),
             lineHeight: [1.45, 1.68, 1.95].includes(Number(saved.lineHeight)) ? Number(saved.lineHeight) : 1.68,
             margin: [6, 16, 28].includes(Number(saved.margin)) ? Number(saved.margin) : 16
           };
         } catch (e) {
-          return { theme: 'cream', flow: 'paginated', font: 'serif', fontSize: 108, lineHeight: 1.68, margin: 16 };
+          return { theme: 'cream', flow: 'paginated', font: 'literata', fontSize: 108, lineHeight: 1.68, margin: 16 };
         }
       }
 
@@ -3916,14 +3986,25 @@
           return;
         }
 
-        // VISTA 1: GALERÍA NUMERADA (01, 02, 03 — estilo Wilderwick)
+        // VISTA 1: GALERÍA ACORDEÓN (1 portada de frente + demás libros de lomo — estilo Wilderwick)
         if (state.viewMode === 'gallery') {
+          let activeFeatured = state.featuredGalleryBookId;
+          if (!visibleBooks.some((b) => b.book_id === activeFeatured)) {
+            const currentlyReading = visibleBooks.find((b) => {
+              const p = Number(b.my_progress) || 0;
+              return p > 0 && p < 99;
+            });
+            activeFeatured = (currentlyReading || visibleBooks[0]).book_id;
+            state.featuredGalleryBookId = activeFeatured;
+          }
+
           let panelsHtml = '';
           visibleBooks.forEach((book, idx) => {
             const num = String(idx + 1).padStart(2, '0');
             const pct = Number(book.my_progress) || 0;
             const unlocked = Number(book.unlocked_notes_count) || 0;
             const motif = PANEL_MOTIFS[idx % PANEL_MOTIFS.length];
+            const isFeat = book.book_id === activeFeatured;
             const offlineMark = state.offlineBookIds.has(book.book_id)
               ? '<span class="gallery-mini-badge" title="Guardado offline">Offline</span>'
               : '';
@@ -3934,7 +4015,7 @@
               ? '<img class="gallery-panel-bg" src="' + escapeHtml(book.cover_path) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'" />'
               : '';
             panelsHtml +=
-              '<button type="button" class="gallery-panel" data-book-id="' + escapeHtml(book.book_id) + '">' +
+              '<button type="button" class="gallery-panel' + (isFeat ? ' is-featured' : '') + '" data-book-id="' + escapeHtml(book.book_id) + '" title="' + escapeHtml(book.titulo) + '">' +
                 bgImg +
                 '<div class="gallery-panel-vignette" aria-hidden="true"></div>' +
                 '<div class="gallery-panel-top">' +
@@ -3942,8 +4023,10 @@
                   '<div class="gallery-panel-badges">' + notesMark + offlineMark + '</div>' +
                 '</div>' +
                 '<div class="gallery-panel-bottom">' +
-                  '<h3 class="gallery-panel-title">' + escapeHtml(book.titulo) + '</h3>' +
-                  '<p class="gallery-panel-author">' + escapeHtml(book.autor || 'Autor desconocido') + '</p>' +
+                  '<div class="gallery-panel-meta">' +
+                    '<h3 class="gallery-panel-title">' + escapeHtml(book.titulo) + '</h3>' +
+                    '<p class="gallery-panel-author">' + escapeHtml(book.autor || 'Autor desconocido') + '</p>' +
+                  '</div>' +
                   '<span class="gallery-panel-num">' + num + '</span>' +
                   '<div class="gallery-panel-prog"><span style="width:' + Math.min(100, pct) + '%"></span></div>' +
                 '</div>' +
@@ -4280,6 +4363,16 @@
       }
 
       function bindIframeGestures(view) {
+        try {
+          const doc = view && view.document;
+          if (doc && doc.head && !doc.getElementById('lc-reader-fonts')) {
+            const fl = doc.createElement('link');
+            fl.id = 'lc-reader-fonts';
+            fl.rel = 'stylesheet';
+            fl.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap';
+            doc.head.appendChild(fl);
+          }
+        } catch (e) {}
         if (!view || !view.document || view._lcGesturesBound) return;
         view._lcGesturesBound = true;
         let startX = 0;
@@ -4349,9 +4442,28 @@
         syncTypoUI();
         if (!state.rendition) return;
         const palette = READER_THEMES[state.typo.theme] || READER_THEMES.cream;
-        const fontStack = state.typo.font === 'sans'
-          ? '"DM Sans", -apple-system, BlinkMacSystemFont, sans-serif'
-          : '"Newsreader", Georgia, serif';
+        const FONT_STACKS = {
+          literata:     '"Literata", "Bookerly", Georgia, serif',
+          newsreader:   '"Newsreader", Georgia, serif',
+          lora:         '"Lora", Georgia, serif',
+          merriweather: '"Merriweather", Georgia, serif',
+          baskerville:  '"Libre Baskerville", Georgia, serif',
+          sans:         '"DM Sans", -apple-system, BlinkMacSystemFont, sans-serif'
+        };
+        const fontStack = FONT_STACKS[state.typo.font] || FONT_STACKS.literata;
+        try {
+          const contentsList = state.rendition.getContents ? state.rendition.getContents() : [];
+          contentsList.forEach((c) => {
+            const doc = c && c.document;
+            if (doc && doc.head && !doc.getElementById('lc-reader-fonts')) {
+              const link = doc.createElement('link');
+              link.id = 'lc-reader-fonts';
+              link.rel = 'stylesheet';
+              link.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap';
+              doc.head.appendChild(link);
+            }
+          });
+        } catch (e) {}
 
         state.rendition.themes.default({
           body: {
@@ -5794,7 +5906,17 @@
 
       $('bookshelf-container').addEventListener('click', (ev) => {
         const card = ev.target.closest('[data-book-id]');
-        if (card) openBookDetail(card.dataset.bookId);
+        if (!card) return;
+        const bid = card.dataset.bookId;
+        const isDesktopGallery = state.viewMode === 'gallery' && window.innerWidth > 720 && card.classList.contains('gallery-panel');
+        if (isDesktopGallery && !card.classList.contains('is-featured')) {
+          state.featuredGalleryBookId = bid;
+          $('bookshelf-container').querySelectorAll('.gallery-panel').forEach((el) => {
+            el.classList.toggle('is-featured', el.dataset.bookId === bid);
+          });
+          return;
+        }
+        openBookDetail(bid);
       });
 
       // Controles del lector y menú de apariencia móvil
