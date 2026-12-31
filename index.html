@@ -4499,7 +4499,12 @@
           state.offlineBookIds = await listOfflineBookIds();
 
           const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
-          const preferredLib = state.libraries.find((l) => l.library_id === saved.activeLibraryId);
+          const urlParams = new URLSearchParams(window.location.search || '');
+          const deepBookId = (urlParams.get('open_book') || '').trim();
+          const deepNoteId = (urlParams.get('open_note') || '').trim();
+          const deepLibId = (urlParams.get('lib') || '').trim();
+          const deepLib = deepLibId ? state.libraries.find((l) => l.library_id === deepLibId) : null;
+          const preferredLib = deepLib || state.libraries.find((l) => l.library_id === saved.activeLibraryId);
           state.activeLibraryId = preferredLib ? preferredLib.library_id : (state.libraries[0] ? state.libraries[0].library_id : '');
 
           localStorage.setItem(SESSION_KEY, JSON.stringify({
@@ -4511,6 +4516,32 @@
           $('app-view').classList.remove('hidden');
           renderTopbar();
           await loadBooks();
+
+          if (deepBookId) {
+            try {
+              window.history.replaceState({}, '', window.location.pathname);
+            } catch (e) {}
+            const targetBook = (state.books || []).find((b) => String(b.book_id) === deepBookId);
+            if (targetBook) {
+              await openReader(targetBook);
+              if (state.bookData) {
+                const matchedNote = deepNoteId
+                  ? (state.bookData.notes || []).find((n) => String(n.note_id) === deepNoteId)
+                  : null;
+                if (matchedNote) {
+                  openNoteThreadDialog(matchedNote);
+                } else {
+                  const lockedMatch = deepNoteId
+                    ? (state.bookData.locked_stubs || []).find((s) => String(s.note_id) === deepNoteId)
+                    : null;
+                  openNotebookDrawer();
+                  if (lockedMatch) {
+                    showToast('Nota nueva más adelante (se desbloquea al ' + Math.round(Number(lockedMatch.progress_pct) || 0) + '%).');
+                  }
+                }
+              }
+            }
+          }
         } catch (err) {
           if (!silent) {
             $('login-error').textContent = err.message;
@@ -8068,7 +8099,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v2.8.0';
+      const APP_VERSION = 'v2.8.1';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
