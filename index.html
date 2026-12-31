@@ -2232,10 +2232,8 @@
 
     @media (max-width: 680px) {
       .topbar-inner {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
+        flex-direction: column;
+        align-items: stretch;
       }
       .topbar-controls {
         justify-content: space-between;
@@ -3140,29 +3138,15 @@
 
     @media (max-width: 720px) {
       .brand-divider { display: none; }
-      .topbar-inner {
-        padding: calc(0.6rem + env(safe-area-inset-top, 0px)) 0.85rem 0.55rem;
-        gap: 0.5rem;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .brand-wrap {
-        flex: 1 1 auto;
-        min-width: 0;
-      }
+      .topbar-inner { padding: 0.6rem 0.85rem; gap: 0.5rem; }
       .topbar-nav {
         order: 3;
         width: 100%;
         justify-content: flex-start;
         border-top: 1px solid var(--border-hairline);
         padding-top: 0.45rem;
-        gap: 0.25rem;
-        overflow-x: auto;
-        scrollbar-width: none;
+        gap: 0.2rem;
       }
-      .topbar-nav::-webkit-scrollbar { display: none; }
       .gallery-shell {
         max-width: 100%;
         height: 392px;
@@ -3342,7 +3326,7 @@
       <div id="bookshelf-container"></div>
     </main>
     <footer class="app-version-footer" aria-label="Versión de la página web">
-      <span>Lectura Compartida · Web <strong id="app-version-badge">v2.5.0</strong></span>
+      <span>Lectura Compartida · Web <strong id="app-version-badge">v2.5.1</strong></span>
     </footer>
   </div>
 
@@ -7717,7 +7701,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v2.5.0';
+      const APP_VERSION = 'v2.5.1';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
