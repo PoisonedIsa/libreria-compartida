@@ -4114,7 +4114,7 @@
         mainNav: 'books',
         searchQuery: '',
         sortBy: ['recent', 'title', 'author', 'progress'].includes(localStorage.getItem(SORT_KEY)) ? localStorage.getItem(SORT_KEY) : 'recent',
-        viewMode: localStorage.getItem(VIEW_MODE_KEY) === 'shelf' ? 'shelf' : 'gallery',
+        viewMode: 'gallery',
         featuredGalleryBookId: '',
         appTheme: localStorage.getItem(APP_THEME_KEY) === 'dark' ? 'dark' : 'light',
         extractedCoverHexes: [],
@@ -5356,18 +5356,36 @@
 
         // VISTA 1: GALERÍA ACORDEÓN (1 portada de frente + demás libros de lomo — estilo Wilderwick)
         if (state.viewMode === 'gallery' && state.mainNav !== 'shelves') {
+          let lastOpenedId = '';
+          try {
+            if (state.activeLibraryId) {
+              lastOpenedId = localStorage.getItem('lc_last_book_' + state.activeLibraryId) || '';
+            }
+          } catch (e) {}
+
           let activeFeatured = state.featuredGalleryBookId;
           if (!visibleBooks.some((b) => b.book_id === activeFeatured)) {
+            const lastOpenedBook = lastOpenedId ? visibleBooks.find((b) => b.book_id === lastOpenedId) : null;
             const currentlyReading = visibleBooks.find((b) => {
               const p = Number(b.my_progress) || 0;
               return p > 0 && p < 99;
             });
-            activeFeatured = (currentlyReading || visibleBooks[0]).book_id;
+            activeFeatured = (lastOpenedBook || currentlyReading || visibleBooks[0]).book_id;
             state.featuredGalleryBookId = activeFeatured;
           }
 
+          // Mostrar primero el último libro abierto (o el destacado inicial)
+          const orderedGallery = visibleBooks.slice();
+          if (lastOpenedId) {
+            const lIdx = orderedGallery.findIndex((b) => b.book_id === lastOpenedId);
+            if (lIdx > 0) {
+              const [picked] = orderedGallery.splice(lIdx, 1);
+              orderedGallery.unshift(picked);
+            }
+          }
+
           let panelsHtml = '';
-          visibleBooks.forEach((book, idx) => {
+          orderedGallery.forEach((book, idx) => {
             const num = String(idx + 1).padStart(2, '0');
             const pct = Number(book.my_progress) || 0;
             const unlocked = Number(book.unlocked_notes_count) || 0;
@@ -5673,6 +5691,12 @@
         closeAllDropdowns();
         $('app-view').classList.add('hidden');
         state.selectedBook = book;
+        state.featuredGalleryBookId = book.book_id;
+        try {
+          if (state.activeLibraryId) {
+            localStorage.setItem('lc_last_book_' + state.activeLibraryId, String(book.book_id));
+          }
+        } catch (e) {}
         const bdCacheKey = 'lc_bookdata_' + book.book_id + '_' + state.role;
         if (preloadedData) {
           state.bookData = preloadedData;
@@ -8157,7 +8181,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v2.8.2';
+      const APP_VERSION = 'v2.8.3';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
