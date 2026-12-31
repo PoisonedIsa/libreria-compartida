@@ -1507,6 +1507,20 @@
     /* ========================================================================
        TARJETAS ESTILO PAPEL PEGADO (NOTAS Y RESPUESTAS)
        ======================================================================== */
+    .app-version-footer {
+      text-align: center;
+      padding: 1.4rem 1rem 2.2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      opacity: 0.85;
+      user-select: none;
+    }
+    .app-version-footer strong {
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
     .sticky-note-locked {
       background: color-mix(in srgb, var(--paper-card) 86%, var(--paper-bg));
       border: 1.5px dashed var(--border-strong, var(--border));
@@ -3314,6 +3328,9 @@
       </div>
       <div id="bookshelf-container"></div>
     </main>
+    <footer class="app-version-footer" aria-label="Versión de la página web">
+      <span>Lectura Compartida · Web <strong id="app-version-badge">v2.4.0</strong></span>
+    </footer>
   </div>
 
   <!-- ======================================================================
@@ -3777,7 +3794,10 @@
   <dialog id="book-colors-dialog" class="editorial-dialog">
     <div class="dialog-shell">
       <div class="dialog-head">
-        <h2>Colores de este libro</h2>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <button id="btn-back-book-colors" type="button" class="btn btn-ghost btn-sm hidden" title="Volver a la ficha del libro">← Ficha</button>
+          <h2>Colores de este libro</h2>
+        </div>
         <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="book-colors-dialog">Cerrar</button>
       </div>
       <div class="dialog-body">
@@ -5382,7 +5402,7 @@
 
         $('btn-open-book-colors-detail').addEventListener('click', () => {
           $('book-detail-dialog').close();
-          openBookColorsDialog(book);
+          openBookColorsDialog(book, true);
         });
 
         $('btn-detail-read').addEventListener('click', () => {
@@ -6860,10 +6880,14 @@
         }));
       }
 
-      function openBookColorsDialog(book) {
+      function openBookColorsDialog(book, returnToDetail = false) {
         const target = book || (state.bookData && state.bookData.book) || state.selectedBook;
         if (!target) return;
         state.editingBookColorsBook = target;
+        state.bookColorsReturnToDetail = Boolean(returnToDetail);
+        if ($('btn-back-book-colors')) {
+          $('btn-back-book-colors').classList.toggle('hidden', !state.bookColorsReturnToDetail);
+        }
         state.extractedCoverHexes = [];
         $('book-colors-subtitle').textContent = 'Personaliza los colores (#HEX) y significados de “' + target.titulo + '”. Puedes agregar o quitar colores sin afectar notas anteriores.';
         $('cover-swatches-bar').classList.add('hidden');
@@ -6913,6 +6937,10 @@
           }
           $('book-colors-dialog').close();
           showToast(resetToLibrary ? 'El libro vuelve a usar los colores de la biblioteca.' : 'Paleta de colores del libro guardada.');
+          if (state.bookColorsReturnToDetail && target && target.book_id) {
+            state.bookColorsReturnToDetail = false;
+            openBookDetail(target.book_id);
+          }
         } catch (err) {
           showToast(err.message);
         } finally {
@@ -7186,6 +7214,14 @@
 
       $('btn-save-book-colors').addEventListener('click', () => saveBookColors(false));
       $('btn-reset-book-colors').addEventListener('click', () => saveBookColors(true));
+      if ($('btn-back-book-colors')) {
+        $('btn-back-book-colors').addEventListener('click', () => {
+          const target = state.editingBookColorsBook;
+          state.bookColorsReturnToDetail = false;
+          $('book-colors-dialog').close();
+          if (target && target.book_id) openBookDetail(target.book_id);
+        });
+      }
 
       let draggedBookId = null;
       $('bookshelf-container').addEventListener('dragstart', (ev) => {
@@ -7665,6 +7701,9 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
+      const APP_VERSION = 'v2.4.0';
+      if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
+
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
       let oneSignalReady = false;
       let oneSignalInitError = '';
