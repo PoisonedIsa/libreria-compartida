@@ -208,57 +208,331 @@
        ======================================================================== */
     .login-view {
       min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 410px;
-      background: var(--surface-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 2.25rem 2rem;
-      box-shadow: var(--shadow-paper);
       position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(1.25rem, env(safe-area-inset-top)) 1.5rem max(1.25rem, env(safe-area-inset-bottom));
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 25%, #2D231B 0%, #171310 62%, #0E0B09 100%);
+      color: #F5EFE4;
     }
 
-    .login-card::before {
-      content: '';
+    .login-bg-img {
       position: absolute;
-      inset: 7px;
-      border: 1px solid var(--border-hairline);
-      border-radius: 5px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+      pointer-events: none;
+      user-select: none;
+      transform: scale(1.02);
+    }
+
+    .login-bg-img.is-loaded {
+      opacity: 1;
+    }
+
+    .login-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(14, 11, 9, 0.52) 0%, rgba(14, 11, 9, 0.44) 38%, rgba(14, 11, 9, 0.78) 76%, rgba(12, 9, 7, 0.93) 100%);
       pointer-events: none;
     }
 
+    .login-top-spacer {
+      position: relative;
+      z-index: 2;
+      height: 2.2rem;
+    }
+
+    .login-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 400px;
+      margin: auto;
+      padding: 0.5rem 0 1.2rem;
+    }
+
     .login-eyebrow {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--accent-earth);
-      margin: 0 0 0.4rem;
-      text-align: center;
+      letter-spacing: 0.24em;
+      color: rgba(236, 225, 201, 0.78);
+      margin: 0 0 0.5rem;
+      text-align: left;
     }
 
     .login-title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 2.5rem);
-      font-weight: 600;
-      line-height: 1.08;
-      text-align: center;
-      margin: 0 0 0.55rem;
-      color: var(--ink-primary);
+      font-size: clamp(3.3rem, 13vw, 4.9rem);
+      font-weight: 500;
+      line-height: 0.94;
+      letter-spacing: 0.04em;
+      text-align: left;
+      margin: 0 0 0.75rem;
+      color: #F7F1E5;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.42);
     }
 
     .login-subtitle {
       font-family: var(--font-reading);
       font-style: italic;
       font-size: 0.98rem;
+      color: rgba(236, 225, 201, 0.84);
+      text-align: left;
+      margin: 0 0 2.1rem;
+      max-width: 30ch;
+    }
+
+    .login-invite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(207, 169, 111, 0.18);
+      border: 1px solid rgba(207, 169, 111, 0.55);
+      color: #F5E6C8;
+      font-size: 0.78rem;
+      margin-bottom: 1.2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .login-field-line {
+      margin-bottom: 1.25rem;
+    }
+
+    .login-field-line label {
+      display: block;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(236, 225, 201, 0.72);
+      margin-bottom: 0.35rem;
+    }
+
+    .login-pin-line {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(236, 225, 201, 0.55);
+      border-radius: 0;
+      padding: 0.7rem 0.15rem;
+      color: #FAF4E8;
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.36em;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .login-pin-line::placeholder {
+      color: rgba(236, 225, 201, 0.38);
+      letter-spacing: 0.32em;
+    }
+
+    .login-pin-line:focus {
+      border-bottom-color: #CFA96F;
+    }
+
+    .login-view .form-error {
+      color: #F3A6A2;
+      text-align: left;
+      margin: 0.35rem 0 0.9rem;
+    }
+
+    .login-ghost-btn {
+      width: 100%;
+      padding: 0.92rem 1.2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(236, 225, 201, 0.85);
+      background: rgba(20, 16, 13, 0.34);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FAF4E8;
+      font-family: var(--font-ui);
+      font-size: 0.96rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .login-ghost-btn:hover,
+    .login-ghost-btn:focus-visible {
+      background: #ECE1C9;
+      color: #241D17;
+    }
+
+    .login-ghost-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .login-placard {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(236, 225, 201, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .login-placard-meta {
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .login-placard-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: rgba(247, 241, 229, 0.94);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .login-placard-artist {
+      font-size: 0.74rem;
+      color: rgba(236, 225, 201, 0.7);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .login-placard-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .login-placard-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(236, 225, 201, 0.38);
+      background: rgba(18, 14, 11, 0.45);
+      backdrop-filter: blur(6px);
+      color: #F5EFE4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .login-placard-btn:hover {
+      background: rgba(236, 225, 201, 0.2);
+      border-color: rgba(236, 225, 201, 0.78);
+    }
+
+    .artwork-preview-frame {
+      width: 100%;
+      max-height: 290px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #14110E;
+      margin-bottom: 0.9rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .artwork-preview-frame img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .artwork-story {
+      font-family: var(--font-reading);
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      margin: 0.65rem 0 1rem;
+    }
+
+    /* Upload EPUB dialog */
+    .upload-dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-parchment);
+      padding: 1.15rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+      margin-bottom: 1rem;
+    }
+
+    .upload-dropzone:hover {
+      border-color: var(--accent-earth);
+    }
+
+    .upload-preview-row {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      background: var(--surface-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .upload-cover-box {
+      width: 72px;
+      height: 106px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--surface-parchment);
+      border: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
       color: var(--ink-muted);
       text-align: center;
-      margin: 0 0 1.75rem;
+    }
+
+    .upload-cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .upload-status-bar {
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-parchment);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    .btn-danger-subtle {
+      color: #8F2D2D;
+    }
+
+    html[data-app-theme="dark"] .btn-danger-subtle {
+      color: #E5827C;
     }
 
     .field {
@@ -2329,10 +2603,18 @@
 
     .admin-lib-top {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 0.5rem;
-      margin-bottom: 0.4rem;
+      gap: 0.55rem 0.75rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .admin-lib-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
     }
 
     .admin-lib-title {
@@ -3388,19 +3670,25 @@
        VISTA 1: ACCESO CON PIN
        ====================================================================== -->
   <main id="login-view" class="login-view">
-    <button id="btn-login-theme" type="button" class="login-theme-btn" title="Cambiar modo oscuro / claro" aria-label="Cambiar modo oscuro o claro">
+    <img id="login-bg-img" class="login-bg-img" alt="" aria-hidden="true" />
+    <div class="login-scrim" aria-hidden="true"></div>
+    <button id="btn-login-theme" type="button" class="login-theme-btn" title="Cambiar modo oscuro / claro" aria-label="Cambiar modo oscuro o claro" style="z-index:3;background:rgba(18,14,11,0.48);border-color:rgba(236,225,201,0.35);color:#F5EFE4;">
       <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
-    <section class="login-card" aria-labelledby="login-heading">
-      <p class="login-eyebrow">Biblioteca Privada</p>
-      <h1 id="login-heading" class="login-title">In-Folio</h1>
-      <p class="login-subtitle">Introduce tu clave personal para abrir tu estantería.</p>
+    <div class="login-top-spacer"></div>
+    <section class="login-stage" aria-labelledby="login-heading">
+      <p class="login-eyebrow">Archivo de lectura compartida</p>
+      <h1 id="login-heading" class="login-title">IN-FOLIO</h1>
+      <p class="login-subtitle">Tu biblioteca privada, página a página.</p>
+      <div id="login-invite-pill" class="login-invite-pill hidden">
+        <span>Invitación detectada · abriendo tu estantería...</span>
+      </div>
       <form id="login-form" novalidate>
-        <div class="field">
-          <label for="pin-input">PIN de acceso</label>
+        <div class="login-field-line">
+          <label for="pin-input">Código de biblioteca</label>
           <input
             id="pin-input"
-            class="input input-pin"
+            class="login-pin-line"
             type="password"
             inputmode="numeric"
             autocomplete="current-password"
@@ -3410,11 +3698,22 @@
           />
         </div>
         <p id="login-error" class="form-error" role="alert"></p>
-        <button id="login-btn" type="submit" class="btn btn-primary login-submit">
+        <button id="login-btn" type="submit" class="login-ghost-btn">
           Entrar a la biblioteca
         </button>
       </form>
     </section>
+    <footer class="login-placard" aria-label="Obra de arte de fondo">
+      <div id="login-placard-meta" class="login-placard-meta" title="Ver historia de la obra y descargar">
+        <div id="login-placard-title" class="login-placard-title">La joven de la perla</div>
+        <div id="login-placard-artist" class="login-placard-artist">Johannes Vermeer · c. 1665</div>
+      </div>
+      <div class="login-placard-actions">
+        <button id="btn-artwork-info" type="button" class="login-placard-btn" title="Acerca de esta obra y descargar" aria-label="Acerca de esta obra">
+          <svg class="icon-svg" style="width:15px;height:15px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </button>
+      </div>
+    </footer>
   </main>
 
   <!-- ======================================================================
@@ -3452,6 +3751,9 @@
         </nav>
 
         <div class="topbar-actions">
+          <button id="btn-open-upload-book" type="button" class="topbar-icon-btn" title="Subir libro (.epub)" aria-label="Subir libro">
+            <svg class="icon-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
           <button id="btn-toggle-search" type="button" class="topbar-icon-btn" title="Buscar libro o autor" aria-label="Buscar">
             <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
@@ -3523,7 +3825,7 @@
       <div id="bookshelf-container"></div>
     </main>
     <footer class="app-version-footer" aria-label="Versión de la página web">
-      <span>In-Folio · Web <strong id="app-version-badge">v2.9.0</strong></span>
+      <span>In-Folio · Web <strong id="app-version-badge">v2.10.0</strong></span>
     </footer>
   </div>
 
@@ -4018,6 +4320,100 @@
           <p style="margin:0 0 0.65rem;font-size:0.79rem;color:var(--ink-muted);">Borra esta biblioteca, todos sus libros, notas y respuestas de Google Sheets. Los archivos EPUB y portadas en GitHub no se borran.</p>
           <button type="button" class="btn btn-danger-confirm btn-sm" data-del-lib-mode="delete">Eliminar biblioteca definitivamente</button>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ======================================================================
+       DIALOG: FICHA Y DESCARGA DE OBRA DE ARTE (LOGIN)
+       ====================================================================== -->
+  <dialog id="artwork-info-dialog" class="editorial-dialog">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="artwork-dlg-title">Obra de arte</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="artwork-info-dialog">Cerrar</button>
+      </div>
+      <div class="dialog-body">
+        <div class="artwork-preview-frame">
+          <img id="artwork-dlg-img" alt="Vista previa de la obra" />
+        </div>
+        <div id="artwork-dlg-meta" style="font-size:0.82rem;color:var(--ink-muted);letter-spacing:0.02em;"></div>
+        <p id="artwork-dlg-story" class="artwork-story"></p>
+        <div style="display:flex;justify-content:flex-end;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <button id="btn-artwork-dlg-download" type="button" class="btn btn-primary btn-sm">Descargar obra (JPG)</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ======================================================================
+       DIALOG: SUBIR LIBRO .EPUB DESDE EL CELULAR / WEB
+       ====================================================================== -->
+  <dialog id="upload-book-dialog" class="editorial-dialog">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2>Subir libro (.epub)</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="upload-book-dialog">Cerrar</button>
+      </div>
+      <div class="dialog-body">
+        <form id="upload-book-form">
+          <label for="upload-epub-file" class="upload-dropzone" style="display:block;">
+            <strong id="upload-file-label" style="display:block;font-size:0.95rem;margin-bottom:0.2rem;">Toca aquí para elegir un archivo .epub</strong>
+            <span id="upload-file-hint" style="font-size:0.79rem;color:var(--ink-muted);">Leeremos el título, el autor y la portada automáticamente.</span>
+            <input id="upload-epub-file" type="file" accept=".epub,application/epub+zip" class="hidden" />
+          </label>
+
+          <div id="upload-preview-row" class="upload-preview-row hidden">
+            <div id="upload-cover-box" class="upload-cover-box">Sin portada</div>
+            <div style="flex:1;min-width:0;">
+              <div id="upload-parsed-info" style="font-size:0.82rem;color:var(--ink-secondary);margin-bottom:0.45rem;"></div>
+              <label class="btn btn-secondary btn-sm" style="display:inline-flex;cursor:pointer;">
+                <span>Cambiar portada</span>
+                <input id="upload-cover-override" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="upload-book-title">Título</label>
+            <input id="upload-book-title" class="input" type="text" placeholder="Nombre del libro" required />
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="upload-book-author">Autor</label>
+              <input id="upload-book-author" class="input" type="text" placeholder="Autor" required />
+            </div>
+            <div class="field">
+              <label for="upload-book-shelf">Repisa</label>
+              <select id="upload-book-shelf" class="select"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="upload-book-dedication">Dedicatoria (opcional)</label>
+            <textarea id="upload-book-dedication" class="textarea" style="min-height:66px;" placeholder="Ej. Me acordé de ti con esta historia..."></textarea>
+          </div>
+
+          <div id="upload-token-saved-row" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.55rem 0.75rem;border-radius:var(--radius-sm);background:var(--surface-parchment);border:1px solid var(--border-hairline);margin-bottom:0.85rem;font-size:0.8rem;">
+            <span style="color:var(--ink-secondary);">✓ Llave de GitHub guardada en este navegador</span>
+            <button id="btn-change-upload-token" type="button" class="btn btn-ghost btn-sm">Cambiar</button>
+          </div>
+
+          <div id="upload-token-input-wrap" class="field">
+            <label for="upload-gh-token">Llave de GitHub (solo la primera vez)</label>
+            <input id="upload-gh-token" class="input" type="password" placeholder="github_pat_..." autocomplete="off" />
+            <label class="checkbox-row" style="margin-top:0.45rem;font-size:0.8rem;">
+              <input id="upload-remember-token" type="checkbox" checked />
+              <span>Recordar llave en este dispositivo para subir en 1 toque</span>
+            </label>
+          </div>
+
+          <div id="upload-status-bar" class="upload-status-bar hidden"></div>
+
+          <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+            <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="upload-book-dialog">Cancelar</button>
+            <button id="btn-submit-upload-book" type="submit" class="btn btn-primary" disabled>Subir a la biblioteca</button>
+          </div>
+        </form>
       </div>
     </div>
   </dialog>
@@ -4615,6 +5011,7 @@
         $('login-error').textContent = '';
         $('app-view').classList.add('hidden');
         $('login-view').classList.remove('hidden');
+        if (typeof pickRandomArtworkIndex === 'function') applyLoginArtwork(pickRandomArtworkIndex());
       }
 
       function closeAllDropdowns() {
@@ -6897,10 +7294,11 @@
                 '<h4 class="admin-lib-title">' + escapeHtml(lib.nombre) + '</h4>' +
                 '<div style="font-size:0.82rem;color:var(--ink-secondary);">' + (lib.is_private ? (escapeHtml(lib.u1_name) + ' · Solo yo') : (escapeHtml(lib.u1_name) + ' &amp; ' + escapeHtml(lib.u2_name))) + '</div>' +
               '</div>' +
-              '<div style="display:flex;align-items:center;gap:0.4rem;">' +
+              '<div class="admin-lib-actions">' +
                 '<span class="pin-chip" title="' + (lib.is_private ? 'Biblioteca privada' : 'PIN del invitado') + '">' + (lib.is_private ? 'Privada' : escapeHtml(lib.pin_u2 || '—')) + '</span>' +
+                (!lib.is_private && lib.pin_u2 ? '<button type="button" class="btn btn-secondary btn-sm" data-copy-invite-lib="' + escapeHtml(lib.pin_u2) + '">Copiar enlace</button>' : '') +
                 '<button type="button" class="btn btn-ghost btn-sm" data-edit-lib="' + escapeHtml(lib.library_id) + '">Editar</button>' +
-                '<button type="button" class="btn btn-ghost btn-sm" style="color:#8F2D2D;" data-delete-lib="' + escapeHtml(lib.library_id) + '">Eliminar</button>' +
+                '<button type="button" class="btn btn-ghost btn-sm btn-danger-subtle" data-delete-lib="' + escapeHtml(lib.library_id) + '">Eliminar</button>' +
               '</div>' +
             '</div>' +
             '<div style="font-size:0.78rem;color:var(--ink-muted);">Repisas: ' + escapeHtml((lib.estantes || []).join(' · ')) + '</div>' +
@@ -6926,7 +7324,7 @@
             '</div>' +
             '<div style="display:flex;align-items:center;gap:0.4rem;">' +
               '<button type="button" class="btn btn-secondary btn-sm" data-restore-lib="' + escapeHtml(lib.library_id) + '">Restaurar</button>' +
-              '<button type="button" class="btn btn-ghost btn-sm" style="color:#8F2D2D;" data-purge-lib="' + escapeHtml(lib.library_id) + '">Borrar</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm btn-danger-subtle" data-purge-lib="' + escapeHtml(lib.library_id) + '">Borrar</button>' +
             '</div>' +
           '</div>'
         ).join('');
@@ -6955,13 +7353,23 @@
           const ok = window.confirm('¿Seguro que deseas eliminar definitivamente «' + lib.nombre + '» junto con todos sus libros, notas y respuestas en Google Sheets? Esta acción no se puede deshacer.');
           if (!ok) return;
         }
+        const dlg = $('delete-library-dialog');
+        const allBtns = Array.from(dlg.querySelectorAll('button[data-del-lib-mode]'));
+        const activeBtn = dlg.querySelector('button[data-del-lib-mode="' + mode + '"]');
+        const prevHtml = activeBtn ? activeBtn.innerHTML : '';
+        allBtns.forEach((b) => { b.disabled = true; });
+        if (activeBtn) {
+          activeBtn.innerHTML = mode === 'archive'
+            ? '<strong>Archivando biblioteca...</strong><span>Espera un momento mientras guardamos el cambio.</span>'
+            : 'Eliminando...';
+        }
         try {
           await apiPost({
             action: 'delete_library',
             library_id: lib.library_id,
             mode: mode
           });
-          $('delete-library-dialog').close();
+          dlg.close();
           state.deletingLibrary = null;
           const refreshed = await apiGet({ action: 'get_libraries', pin: state.pin });
           state.libraries = refreshed.libraries || [];
@@ -6981,6 +7389,9 @@
           showToast(mode === 'archive' ? 'Biblioteca archivada. Puedes restaurarla cuando quieras.' : 'Biblioteca eliminada definitivamente.');
         } catch (err) {
           showToast(err.message);
+        } finally {
+          allBtns.forEach((b) => { b.disabled = false; });
+          if (activeBtn && prevHtml) activeBtn.innerHTML = prevHtml;
         }
       }
 
@@ -8231,7 +8642,19 @@
         showToast('Valores restaurados. Pulsa "Guardar significados" para aplicar.');
       });
 
-      $('admin-libraries-list').addEventListener('click', (ev) => {
+      $('admin-libraries-list').addEventListener('click', async (ev) => {
+        const copyBtn = ev.target.closest('[data-copy-invite-lib]');
+        if (copyBtn) {
+          const invitePin = copyBtn.dataset.copyInviteLib;
+          const inviteUrl = window.location.origin + window.location.pathname + '?invite=' + encodeURIComponent(invitePin);
+          try {
+            await navigator.clipboard.writeText(inviteUrl);
+            showToast('Enlace de invitación copiado. Envíalo para entrar en 1 toque.');
+          } catch (e) {
+            window.prompt('Copia este enlace de invitación:', inviteUrl);
+          }
+          return;
+        }
         const editBtn = ev.target.closest('[data-edit-lib]');
         if (editBtn) {
           populateAdminEditForm(editBtn.dataset.editLib);
@@ -8326,7 +8749,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v2.9.0';
+      const APP_VERSION = 'v2.10.0';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
@@ -8438,12 +8861,550 @@
         });
       }
 
+      // ======================================================================
+      // FASE 2: GALERÍA ALEATORIA DE OBRAS DE DOMINIO PÚBLICO (LOGIN)
+      // ======================================================================
+      const LOGIN_ARTWORKS = [
+        {
+          slug: 'fragonard-la-lectora.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fragonard,_The_Reader.jpg?width=1080',
+          title: 'La lectora',
+          artist: 'Jean-Honoré Fragonard',
+          year: 'c. 1770',
+          museum: 'National Gallery of Art, Washington D. C.',
+          story: 'Una oda silenciosa al placer de leer a solas: el vestido amarillo azafrán ilumina el encuadre mientras la joven sostiene un pequeño volumen con absoluta serenidad.'
+        },
+        {
+          slug: 'friedrich-caminante-nubes.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg?width=1080',
+          title: 'El caminante sobre el mar de nubes',
+          artist: 'Caspar David Friedrich',
+          year: 'c. 1818',
+          museum: 'Kunsthalle de Hamburgo',
+          story: 'Símbolo del Romanticismo europeo, retrata a un viajero contemplando la inmensidad desde lo alto: una invitación a perderse en mundos nuevos, tal como al abrir un libro.'
+        },
+        {
+          slug: 'vermeer-joven-perla.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Girl_with_a_Pearl_Earring.jpg?width=1080',
+          title: 'La joven de la perla',
+          artist: 'Johannes Vermeer',
+          year: 'c. 1665',
+          museum: 'Mauritshuis, La Haya',
+          story: 'Más que un retrato formal, es un «tronie» o estudio de expresión íntima. La luz lateral sobre el turbante azul y ocre emerge de un fondo oscuro que invita a detenerse en la mirada.'
+        },
+        {
+          slug: 'caravaggio-narciso.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Narcissus-Caravaggio_(1594-96)_edited.jpg?width=1080',
+          title: 'Narciso',
+          artist: 'Caravaggio',
+          year: 'c. 1597–1599',
+          museum: 'Galleria Nazionale d’Arte Antica, Roma',
+          story: 'Envuelto en el tenebrismo característico de Caravaggio, el joven se inclina sobre el agua oscura en un círculo cerrado de luz y reflejo, atrapado por su propia imagen.'
+        },
+        {
+          slug: 'goya-el-aquelarre.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Francisco_de_Goya_y_Lucientes_-_Witches_Sabbath_-_Google_Art_Project.jpg?width=1080',
+          title: 'El aquelarre',
+          artist: 'Francisco de Goya',
+          year: '1798',
+          museum: 'Museo Lázaro Galdiano, Madrid',
+          story: 'Pintado para los duques de Osuna, reúne a un círculo de brujas bajo la luna creciente en torno al gran macho cabrío: una sátira oscura y fascinante sobre la superstición.'
+        },
+        {
+          slug: 'goya-vuelo-de-brujas.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Francisco_de_Goya_-_Vuelo_de_brujas_(1798).jpg?width=1080',
+          title: 'Vuelo de brujas',
+          artist: 'Francisco de Goya',
+          year: '1798',
+          museum: 'Museo Nacional del Prado, Madrid',
+          story: 'De la misma serie de brujería pintada por Goya en 1798, contrasta la oscuridad nocturna con el resplandor teatral de las figuras suspendidas en el aire.'
+        },
+        {
+          slug: 'waterhouse-ofelia.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/John_William_Waterhouse_-_Ophelia_(1894).jpg?width=1080',
+          title: 'Ofelia',
+          artist: 'John William Waterhouse',
+          year: '1894',
+          museum: 'Colección privada',
+          story: 'Inspirada en el personaje de Hamlet de Shakespeare, Waterhouse retrata a Ofelia entre nenúfares y flores silvestres antes de su destino final, en una atmósfera poética y melancólica.'
+        },
+        {
+          slug: 'sargent-madame-x.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Madame_X_(Madame_Pierre_Gautreau),_John_Singer_Sargent,_1884_(unfree_frame_crop).jpg?width=1080',
+          title: 'Retrato de Madame X',
+          artist: 'John Singer Sargent',
+          year: '1884',
+          museum: 'Museo Metropolitano de Arte (Met), Nueva York',
+          story: 'El célebre retrato de Virginie Amélie Avegno Gautreau causó escándalo en el Salón de París por su vestido negro escotado y su porte altivo; hoy es una de las siluetas más icónicas del siglo XIX.'
+        },
+        {
+          slug: 'klimt-el-beso.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg?width=1080',
+          title: 'El beso',
+          artist: 'Gustav Klimt',
+          year: '1907–1908',
+          museum: 'Galería Belvedere, Viena',
+          story: 'Cumbre de la época dorada de Klimt, combina óleo y auténtico pan de oro en un abrazo íntimo rodeado de motivos geométricos y flores al borde de un prado.'
+        }
+      ];
+
+      const LAST_ARTWORK_STORAGE_KEY = 'in_folio_last_artwork_slug_v1';
+      let activeArtworkIndex = 0;
+      let activeArtworkResolvedUrl = '';
+
+      function pickRandomArtworkIndex() {
+        let lastSlug = '';
+        try { lastSlug = localStorage.getItem(LAST_ARTWORK_STORAGE_KEY) || ''; } catch (_) {}
+        const candidates = [];
+        for (let i = 0; i < LOGIN_ARTWORKS.length; i++) {
+          if (LOGIN_ARTWORKS[i].slug !== lastSlug) candidates.push(i);
+        }
+        const pool = candidates.length ? candidates : LOGIN_ARTWORKS.map((_, i) => i);
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function applyLoginArtwork(idx) {
+        activeArtworkIndex = ((idx % LOGIN_ARTWORKS.length) + LOGIN_ARTWORKS.length) % LOGIN_ARTWORKS.length;
+        const art = LOGIN_ARTWORKS[activeArtworkIndex];
+        try { localStorage.setItem(LAST_ARTWORK_STORAGE_KEY, art.slug); } catch (_) {}
+        const bgImg = $('login-bg-img');
+        if ($('login-placard-title')) $('login-placard-title').textContent = art.title;
+        if ($('login-placard-artist')) $('login-placard-artist').textContent = art.artist + ' · ' + art.year;
+        if (!bgImg) return;
+
+        bgImg.classList.remove('is-loaded');
+        const localSrc = './artworks/' + art.slug;
+        const probe = new Image();
+        probe.onload = () => {
+          activeArtworkResolvedUrl = localSrc;
+          bgImg.src = localSrc;
+          bgImg.classList.add('is-loaded');
+        };
+        probe.onerror = () => {
+          const fallbackProbe = new Image();
+          fallbackProbe.onload = () => {
+            activeArtworkResolvedUrl = art.fallbackUrl;
+            bgImg.src = art.fallbackUrl;
+            bgImg.classList.add('is-loaded');
+          };
+          fallbackProbe.src = art.fallbackUrl;
+        };
+        probe.src = localSrc;
+      }
+
+      function openArtworkInfoDialog() {
+        const art = LOGIN_ARTWORKS[activeArtworkIndex];
+        if (!art) return;
+        $('artwork-dlg-title').textContent = art.title;
+        $('artwork-dlg-meta').textContent = art.artist + ' (' + art.year + ') · ' + art.museum + ' · Dominio público';
+        $('artwork-dlg-story').textContent = art.story;
+        $('artwork-dlg-img').src = activeArtworkResolvedUrl || art.fallbackUrl;
+        $('artwork-info-dialog').showModal();
+      }
+
+      async function downloadCurrentArtwork() {
+        const art = LOGIN_ARTWORKS[activeArtworkIndex];
+        if (!art) return;
+        const srcUrl = activeArtworkResolvedUrl || art.fallbackUrl;
+        const btn = $('btn-artwork-dlg-download');
+        const prevText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Preparando descarga...';
+        try {
+          const resp = await fetch(srcUrl);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const blob = await resp.blob();
+          const objUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = objUrl;
+          a.download = art.slug;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(objUrl), 2500);
+          showToast('Obra descargada en tu dispositivo.');
+        } catch (err) {
+          window.open(srcUrl, '_blank', 'noopener');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevText;
+        }
+      }
+
+      if ($('btn-artwork-info')) {
+        $('btn-artwork-info').addEventListener('click', openArtworkInfoDialog);
+      }
+      if ($('login-placard-meta')) {
+        $('login-placard-meta').addEventListener('click', openArtworkInfoDialog);
+      }
+      if ($('btn-artwork-dlg-download')) {
+        $('btn-artwork-dlg-download').addEventListener('click', downloadCurrentArtwork);
+      }
+      applyLoginArtwork(pickRandomArtworkIndex());
+
+      // ======================================================================
+      // FASE 2: SUBIR LIBROS .EPUB DESDE EL CELULAR / WEB (100% CELULAR-A-CELULAR)
+      // ======================================================================
+      const GH_TOKEN_STORAGE_KEY = 'in_folio_gh_token_v1';
+      let uploadState = {
+        file: null,
+        epubArrayBuffer: null,
+        coverBase64: '',
+        coverPreviewUrl: '',
+        metadata: { editorial: '', idioma: '', descripcion: '' }
+      };
+
+      function slugifyBookId(raw) {
+        return String(raw || 'libro')
+          .normalize('NFD').replace(/[̀-ͯ]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 48) || ('libro-' + Date.now().toString(36));
+      }
+
+      function arrayBufferToBase64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        const chunkSize = 0x8000;
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+        }
+        return btoa(binary);
+      }
+
+      function blobToJpegBase64(blob, maxWidth) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+              URL.revokeObjectURL(url);
+              resolve({ dataUrl: dataUrl, base64: dataUrl.split(',')[1] || '' });
+            } catch (err) {
+              URL.revokeObjectURL(url);
+              reject(err);
+            }
+          };
+          img.onerror = (e) => {
+            URL.revokeObjectURL(url);
+            reject(e);
+          };
+          img.src = url;
+        });
+      }
+
+      function setUploadStatus(msg, isError) {
+        const bar = $('upload-status-bar');
+        if (!bar) return;
+        if (!msg) {
+          bar.classList.add('hidden');
+          bar.textContent = '';
+          return;
+        }
+        bar.classList.remove('hidden');
+        bar.style.color = isError ? '#8F2D2D' : 'var(--ink-secondary)';
+        bar.textContent = msg;
+      }
+
+      function syncUploadTokenUi() {
+        const savedToken = localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '';
+        const hasSaved = savedToken.trim().length > 10;
+        const savedRow = $('upload-token-saved-row');
+        const inputWrap = $('upload-token-input-wrap');
+        if (hasSaved) {
+          savedRow.classList.remove('hidden');
+          savedRow.style.display = 'flex';
+          inputWrap.classList.add('hidden');
+          $('upload-gh-token').value = savedToken;
+        } else {
+          savedRow.classList.add('hidden');
+          savedRow.style.display = 'none';
+          inputWrap.classList.remove('hidden');
+          $('upload-gh-token').value = '';
+        }
+      }
+
+      function openUploadBookDialog() {
+        uploadState = {
+          file: null,
+          epubArrayBuffer: null,
+          coverBase64: '',
+          coverPreviewUrl: '',
+          metadata: { editorial: '', idioma: '', descripcion: '' }
+        };
+        $('upload-epub-file').value = '';
+        $('upload-cover-override').value = '';
+        $('upload-file-label').textContent = 'Toca aquí para elegir un archivo .epub';
+        $('upload-file-hint').textContent = 'Leeremos el título, el autor y la portada automáticamente.';
+        $('upload-preview-row').classList.add('hidden');
+        $('upload-cover-box').innerHTML = 'Sin portada';
+        $('upload-book-title').value = '';
+        $('upload-book-author').value = '';
+        $('upload-book-dedication').value = '';
+        $('btn-submit-upload-book').disabled = true;
+        $('btn-submit-upload-book').textContent = 'Subir a la biblioteca';
+        setUploadStatus('');
+
+        const shelves = getAllShelvesForActiveLibrary();
+        $('upload-book-shelf').innerHTML = shelves.map((s) =>
+          '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>'
+        ).join('');
+
+        syncUploadTokenUi();
+        $('upload-book-dialog').showModal();
+      }
+
+      async function handleEpubFileSelected(ev) {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const mb = file.size / (1024 * 1024);
+        $('upload-file-label').textContent = file.name + ' (' + mb.toFixed(1) + ' MB)';
+        if (mb > 22) {
+          setUploadStatus('Este archivo supera los 22 MB y GitHub podría rechazar la subida desde el navegador. Prueba con un EPUB más ligero.', true);
+        } else if (mb > 15) {
+          setUploadStatus('Archivo grande (' + mb.toFixed(1) + ' MB). La subida puede tardar unos segundos extra.');
+        } else {
+          setUploadStatus('Leyendo metadatos y portada del EPUB...');
+        }
+
+        try {
+          const buf = await file.arrayBuffer();
+          uploadState.file = file;
+          uploadState.epubArrayBuffer = buf;
+          uploadState.coverBase64 = '';
+          uploadState.coverPreviewUrl = '';
+          uploadState.metadata = { editorial: '', idioma: '', descripcion: '' };
+
+          const fallbackTitle = file.name.replace(/\.epub$/i, '').replace(/[_-]+/g, ' ').trim();
+          let title = fallbackTitle;
+          let author = 'Autor desconocido';
+
+          if (typeof window.ePub === 'function') {
+            const tempBook = window.ePub(buf.slice(0));
+            try {
+              const meta = await tempBook.loaded.metadata;
+              if (meta) {
+                if (meta.title && String(meta.title).trim()) title = String(meta.title).trim();
+                if (meta.creator && String(meta.creator).trim()) author = String(meta.creator).trim();
+                uploadState.metadata = {
+                  editorial: String(meta.publisher || '').trim(),
+                  idioma: String(meta.language || '').trim(),
+                  descripcion: String(meta.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 2200)
+                };
+              }
+              const coverBlobUrl = await tempBook.coverUrl();
+              if (coverBlobUrl) {
+                const cResp = await fetch(coverBlobUrl);
+                const cBlob = await cResp.blob();
+                const jpg = await blobToJpegBase64(cBlob, 640);
+                uploadState.coverBase64 = jpg.base64;
+                uploadState.coverPreviewUrl = jpg.dataUrl;
+              }
+            } catch (parseErr) {
+              console.warn('EPUB metadata partial:', parseErr);
+            } finally {
+              try { tempBook.destroy(); } catch (e) {}
+            }
+          }
+
+          $('upload-book-title').value = title;
+          $('upload-book-author').value = author;
+          $('upload-preview-row').classList.remove('hidden');
+          if (uploadState.coverPreviewUrl) {
+            $('upload-cover-box').innerHTML = '<img src="' + uploadState.coverPreviewUrl + '" alt="Portada" />';
+            $('upload-parsed-info').textContent = 'Portada y datos detectados automáticamente.';
+          } else {
+            $('upload-cover-box').innerHTML = 'Sin portada';
+            $('upload-parsed-info').textContent = 'No encontramos portada dentro del EPUB, pero puedes elegir una imagen aquí abajo.';
+          }
+          $('btn-submit-upload-book').disabled = false;
+          if (mb <= 15) setUploadStatus('');
+        } catch (err) {
+          setUploadStatus('No se pudo leer el archivo EPUB: ' + (err.message || err), true);
+          $('btn-submit-upload-book').disabled = true;
+        }
+      }
+
+      async function githubPutFileBase64(token, repoPath, base64Content, commitMsg) {
+        const owner = (state.repoConfig && state.repoConfig.owner) || 'PoisonedIsa';
+        const repo = (state.repoConfig && state.repoConfig.repo) || 'libreria-compartida';
+        const branch = (state.repoConfig && state.repoConfig.branch) || 'main';
+        const apiBase = 'https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/contents/' + repoPath;
+        const headers = {
+          'Authorization': 'Bearer ' + token,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        };
+
+        let existingSha = '';
+        try {
+          const checkResp = await fetch(apiBase + '?ref=' + encodeURIComponent(branch), { headers: headers });
+          if (checkResp.ok) {
+            const existing = await checkResp.json();
+            if (existing && existing.sha) existingSha = existing.sha;
+          }
+        } catch (e) {}
+
+        const payload = {
+          message: commitMsg,
+          content: base64Content,
+          branch: branch
+        };
+        if (existingSha) payload.sha = existingSha;
+
+        const putResp = await fetch(apiBase, {
+          method: 'PUT',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+          body: JSON.stringify(payload)
+        });
+        if (!putResp.ok) {
+          let ghErr = 'HTTP ' + putResp.status;
+          try {
+            const j = await putResp.json();
+            if (j && j.message) ghErr = j.message;
+          } catch (e) {}
+          if (putResp.status === 401 || putResp.status === 403) {
+            throw new Error('GitHub rechazó la llave (' + ghErr + '). Verifica que tenga permiso Contents: Read and write.');
+          }
+          throw new Error('Error subiendo a GitHub: ' + ghErr);
+        }
+        return repoPath;
+      }
+
+      async function handleUploadBookSubmit(ev) {
+        ev.preventDefault();
+        if (!uploadState.epubArrayBuffer) {
+          setUploadStatus('Primero elige un archivo .epub.', true);
+          return;
+        }
+        const titulo = $('upload-book-title').value.trim();
+        const autor = $('upload-book-author').value.trim() || 'Autor desconocido';
+        const estante = $('upload-book-shelf').value || 'Leyendo juntos';
+        const dedicatoria = $('upload-book-dedication').value.trim();
+        const token = ($('upload-gh-token').value || localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '').trim();
+
+        if (!titulo) {
+          setUploadStatus('Escribe el título del libro.', true);
+          return;
+        }
+        if (!token) {
+          setUploadStatus('Pega tu llave de GitHub para poder guardar el archivo en tu librería.', true);
+          $('upload-token-input-wrap').classList.remove('hidden');
+          $('upload-gh-token').focus();
+          return;
+        }
+
+        if ($('upload-remember-token').checked) {
+          try { localStorage.setItem(GH_TOKEN_STORAGE_KEY, token); } catch (e) {}
+        }
+
+        const btn = $('btn-submit-upload-book');
+        btn.disabled = true;
+        btn.textContent = 'Subiendo...';
+
+        try {
+          const bookId = slugifyBookId(titulo);
+          const epubPath = 'books/' + bookId + '.epub';
+          const coverPath = uploadState.coverBase64 ? ('covers/' + bookId + '.jpg') : '';
+
+          setUploadStatus('Paso 1/3: Subiendo el archivo EPUB a tu librería...');
+          const epubB64 = arrayBufferToBase64(uploadState.epubArrayBuffer);
+          await githubPutFileBase64(token, epubPath, epubB64, 'Subir ' + titulo + ' desde In-Folio Web');
+
+          if (coverPath) {
+            setUploadStatus('Paso 2/3: Subiendo la portada del libro...');
+            await githubPutFileBase64(token, coverPath, uploadState.coverBase64, 'Portada de ' + titulo);
+          }
+
+          setUploadStatus('Paso 3/3: Registrando el libro en tu estantería...');
+          await apiPost({
+            action: 'register_book',
+            library_id: state.activeLibraryId,
+            book_id: bookId,
+            titulo: titulo,
+            autor: autor,
+            estante: estante,
+            dedicatoria: dedicatoria,
+            epub_path: epubPath,
+            cover_path: coverPath,
+            metadata: uploadState.metadata
+          });
+
+          $('upload-book-dialog').close();
+          await loadBooks();
+          showToast('«' + titulo + '» subido y listo para leer.');
+        } catch (err) {
+          setUploadStatus(err.message || String(err), true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Subir a la biblioteca';
+        }
+      }
+
+      if ($('btn-open-upload-book')) {
+        $('btn-open-upload-book').addEventListener('click', openUploadBookDialog);
+      }
+      if ($('upload-epub-file')) {
+        $('upload-epub-file').addEventListener('change', handleEpubFileSelected);
+      }
+      if ($('upload-cover-override')) {
+        $('upload-cover-override').addEventListener('change', async (ev) => {
+          const f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          try {
+            const jpg = await blobToJpegBase64(f, 640);
+            uploadState.coverBase64 = jpg.base64;
+            uploadState.coverPreviewUrl = jpg.dataUrl;
+            $('upload-cover-box').innerHTML = '<img src="' + jpg.dataUrl + '" alt="Portada" />';
+            $('upload-parsed-info').textContent = 'Portada personalizada lista.';
+          } catch (err) {
+            showToast('No se pudo procesar esa imagen de portada.');
+          }
+        });
+      }
+      if ($('btn-change-upload-token')) {
+        $('btn-change-upload-token').addEventListener('click', () => {
+          localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+          syncUploadTokenUi();
+          $('upload-gh-token').focus();
+        });
+      }
+      if ($('upload-book-form')) {
+        $('upload-book-form').addEventListener('submit', handleUploadBookSubmit);
+      }
+
       window.addEventListener('load', () => refreshLucideIcons());
 
+      // Detectar enlace de invitación (?invite=PIN) o restaurar sesión guardada
       try {
-        const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
-        if (saved && saved.pin) {
-          loginWithPin(saved.pin, true);
+        const bootParams = new URLSearchParams(window.location.search || '');
+        const invitePin = (bootParams.get('invite') || '').replace(/\D+/g, '');
+        if (invitePin.length >= 4 && invitePin.length <= 8) {
+          bootParams.delete('invite');
+          const cleanQs = bootParams.toString();
+          try {
+            window.history.replaceState({}, '', window.location.pathname + (cleanQs ? ('?' + cleanQs) : ''));
+          } catch (e) {}
+          $('pin-input').value = invitePin;
+          if ($('login-invite-pill')) $('login-invite-pill').classList.remove('hidden');
+          loginWithPin(invitePin, false);
+        } else {
+          const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
+          if (saved && saved.pin) {
+            loginWithPin(saved.pin, true);
+          }
         }
       } catch (e) {}
     })();
