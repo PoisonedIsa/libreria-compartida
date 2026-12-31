@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
   <style>
     :root {
       /* Superficies */
@@ -412,9 +413,277 @@
       margin-bottom: 2.5rem;
     }
 
+    .shelf-toggle-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 0.35rem 0.25rem;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: opacity 0.18s ease;
+    }
+    .shelf-toggle-btn:hover {
+      opacity: 0.85;
+    }
+    .shelf-chevron {
+      width: 15px;
+      height: 15px;
+      color: var(--ink-muted);
+      transition: transform 0.22s ease;
+      flex-shrink: 0;
+      margin-right: 0.2rem;
+    }
+    .shelf-section.is-collapsed .shelf-chevron {
+      transform: rotate(-90deg);
+    }
+    .shelf-section.is-collapsed .shelf-stage {
+      display: none;
+    }
+    .shelf-empty-hint {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      padding: 0.9rem 1.2rem 0.2rem;
+      margin: 0;
+    }
+    .book-item[draggable="true"] {
+      cursor: grab;
+    }
+    .book-item.is-dragging {
+      opacity: 0.4;
+      transform: scale(0.96);
+    }
+    .shelf-section.is-drop-target {
+      outline: 2px dashed var(--accent-terracotta, #C86D51);
+      outline-offset: 6px;
+      border-radius: var(--radius-md);
+      background: rgba(200, 109, 81, 0.06);
+    }
+    .detail-move-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 0.7rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .detail-move-select {
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--ink-primary);
+      background: var(--surface-parchment);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 0.22rem 0.48rem;
+      cursor: pointer;
+    }
+    .shelf-dd-row {
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+    }
+    .shelf-dd-row .dropdown-item {
+      flex: 1;
+      min-width: 0;
+    }
+    .shelf-rename-btn {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      margin-right: 0.2rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .shelf-rename-btn:hover {
+      background: rgba(200, 109, 81, 0.12);
+      color: var(--ink-primary);
+    }
+
+    /* Fase 3.2: Historial estilo KOReader */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .history-row {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.95rem;
+      padding: 0.72rem 0.95rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-card);
+      box-shadow: var(--shadow-soft, 0 2px 10px rgba(0,0,0,0.06));
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .history-row:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-terracotta, #C86D51);
+    }
+    .history-thumb {
+      width: 52px;
+      height: 76px;
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--surface-parchment);
+      border: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .history-thumb .book-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .history-thumb .book-cover-fallback {
+      padding: 0.25rem;
+      font-size: 0.55rem;
+    }
+    .history-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+    .history-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .history-author {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .history-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 0.12rem;
+    }
+    .history-shelf-pill {
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--surface-parchment);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
+    }
+    .history-progress-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.3rem;
+      min-width: 96px;
+    }
+    .history-pct {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .history-bar {
+      width: 92px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-parchment);
+      overflow: hidden;
+    }
+    .history-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--accent-terracotta, #C86D51);
+      border-radius: 999px;
+    }
+    @media (max-width: 600px) {
+      .history-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 0.75rem;
+      }
+      .history-thumb {
+        width: 44px;
+        height: 64px;
+      }
+      .history-progress-col {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        min-width: 0;
+        padding-top: 0.25rem;
+        border-top: 1px dashed var(--border-hairline);
+      }
+      .history-bar {
+        flex: 1;
+        max-width: 180px;
+      }
+    }
+
+    /* Fase 3.3: Indicador visual al arrastrar sobre repisa abierta o cerrada */
+    .shelf-drop-banner {
+      display: none;
+      margin: 0.35rem 0.25rem 0.5rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent-terracotta, #C86D51);
+      background: rgba(200, 109, 81, 0.12);
+      border: 1px dashed var(--accent-terracotta, #C86D51);
+      text-align: center;
+    }
+    .shelf-section.is-drop-target .shelf-drop-banner {
+      display: block;
+    }
+    .shelf-section.is-drop-target .shelf-toggle-btn {
+      color: var(--accent-terracotta, #C86D51);
+    }
+
+    /* Fase 4: Íconos Lucide en emblema de lomo/portada */
+    .gallery-panel-emblem svg.lucide {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+    }
+
+    .dropdown-item-new-shelf {
+      color: var(--accent-terracotta, #C86D51);
+      font-weight: 500;
+    }
+
     .shelf-header {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       margin-bottom: 0.9rem;
@@ -3115,9 +3384,9 @@
       </div>
       <form id="edit-book-form" class="dialog-body">
         <div class="field">
-          <label for="edit-book-shelf">Repisa / Estante (elige o escribe uno nuevo)</label>
-          <input id="edit-book-shelf" class="input" type="text" list="shelves-datalist" required />
-          <datalist id="shelves-datalist"></datalist>
+          <label for="edit-book-shelf">Repisa / Estante</label>
+          <select id="edit-book-shelf" class="input" required></select>
+          <p class="field-hint" style="margin:0.3rem 0 0;font-size:0.76rem;color:var(--ink-muted);">Para crear o renombrar repisas, usa el menú «Repisas» arriba.</p>
         </div>
         <div class="field">
           <label for="edit-book-dedication">Dedicatoria</label>
@@ -3840,12 +4109,12 @@
         // Actualizar pestaña activa en barra central
         document.querySelectorAll('[data-main-nav]').forEach((b) => {
           const k = b.dataset.mainNav;
-          const isAct = (k === 'books' && state.mainNav === 'books' && state.shelfFilter === 'all') ||
-                        (k === 'shelves' && state.shelfFilter !== 'all') ||
+          const isAct = (k === 'books' && state.mainNav === 'books') ||
+                        (k === 'shelves' && state.mainNav === 'shelves') ||
                         (k === 'history' && state.mainNav === 'history');
           b.classList.toggle('active', isAct);
         });
-        $('nav-shelves-label').textContent = state.shelfFilter !== 'all' ? state.shelfFilter : 'Repisas';
+        $('nav-shelves-label').textContent = (state.mainNav === 'shelves' && state.shelfFilter !== 'all') ? state.shelfFilter : 'Repisas';
 
         // Icono de vista (Galería vs Estantería)
         const viewBtn = $('btn-toggle-view-mode');
@@ -3945,6 +4214,230 @@
         return base;
       }
 
+
+      // ======================================================================
+      // FASE 4: CATÁLOGO DE SÍMBOLOS LUCIDE POR CATEGORÍAS (PARA LIBROS)
+      // ======================================================================
+      const LUCIDE_SYMBOL_CATEGORIES = [
+        { id: 'fantasia', label: 'Fantasía', icons: ['sparkles', 'crown', 'castle', 'sword', 'wand-2', 'flame', 'shield', 'scroll-text'] },
+        { id: 'romance', label: 'Romance', icons: ['heart', 'flower-2', 'feather', 'mail', 'gem', 'infinity', 'hand-heart', 'ribbon'] },
+        { id: 'misterio', label: 'Misterio', icons: ['eye', 'key-round', 'lock', 'search', 'footprints', 'skull', 'fingerprint', 'compass'] },
+        { id: 'ciencia', label: 'Ciencia', icons: ['atom', 'orbit', 'telescope', 'flask-conical', 'dna', 'cpu', 'rocket', 'magnet'] },
+        { id: 'naturaleza', label: 'Naturaleza', icons: ['leaf', 'trees', 'mountain', 'sprout', 'waves', 'sun', 'wind', 'snowflake'] },
+        { id: 'nocturno', label: 'Nocturno', icons: ['moon', 'star', 'cloud-moon', 'eclipse', 'lamp', 'ghost', 'moon-star', 'bird'] },
+        { id: 'clasicos', label: 'Clásicos', icons: ['book-open', 'library', 'bookmark', 'pen-tool', 'glasses', 'hourglass', 'scale', 'landmark'] },
+        { id: 'objetos', label: 'Objetos', icons: ['clock', 'anchor', 'coffee', 'music', 'palette', 'camera', 'map', 'bell'] }
+      ];
+
+      function renderBookEmblemMarkup(book, fallbackIdx) {
+        const iconName = String((book && book.book_icon) || '').trim().toLowerCase();
+        if (iconName && /^[a-z0-9-]+$/.test(iconName) && window.lucide) {
+          return '<i data-lucide="' + escapeHtml(iconName) + '" class="lc-lucide-icon"></i>';
+        }
+        const motif = PANEL_MOTIFS[(fallbackIdx || 0) % PANEL_MOTIFS.length];
+        return getLogoSvg(motif);
+      }
+
+      function refreshLucideIcons(rootEl) {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          try {
+            window.lucide.createIcons(rootEl ? { root: rootEl } : undefined);
+          } catch (e) {
+            try { window.lucide.createIcons(); } catch (_) {}
+          }
+        }
+      }
+
+      function formatHistoryDate(isoStr) {
+        if (!isoStr) return 'Sin fecha registrada';
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return String(isoStr).slice(0, 16);
+        const now = new Date();
+        const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+        const timeStr = d.toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' });
+        if (sameDay) return 'Hoy · ' + timeStr;
+        const dateStr = d.toLocaleDateString('es-EC', { day: 'numeric', month: 'short', year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric' });
+        return dateStr + ' · ' + timeStr;
+      }
+
+      function getCollapsedShelvesKey(libId) {
+        return 'lc_collapsed_shelves_' + (libId || state.activeLibraryId || 'default');
+      }
+
+      function loadCollapsedShelves(libId) {
+        try {
+          const raw = localStorage.getItem(getCollapsedShelvesKey(libId));
+          const arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveCollapsedShelves(libId, setObj) {
+        try {
+          localStorage.setItem(getCollapsedShelvesKey(libId), JSON.stringify(Array.from(setObj)));
+        } catch (e) {}
+      }
+
+      async function moveBookToShelf(bookId, targetShelf) {
+        if (!state.isAdmin || !bookId || !targetShelf) return;
+        const book = state.books.find((b) => b.book_id === bookId);
+        if (!book) return;
+        const prevShelf = book.estante || 'General';
+        if (prevShelf === targetShelf) return;
+        book.estante = targetShelf;
+        const cSet = loadCollapsedShelves(state.activeLibraryId);
+        if (cSet.has(targetShelf)) {
+          cSet.delete(targetShelf);
+          saveCollapsedShelves(state.activeLibraryId, cSet);
+        }
+        renderShelfFilterPills();
+        renderBookshelf();
+        try {
+          const meta = book.metadata || {};
+          const res = await apiPost({
+            action: 'register_book',
+            pin: state.pin,
+            book_id: book.book_id,
+            library_id: book.library_id || state.activeLibraryId,
+            titulo: book.titulo,
+            autor: book.autor,
+            estante: targetShelf,
+            dedicatoria: book.dedicatoria || '',
+            epub_path: book.epub_path || '',
+            cover_path: book.cover_path || '',
+            book_icon: book.book_icon || '',
+            metadata: {
+              editorial: meta.editorial || '',
+              idioma: meta.idioma || '',
+              isbn: meta.isbn || '',
+              descripcion: meta.descripcion || '',
+              paginas: meta.paginas || ''
+            }
+          });
+          if (!res || !res.ok) {
+            throw new Error((res && res.error) || 'No se pudo mover el libro.');
+          }
+          showToast('Movido a "' + targetShelf + '".');
+        } catch (err) {
+          book.estante = prevShelf;
+          renderShelfFilterPills();
+          renderBookshelf();
+          showToast(err.message || 'Error al mover el libro.');
+        }
+      }
+
+      async function renameShelfQuick(oldName) {
+        const lib = getActiveLibrary();
+        if (!lib || !state.isAdmin || !oldName) return;
+        const raw = window.prompt('Nuevo nombre para la repisa "' + oldName + '":', oldName);
+        if (raw === null) return;
+        const newName = raw.trim();
+        if (!newName || newName === oldName) return;
+        const existing = getAllShelvesForActiveLibrary();
+        if (existing.some((s) => s.toLowerCase() === newName.toLowerCase() && s !== oldName)) {
+          showToast('Ya existe una repisa llamada "' + newName + '".');
+          return;
+        }
+        const nextShelves = existing.map((s) => (s === oldName ? newName : s));
+        try {
+          const res = await apiPost({
+            action: 'update_library',
+            pin: state.pin,
+            library_id: lib.library_id,
+            nombre: lib.nombre,
+            u1_name: lib.u1_name,
+            u2_name: lib.u2_name,
+            is_private: Boolean(lib.is_private),
+            logo_svg: lib.logo_svg || 'libro',
+            estantes: nextShelves
+          });
+          if (!res || !res.ok) {
+            throw new Error((res && res.error) || 'No se pudo renombrar la repisa.');
+          }
+          lib.estantes = nextShelves;
+          const affected = state.books.filter((b) => (b.estante || 'General') === oldName);
+          affected.forEach((b) => { b.estante = newName; });
+          if (affected.length > 0) {
+            await Promise.all(affected.map((book) => {
+              const meta = book.metadata || {};
+              return apiPost({
+                action: 'register_book',
+                pin: state.pin,
+                book_id: book.book_id,
+                library_id: book.library_id || state.activeLibraryId,
+                titulo: book.titulo,
+                autor: book.autor,
+                estante: newName,
+                dedicatoria: book.dedicatoria || '',
+                epub_path: book.epub_path || '',
+                cover_path: book.cover_path || '',
+                metadata: {
+                  editorial: meta.editorial || '',
+                  idioma: meta.idioma || '',
+                  isbn: meta.isbn || '',
+                  descripcion: meta.descripcion || '',
+                  paginas: meta.paginas || ''
+                }
+              }).catch(() => null);
+            }));
+          }
+          const cSet = loadCollapsedShelves(state.activeLibraryId);
+          if (cSet.has(oldName)) {
+            cSet.delete(oldName);
+            cSet.add(newName);
+            saveCollapsedShelves(state.activeLibraryId, cSet);
+          }
+          if (state.shelfFilter === oldName) state.shelfFilter = newName;
+          renderShelfFilterPills();
+          renderBookshelf();
+          showToast('Repisa renombrada a "' + newName + '".');
+        } catch (err) {
+          showToast(err.message || 'Error al renombrar la repisa.');
+        }
+      }
+
+      async function createNewShelfQuick() {
+        const lib = getActiveLibrary();
+        if (!lib || !state.isAdmin) return;
+        const raw = window.prompt('Nombre de la nueva repisa:');
+        if (raw === null) return;
+        const name = raw.trim();
+        if (!name) return;
+        const existing = getAllShelvesForActiveLibrary();
+        if (existing.some((s) => s.toLowerCase() === name.toLowerCase())) {
+          showToast('Ya existe una repisa llamada "' + name + '".');
+          return;
+        }
+        const nextShelves = existing.concat([name]);
+        try {
+          const res = await apiPost({
+            action: 'update_library',
+            pin: state.pin,
+            library_id: lib.library_id,
+            nombre: lib.nombre,
+            u1_name: lib.u1_name,
+            u2_name: lib.u2_name,
+            is_private: Boolean(lib.is_private),
+            logo_svg: lib.logo_svg || 'libro',
+            estantes: nextShelves
+          });
+          if (!res || !res.ok) {
+            throw new Error((res && res.error) || 'No se pudo crear la repisa.');
+          }
+          lib.estantes = nextShelves;
+          state.viewMode = 'shelf';
+          try { localStorage.setItem(VIEW_MODE_KEY, 'shelf'); } catch (e) {}
+          state.shelfFilter = 'all';
+          renderShelfFilterPills();
+          renderBookshelf();
+          showToast('Repisa "' + name + '" creada.');
+        } catch (err) {
+          showToast(err.message || 'Error al crear la repisa.');
+        }
+      }
+
       function renderShelfFilterPills() {
         const dd = $('shelves-dropdown');
         if (!dd) return;
@@ -3959,11 +4452,30 @@
             '<span>Todas las repisas</span><span class="dropdown-item-meta">' + state.books.length + '</span>' +
           '</button><div class="dropdown-divider"></div>';
         shelves.forEach((s) => {
-          html +=
-            '<button type="button" class="dropdown-item' + (state.shelfFilter === s ? ' active' : '') + '" data-shelf="' + escapeHtml(s) + '">' +
-              '<span>' + escapeHtml(s) + '</span><span class="dropdown-item-meta">' + (counts[s] || 0) + '</span>' +
-            '</button>';
+          if (state.isAdmin) {
+            html +=
+              '<div class="shelf-dd-row">' +
+                '<button type="button" class="dropdown-item' + (state.shelfFilter === s ? ' active' : '') + '" data-shelf="' + escapeHtml(s) + '">' +
+                  '<span>' + escapeHtml(s) + '</span><span class="dropdown-item-meta">' + (counts[s] || 0) + '</span>' +
+                '</button>' +
+                '<button type="button" class="shelf-rename-btn" data-rename-shelf="' + escapeHtml(s) + '" title="Renombrar repisa" aria-label="Renombrar ' + escapeHtml(s) + '">' +
+                  '<svg class="icon-svg" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
+                '</button>' +
+              '</div>';
+          } else {
+            html +=
+              '<button type="button" class="dropdown-item' + (state.shelfFilter === s ? ' active' : '') + '" data-shelf="' + escapeHtml(s) + '">' +
+                '<span>' + escapeHtml(s) + '</span><span class="dropdown-item-meta">' + (counts[s] || 0) + '</span>' +
+              '</button>';
+          }
         });
+        if (state.isAdmin) {
+          html +=
+            '<div class="dropdown-divider"></div>' +
+            '<button type="button" class="dropdown-item dropdown-item-new-shelf" data-action="new-shelf">' +
+              '<span>+ Nueva repisa</span>' +
+            '</button>';
+        }
         dd.innerHTML = html;
       }
 
@@ -4012,15 +4524,16 @@
         const viewBar = $('active-view-bar');
         const heading = $('active-view-heading');
         const clearBtn = $('btn-clear-view-filter');
-        const hasFilter = state.shelfFilter !== 'all' || state.mainNav === 'history' || Boolean(state.searchQuery.trim());
+        const hasFilter = state.mainNav === 'shelves' || state.mainNav === 'history' || state.shelfFilter !== 'all' || Boolean(state.searchQuery.trim());
         if (hasFilter) {
           let title = 'Libros';
           if (state.searchQuery.trim()) title = 'Resultados para “' + state.searchQuery.trim() + '”';
           else if (state.mainNav === 'history') title = 'Historial de lectura';
           else if (state.shelfFilter !== 'all') title = state.shelfFilter;
+          else if (state.mainNav === 'shelves') title = 'Todas las repisas';
           heading.innerHTML = escapeHtml(title) + '<span class="active-view-sub">' + visibleBooks.length + (visibleBooks.length === 1 ? ' libro' : ' libros') + '</span>';
           viewBar.classList.remove('hidden');
-          clearBtn.classList.remove('hidden');
+          clearBtn.classList.toggle('hidden', state.mainNav === 'shelves' && state.shelfFilter === 'all' && !state.searchQuery.trim());
         } else {
           viewBar.classList.add('hidden');
         }
@@ -4041,7 +4554,7 @@
           return;
         }
 
-        if (visibleBooks.length === 0) {
+        if (visibleBooks.length === 0 && !(state.mainNav === 'shelves' && state.isAdmin)) {
           container.innerHTML =
             '<div class="empty-state">' +
               '<h3>Sin libros en esta vista</h3>' +
@@ -4050,8 +4563,42 @@
           return;
         }
 
+        // VISTA 0: HISTORIAL ESTILO KOREADER (lista ordenada por última apertura)
+        if (state.mainNav === 'history') {
+          const histBooks = visibleBooks.slice().sort((a, b) =>
+            String(b.ultima_actualizacion || '').localeCompare(String(a.ultima_actualizacion || ''))
+          );
+          let hHtml = '<div class="history-list">';
+          histBooks.forEach((book) => {
+            const pct = Number(book.my_progress) || 0;
+            const unlocked = Number(book.unlocked_notes_count) || 0;
+            const notesLabel = unlocked === 1 ? '1 nota' : (unlocked + ' notas');
+            const dateLabel = formatHistoryDate(book.ultima_actualizacion);
+            hHtml +=
+              '<button type="button" class="history-row" data-book-id="' + escapeHtml(book.book_id) + '">' +
+                '<div class="history-thumb">' + renderCoverMarkup(book) + '</div>' +
+                '<div class="history-main">' +
+                  '<h3 class="history-title">' + escapeHtml(decodeHtmlEntities(book.titulo)) + '</h3>' +
+                  '<p class="history-author">' + escapeHtml(book.autor || 'Autor desconocido') + '</p>' +
+                  '<div class="history-meta-line">' +
+                    '<span class="history-shelf-pill">' + escapeHtml(book.estante || 'General') + '</span>' +
+                    '<span>' + escapeHtml(notesLabel) + '</span>' +
+                    '<span>Última lectura: ' + escapeHtml(dateLabel) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="history-progress-col">' +
+                  '<span class="history-pct">' + pct.toFixed(1) + '%</span>' +
+                  '<div class="history-bar"><span style="width:' + Math.min(100, pct) + '%"></span></div>' +
+                '</div>' +
+              '</button>';
+          });
+          hHtml += '</div>';
+          container.innerHTML = hHtml;
+          return;
+        }
+
         // VISTA 1: GALERÍA ACORDEÓN (1 portada de frente + demás libros de lomo — estilo Wilderwick)
-        if (state.viewMode === 'gallery') {
+        if (state.viewMode === 'gallery' && state.mainNav !== 'shelves') {
           let activeFeatured = state.featuredGalleryBookId;
           if (!visibleBooks.some((b) => b.book_id === activeFeatured)) {
             const currentlyReading = visibleBooks.find((b) => {
@@ -4083,7 +4630,7 @@
                 bgImg +
                 '<div class="gallery-panel-vignette" aria-hidden="true"></div>' +
                 '<div class="gallery-panel-top">' +
-                  '<span class="gallery-panel-emblem" aria-hidden="true">' + getLogoSvg(motif) + '</span>' +
+                  '<span class="gallery-panel-emblem" aria-hidden="true">' + renderBookEmblemMarkup(book, idx) + '</span>' +
                   '<div class="gallery-panel-badges">' + notesMark + offlineMark + '</div>' +
                 '</div>' +
                 '<div class="gallery-panel-spine-title" aria-hidden="true"><span>' + escapeHtml(decodeHtmlEntities(book.titulo)) + '</span></div>' +
@@ -4106,6 +4653,7 @@
               '</div>' +
               '<div class="gallery-panels">' + panelsHtml + '</div>' +
             '</div>';
+          refreshLucideIcons(container);
           return;
         }
 
@@ -4120,12 +4668,19 @@
           groups.get(shelf).push(b);
         });
 
+        const collapsedSet = loadCollapsedShelves(state.activeLibraryId);
         let html = '';
         groups.forEach((booksInShelf, shelfName) => {
-          if (booksInShelf.length === 0) return;
-          html += '<section class="shelf-section">';
-          html += '<div class="shelf-header"><h2 class="shelf-title">' + escapeHtml(shelfName) + '</h2><span class="shelf-count">' + booksInShelf.length + (booksInShelf.length === 1 ? ' libro' : ' libros') + '</span></div>';
-          html += '<div class="shelf-stage"><div class="shelf-books">';
+          if (booksInShelf.length === 0 && (!state.isAdmin || (state.shelfFilter !== 'all' && state.shelfFilter !== shelfName))) return;
+          const isCollapsed = collapsedSet.has(shelfName);
+          html += '<section class="shelf-section' + (isCollapsed ? ' is-collapsed' : '') + '" data-shelf-name="' + escapeHtml(shelfName) + '">';
+          html += '<button type="button" class="shelf-header shelf-toggle-btn" data-toggle-shelf="' + escapeHtml(shelfName) + '" aria-expanded="' + (isCollapsed ? 'false' : 'true') + '">' +
+            '<svg class="shelf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
+            '<h2 class="shelf-title">' + escapeHtml(shelfName) + '</h2>' +
+            '<span class="shelf-count">' + booksInShelf.length + (booksInShelf.length === 1 ? ' libro' : ' libros') + '</span>' +
+          '</button>';
+          html += '<div class="shelf-drop-banner">Soltar aquí para mover a “' + escapeHtml(shelfName) + '”</div>';
+          html += '<div class="shelf-stage">' + (booksInShelf.length === 0 ? '<p class="shelf-empty-hint">Repisa vacía · arrastra aquí un libro o muévelo desde su ficha.</p>' : '') + '<div class="shelf-books">';
           booksInShelf.forEach((book) => {
             const pct = Number(book.my_progress) || 0;
             const unlocked = Number(book.unlocked_notes_count) || 0;
@@ -4136,7 +4691,7 @@
               ? '<span class="offline-badge" title="Guardado offline en este dispositivo"><svg class="icon-svg" style="width:13px;height:13px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>'
               : '';
             html +=
-              '<button type="button" class="book-item" data-book-id="' + escapeHtml(book.book_id) + '">' +
+              '<button type="button" class="book-item" data-book-id="' + escapeHtml(book.book_id) + '"' + (state.isAdmin ? ' draggable="true"' : '') + '>' +
                 '<div class="book-cover-wrap">' + badge + offlineMark + renderCoverMarkup(book) + '</div>' +
                 '<div class="book-caption">' +
                   '<p class="book-title-sm">' + escapeHtml(book.titulo) + '</p>' +
@@ -4215,7 +4770,11 @@
             '<div class="detail-cover-box">' + renderCoverMarkup(book) + '</div>' +
             '<div>' +
               '<p style="margin:0 0 0.25rem;font-family:var(--font-reading);font-style:italic;font-size:1.05rem;color:var(--ink-secondary);">' + escapeHtml(book.autor || 'Autor desconocido') + '</p>' +
-              '<p style="margin:0 0 0.7rem;font-size:0.82rem;color:var(--ink-muted);">Repisa: <strong>' + escapeHtml(book.estante) + '</strong></p>' +
+              (state.isAdmin
+                ? '<div class="detail-move-row"><span>Repisa:</span><select class="detail-move-select" id="detail-move-shelf-select" aria-label="Mover a repisa">' +
+                    getAllShelvesForActiveLibrary().map((s) => '<option value="' + escapeHtml(s) + '"' + (s === (book.estante || 'General') ? ' selected' : '') + '>' + escapeHtml(s) + '</option>').join('') +
+                  '</select></div>'
+                : '<p style="margin:0 0 0.7rem;font-size:0.82rem;color:var(--ink-muted);">Repisa: <strong>' + escapeHtml(book.estante) + '</strong></p>') +
               '<div class="progress-track" style="height:6px;"><div class="progress-fill" style="width:' + Math.min(100, pct) + '%"></div></div>' +
               '<p style="margin:0.35rem 0 0;font-size:0.82rem;color:var(--ink-secondary);">Tu progreso: <strong>' + pct.toFixed(1) + '%</strong> · Notas desbloqueadas: <strong>' + unlocked + '</strong></p>' +
             '</div>' +
@@ -4250,6 +4809,12 @@
         }
 
         $('book-detail-body').innerHTML = bodyHtml;
+        const moveSel = $('detail-move-shelf-select');
+        if (moveSel) {
+          moveSel.addEventListener('change', () => {
+            moveBookToShelf(book.book_id, moveSel.value);
+          });
+        }
 
         const isOffline = state.offlineBookIds.has(book.book_id);
         let footHtml = '<div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-right:auto;">';
@@ -5308,9 +5873,15 @@
       // ======================================================================
       function openEditBookDialog(book) {
         state.selectedBook = book;
-        const shelves = getAllShelvesForActiveLibrary();
-        $('shelves-datalist').innerHTML = shelves.map((s) => '<option value="' + escapeHtml(s) + '"></option>').join('');
-        $('edit-book-shelf').value = book.estante || '';
+        const shelves = getAllShelvesForActiveLibrary().slice();
+        const curShelf = (book.estante || '').trim();
+        if (curShelf && !shelves.includes(curShelf)) {
+          shelves.unshift(curShelf);
+        }
+        $('edit-book-shelf').innerHTML = shelves.map((s) =>
+          '<option value="' + escapeHtml(s) + '"' + (s === curShelf ? ' selected' : '') + '>' + escapeHtml(s) + '</option>'
+        ).join('');
+        if (curShelf) $('edit-book-shelf').value = curShelf;
         $('edit-book-dedication').value = book.dedicatoria || '';
         $('edit-book-dialog').showModal();
       }
@@ -5332,6 +5903,7 @@
             dedicatoria: $('edit-book-dedication').value.trim(),
             epub_path: book.epub_path,
             cover_path: book.cover_path,
+            book_icon: book.book_icon || '',
             metadata: book.metadata || {}
           });
           $('edit-book-dialog').close();
@@ -5781,16 +6353,36 @@
         }
         closeAllDropdowns();
         state.mainNav = nav;
-        if (nav === 'books') state.shelfFilter = 'all';
+        if (nav === 'books') {
+          state.shelfFilter = 'all';
+          state.viewMode = 'gallery';
+          try { localStorage.setItem(VIEW_MODE_KEY, 'gallery'); } catch (e) {}
+        }
         renderTopbar();
         renderBookshelf();
       });
 
       $('shelves-dropdown').addEventListener('click', (ev) => {
+        const renBtn = ev.target.closest('[data-rename-shelf]');
+        if (renBtn) {
+          ev.stopPropagation();
+          const oldName = renBtn.dataset.renameShelf;
+          closeAllDropdowns();
+          renameShelfQuick(oldName);
+          return;
+        }
+        const newBtn = ev.target.closest('[data-action="new-shelf"]');
+        if (newBtn) {
+          closeAllDropdowns();
+          createNewShelfQuick();
+          return;
+        }
         const btn = ev.target.closest('[data-shelf]');
         if (!btn) return;
         state.shelfFilter = btn.dataset.shelf;
-        state.mainNav = 'books';
+        state.mainNav = 'shelves';
+        state.viewMode = 'shelf';
+        try { localStorage.setItem(VIEW_MODE_KEY, 'shelf'); } catch (e) {}
         closeAllDropdowns();
         renderTopbar();
         renderBookshelf();
@@ -5969,7 +6561,71 @@
       $('btn-save-book-colors').addEventListener('click', () => saveBookColors(false));
       $('btn-reset-book-colors').addEventListener('click', () => saveBookColors(true));
 
+      let draggedBookId = null;
+      $('bookshelf-container').addEventListener('dragstart', (ev) => {
+        if (!state.isAdmin) return;
+        const card = ev.target.closest('.book-item[draggable="true"]');
+        if (!card) return;
+        draggedBookId = card.dataset.bookId;
+        card.classList.add('is-dragging');
+        if (ev.dataTransfer) {
+          ev.dataTransfer.effectAllowed = 'move';
+          ev.dataTransfer.setData('text/plain', draggedBookId);
+        }
+      });
+      $('bookshelf-container').addEventListener('dragend', () => {
+        draggedBookId = null;
+        $('bookshelf-container').querySelectorAll('.is-dragging').forEach((el) => el.classList.remove('is-dragging'));
+        $('bookshelf-container').querySelectorAll('.is-drop-target').forEach((el) => el.classList.remove('is-drop-target'));
+      });
+      $('bookshelf-container').addEventListener('dragover', (ev) => {
+        if (!draggedBookId || !state.isAdmin) return;
+        const sec = ev.target.closest('.shelf-section[data-shelf-name]');
+        if (!sec) return;
+        ev.preventDefault();
+        if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'move';
+        $('bookshelf-container').querySelectorAll('.is-drop-target').forEach((el) => {
+          if (el !== sec) el.classList.remove('is-drop-target');
+        });
+        sec.classList.add('is-drop-target');
+      });
+      $('bookshelf-container').addEventListener('dragleave', (ev) => {
+        const sec = ev.target.closest('.shelf-section[data-shelf-name]');
+        if (sec && !sec.contains(ev.relatedTarget)) {
+          sec.classList.remove('is-drop-target');
+        }
+      });
+      $('bookshelf-container').addEventListener('drop', (ev) => {
+        if (!state.isAdmin) return;
+        const sec = ev.target.closest('.shelf-section[data-shelf-name]');
+        if (!sec) return;
+        ev.preventDefault();
+        sec.classList.remove('is-drop-target');
+        const bid = (ev.dataTransfer && ev.dataTransfer.getData('text/plain')) || draggedBookId;
+        const targetShelf = sec.dataset.shelfName;
+        if (bid && targetShelf) {
+          moveBookToShelf(bid, targetShelf);
+        }
+      });
+
       $('bookshelf-container').addEventListener('click', (ev) => {
+        const toggleBtn = ev.target.closest('[data-toggle-shelf]');
+        if (toggleBtn) {
+          const sName = toggleBtn.dataset.toggleShelf;
+          const section = toggleBtn.closest('.shelf-section');
+          const cSet = loadCollapsedShelves(state.activeLibraryId);
+          if (cSet.has(sName)) {
+            cSet.delete(sName);
+            if (section) section.classList.remove('is-collapsed');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            cSet.add(sName);
+            if (section) section.classList.add('is-collapsed');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+          }
+          saveCollapsedShelves(state.activeLibraryId, cSet);
+          return;
+        }
         const card = ev.target.closest('[data-book-id]');
         if (!card) return;
         const bid = card.dataset.bookId;
@@ -6274,6 +6930,8 @@
         if (ev.key === 'ArrowRight') state.rendition && state.rendition.next();
         if (ev.key === 'ArrowLeft') state.rendition && state.rendition.prev();
       });
+
+      window.addEventListener('load', () => refreshLucideIcons());
 
       try {
         const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
