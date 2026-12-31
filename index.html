@@ -4543,6 +4543,232 @@
       display: inline-block;
     }
 
+
+    /* ======================================================================
+       FASE 3.2: PULIDO EDITORIAL — BARRA SUPERIOR EN 1 FILA, HERO COMPACTO,
+                 BARRA INFERIOR DISCRETA Y MÁS OPCIONES DE AVATAR
+       ====================================================================== */
+    .stats-strip {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0.2rem 0.25rem 0.65rem !important;
+      margin-bottom: 0.35rem !important;
+      justify-content: center;
+      font-size: 0.78rem !important;
+      color: var(--ink-muted);
+    }
+
+    .continue-ribbon {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.62rem 0.85rem 0.78rem;
+      margin-bottom: 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .continue-ribbon-cover {
+      width: 38px;
+      height: 54px;
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--surface-parchment);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+
+    .continue-ribbon-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .continue-ribbon-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .continue-ribbon-eyebrow {
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent-earth, #8D5830);
+      margin-bottom: 0.08rem;
+    }
+
+    .continue-ribbon-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+
+    .continue-ribbon-sub {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0.08rem 0 0;
+    }
+
+    .continue-ribbon-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--surface-parchment);
+    }
+
+    .continue-ribbon-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-earth, #8D5830), var(--accent-gold, #CFA96F));
+      transition: width 0.3s ease;
+    }
+
+    @media (max-width: 860px) {
+      .topbar-inner {
+        flex-wrap: nowrap !important;
+        padding: 0.52rem 0.9rem !important;
+        gap: 0.5rem !important;
+      }
+
+      .brand-wrap {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .brand-trigger {
+        max-width: 100%;
+      }
+
+      .brand-text-col {
+        min-width: 0;
+      }
+
+      .brand-title {
+        font-size: 1.02rem !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .brand-meta {
+        font-size: 0.7rem !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .topbar-actions {
+        flex-shrink: 0;
+        gap: 0.2rem !important;
+      }
+
+      .main-shell {
+        padding-top: 0.85rem !important;
+        padding-bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      .app-version-footer {
+        padding-bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      /* Barra inferior discreta y elegante, anclada suavemente al borde inferior */
+      .mobile-bottom-nav {
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        transform: none !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+        padding: 0.35rem 0.5rem calc(0.42rem + env(safe-area-inset-bottom, 0px)) !important;
+        background: color-mix(in srgb, var(--surface-paper) 92%, transparent) !important;
+        border: none !important;
+        border-top: 1px solid var(--border-hairline) !important;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
+      }
+
+      html[data-app-theme="dark"] .mobile-bottom-nav {
+        background: color-mix(in srgb, var(--surface-paper) 94%, transparent) !important;
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35) !important;
+      }
+
+      .mbnav-btn {
+        position: relative;
+        background: transparent !important;
+        border-radius: 10px !important;
+        padding: 0.3rem 0.15rem 0.38rem !important;
+        color: var(--ink-muted) !important;
+        font-size: 0.65rem !important;
+      }
+
+      .mbnav-btn.active {
+        background: transparent !important;
+        color: var(--accent-burgundy) !important;
+        font-weight: 600;
+      }
+
+      html[data-app-theme="dark"] .mbnav-btn.active {
+        color: var(--accent-gold, #CFA96F) !important;
+      }
+
+      .mbnav-btn.active::after {
+        content: '';
+        position: absolute;
+        bottom: 2px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .mbnav-add-btn {
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 50% !important;
+        background: transparent !important;
+        border: 1.5px solid var(--accent-earth, #8D5830) !important;
+        color: var(--accent-earth, #8D5830) !important;
+        box-shadow: none !important;
+      }
+
+      html[data-app-theme="dark"] .mbnav-add-btn {
+        border-color: var(--accent-gold, #CFA96F) !important;
+        color: var(--accent-gold, #CFA96F) !important;
+      }
+
+      .mbnav-add-btn svg {
+        width: 18px !important;
+        height: 18px !important;
+      }
+
+      .mbnav-avatar-ring {
+        width: 21px !important;
+        height: 21px !important;
+        border: 1.5px solid var(--border-strong) !important;
+      }
+
+      .mbnav-btn.active .mbnav-avatar-ring {
+        border-color: currentColor !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -4734,7 +4960,7 @@
       </button>
     </nav>
     <footer class="app-version-footer" aria-label="Versión de la página web">
-      <span>In-Folio · Web <strong id="app-version-badge">v3.0.0</strong></span>
+      <span>In-Folio · Web <strong id="app-version-badge">v3.0.1</strong></span>
     </footer>
   </div>
 
@@ -5263,7 +5489,7 @@
         </div>
 
         <div id="avatar-studio-tabs" class="avatar-studio-tabs" role="tablist">
-          <button type="button" class="avatar-tab-btn is-active" data-av-tab="hair">Cabello (14)</button>
+          <button type="button" class="avatar-tab-btn is-active" data-av-tab="hair">Cabello (20)</button>
           <button type="button" class="avatar-tab-btn" data-av-tab="face">Rostro</button>
           <button type="button" class="avatar-tab-btn" data-av-tab="accessories">Accesorios</button>
           <button type="button" class="avatar-tab-btn" data-av-tab="style">Ropa y tinta</button>
@@ -5296,6 +5522,10 @@
           <div class="field">
             <label>Prenda / cuello</label>
             <div id="avatar-outfit-pills" class="avatar-trait-pills"></div>
+          </div>
+          <div class="field">
+            <label>Fondo / marco editorial</label>
+            <div id="avatar-bg-pills" class="avatar-trait-pills"></div>
           </div>
           <div class="field" style="margin-bottom:0;">
             <label>Papel y tinta del retrato</label>
@@ -9945,7 +10175,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v2.10.0';
+      const APP_VERSION = 'v3.0.1';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
@@ -10647,7 +10877,13 @@
         { id: 'halfup', label: 'Media coleta' },
         { id: 'shortcurls', label: 'Rizado corto' },
         { id: 'longwave', label: 'Largo ondulado' },
-        { id: 'buzz', label: 'Muy corto' }
+        { id: 'buzz', label: 'Muy corto' },
+        { id: 'afro', label: 'Afro esponjoso' },
+        { id: 'curtain', label: 'Flequillo cortina' },
+        { id: 'longstraight', label: 'Largo liso' },
+        { id: 'spacebuns', label: 'Dos moños' },
+        { id: 'pompadour', label: 'Copete retro' },
+        { id: 'mullet', label: 'Mullet suave' }
       ];
       const AVATAR_EYES = [
         { id: 'serene', label: 'Serenos' },
@@ -10675,7 +10911,19 @@
         { id: 'pearls', label: 'Aretes de perla' },
         { id: 'hoops', label: 'Argollas' },
         { id: 'freckles', label: 'Pecas' },
-        { id: 'beret', label: 'Boina francesa' }
+        { id: 'beret', label: 'Boina francesa' },
+        { id: 'headphones', label: 'Auriculares' },
+        { id: 'bow', label: 'Lazo en el pelo' },
+        { id: 'crown', label: 'Corona pequeña' },
+        { id: 'stars', label: 'Aretes estrella' }
+      ];
+      const AVATAR_BACKDROPS = [
+        { id: 'plain', label: 'Liso' },
+        { id: 'arch', label: 'Arco biblioteca' },
+        { id: 'stars', label: 'Estrellas' },
+        { id: 'dots', label: 'Puntos' },
+        { id: 'halo', label: 'Halo solar' },
+        { id: 'frame', label: 'Marco doble' }
       ];
       const AVATAR_OUTFITS = [
         { id: 'tee', label: 'Clásica' },
@@ -10715,6 +10963,7 @@
             mouth: p.mouth || fallback.mouth,
             acc: p.acc || fallback.acc,
             outfit: p.outfit || fallback.outfit,
+            backdrop: p.backdrop || 'plain',
             palette: p.palette || fallback.palette
           };
         } catch (_) {
@@ -10773,6 +11022,24 @@
         } else if (h === 'buzz') {
           backHair = `<path d="M28 44 C28 28 37 22 50 22 C63 22 72 28 72 44 C66 36 34 36 28 44 Z" fill="${ink}"/>`;
           frontHair = '';
+        } else if (h === 'afro') {
+          backHair = `<circle cx="50" cy="40" r="32" fill="${ink}"/><circle cx="24" cy="48" r="14" fill="${ink}"/><circle cx="76" cy="48" r="14" fill="${ink}"/>`;
+          frontHair = `<path d="M29 41 C36 30 64 30 71 41 C62 34 38 34 29 41 Z" fill="${ink}"/>`;
+        } else if (h === 'curtain') {
+          backHair = `<path d="M23 48 C22 24 34 16 50 16 C66 16 78 24 77 48 C73 66 74 78 69 84 L31 84 C26 78 27 66 23 48 Z" fill="${ink}"/>`;
+          frontHair = `<path d="M26 52 C26 30 40 24 49 34 C41 37 33 44 26 52 Z" fill="${ink}"/><path d="M74 52 C74 30 60 24 51 34 C59 37 67 44 74 52 Z" fill="${ink}"/>`;
+        } else if (h === 'longstraight') {
+          backHair = `<path d="M20 44 C20 20 33 14 50 14 C67 14 80 20 80 44 L82 100 L18 100 Z" fill="${ink}"/>`;
+          frontHair = `<path d="M28 41 C34 29 66 29 72 41 C61 34 39 34 28 41 Z" fill="${ink}"/>`;
+        } else if (h === 'spacebuns') {
+          backHair = `<circle cx="24" cy="21" r="11" fill="${ink}"/><circle cx="76" cy="21" r="11" fill="${ink}"/><ellipse cx="50" cy="40" rx="25" ry="22" fill="${ink}"/>`;
+          frontHair = `<path d="M28 42 C35 28 65 28 72 42 C62 34 38 34 28 42 Z" fill="${ink}"/>`;
+        } else if (h === 'pompadour') {
+          backHair = `<path d="M25 46 C23 22 36 10 56 12 C72 14 78 27 75 46 C69 34 60 30 50 30 C39 30 30 35 25 46 Z" fill="${ink}"/>`;
+          frontHair = `<path d="M28 38 C34 22 58 18 71 32 C58 27 42 29 28 38 Z" fill="${ink}"/>`;
+        } else if (h === 'mullet') {
+          backHair = `<path d="M23 46 C22 25 34 17 50 17 C66 17 78 25 77 46 L81 84 L19 84 Z" fill="${ink}"/>`;
+          frontHair = `<path d="M27 40 L34 29 L43 35 L52 27 L61 34 L72 30 L73 41 C61 34 39 34 27 40 Z" fill="${ink}"/>`;
         }
 
         let eyes = '';
@@ -10841,11 +11108,34 @@
           acc = `<circle cx="35" cy="58" r="1" fill="${ink}"/><circle cx="38.5" cy="60" r="1" fill="${ink}"/><circle cx="34" cy="61" r="0.9" fill="${ink}"/><circle cx="65" cy="58" r="1" fill="${ink}"/><circle cx="61.5" cy="60" r="1" fill="${ink}"/><circle cx="66" cy="61" r="0.9" fill="${ink}"/>`;
         } else if (a === 'beret') {
           acc = `<path d="M24 34 C26 17 56 12 77 27 C69 32 38 34 24 34 Z" fill="${ink}" stroke="${paper}" stroke-width="1.2"/><line x1="50" y1="15" x2="52" y2="10" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+        } else if (a === 'headphones') {
+          acc = `<path d="M24 52 C24 22 76 22 76 52" stroke="${ink}" stroke-width="3" fill="none"/><rect x="19" y="47" width="8" height="16" rx="4" fill="${ink}" stroke="${paper}" stroke-width="1.2"/><rect x="73" y="47" width="8" height="16" rx="4" fill="${ink}" stroke="${paper}" stroke-width="1.2"/>`;
+        } else if (a === 'bow') {
+          acc = `<path d="M50 22 L38 15 L40 27 Z M50 22 L62 15 L60 27 Z" fill="${paper}" stroke="${ink}" stroke-width="1.6"/><circle cx="50" cy="22" r="3" fill="${ink}"/>`;
+        } else if (a === 'crown') {
+          acc = `<path d="M36 25 L39 14 L45 20 L50 12 L55 20 L61 14 L64 25 Z" fill="${paper}" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>`;
+        } else if (a === 'stars') {
+          acc = `<path d="M27 59 L28.2 62 L31 62.5 L28.5 64 L29 67 L27 65.2 L25 67 L25.5 64 L23 62.5 L25.8 62 Z" fill="${paper}" stroke="${ink}" stroke-width="1"/><path d="M73 59 L74.2 62 L77 62.5 L74.5 64 L75 67 L73 65.2 L71 67 L71.5 64 L69 62.5 L71.8 62 Z" fill="${paper}" stroke="${ink}" stroke-width="1"/>`;
+        }
+
+        let backdropSvg = '';
+        const bg = c.backdrop || 'plain';
+        if (bg === 'arch') {
+          backdropSvg = `<path d="M12 100 L12 42 C12 18 28 8 50 8 C72 8 88 18 88 42 L88 100" fill="none" stroke="${ink}" stroke-width="1.4" opacity="0.28"/>`;
+        } else if (bg === 'stars') {
+          backdropSvg = `<path d="M16 18 L17.5 22 L21 23 L17.5 24 L16 28 L14.5 24 L11 23 L14.5 22 Z" fill="${ink}" opacity="0.32"/><path d="M84 22 L85.2 25 L88 26 L85.2 27 L84 30 L82.8 27 L80 26 L82.8 25 Z" fill="${ink}" opacity="0.32"/><circle cx="15" cy="68" r="1.5" fill="${ink}" opacity="0.3"/><circle cx="85" cy="64" r="1.5" fill="${ink}" opacity="0.3"/>`;
+        } else if (bg === 'dots') {
+          backdropSvg = `<circle cx="14" cy="16" r="1.6" fill="${ink}" opacity="0.22"/><circle cx="24" cy="12" r="1.2" fill="${ink}" opacity="0.22"/><circle cx="86" cy="16" r="1.6" fill="${ink}" opacity="0.22"/><circle cx="76" cy="12" r="1.2" fill="${ink}" opacity="0.22"/><circle cx="12" cy="78" r="1.4" fill="${ink}" opacity="0.22"/><circle cx="88" cy="78" r="1.4" fill="${ink}" opacity="0.22"/>`;
+        } else if (bg === 'halo') {
+          backdropSvg = `<circle cx="50" cy="48" r="38" fill="none" stroke="${ink}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.32"/>`;
+        } else if (bg === 'frame') {
+          backdropSvg = `<rect x="5" y="5" width="90" height="90" rx="8" fill="none" stroke="${ink}" stroke-width="1.2" opacity="0.28"/><rect x="9" y="9" width="82" height="82" rx="5" fill="none" stroke="${ink}" stroke-width="0.8" opacity="0.22"/>`;
         }
 
         return (
           `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">` +
             `<rect width="100" height="100" fill="${paper}"/>` +
+            backdropSvg +
             backHair +
             outfit +
             `<rect x="43" y="70" width="14" height="12" rx="4" fill="${paper}" stroke="${ink}" stroke-width="1.8"/>` +
@@ -10897,6 +11187,11 @@
         if ($('avatar-outfit-pills')) {
           $('avatar-outfit-pills').innerHTML = AVATAR_OUTFITS.map((o) =>
             '<button type="button" class="avatar-trait-pill' + (draftAvatarCfg.outfit === o.id ? ' is-selected' : '') + '" data-av-outfit="' + o.id + '">' + escapeHtml(o.label) + '</button>'
+          ).join('');
+        }
+        if ($('avatar-bg-pills')) {
+          $('avatar-bg-pills').innerHTML = AVATAR_BACKDROPS.map((b) =>
+            '<button type="button" class="avatar-trait-pill' + ((draftAvatarCfg.backdrop || 'plain') === b.id ? ' is-selected' : '') + '" data-av-bg="' + b.id + '">' + escapeHtml(b.label) + '</button>'
           ).join('');
         }
         if ($('avatar-palette-pills')) {
@@ -11000,21 +11295,23 @@
           return;
         }
         const lib = getActiveLibrary();
-        const myPct = Number(heroBook.my_progress) || 0;
+        const myPct = Math.max(0, Math.min(100, Number(heroBook.my_progress) || 0));
+        const partnerPct = state.role === 'u2' ? (Number(heroBook.progreso_u1) || 0) : (Number(heroBook.progreso_u2) || 0);
+        const partnerName = lib && !lib.is_private ? (state.role === 'u2' ? lib.u1_name : lib.u2_name) : '';
+        const progressText = partnerName
+          ? ('Tú ' + myPct.toFixed(0) + '% · ' + partnerName + ' ' + partnerPct.toFixed(0) + '%')
+          : (myPct.toFixed(0) + '% leído');
         host.classList.remove('hidden');
         host.innerHTML =
-          '<div class="continue-hero">' +
-            '<div class="continue-hero-cover">' + renderCoverMarkup(heroBook) + '</div>' +
-            '<div style="min-width:0;">' +
-              '<div class="continue-hero-eyebrow"><span>✦</span><span>' + (myPct > 0 ? 'Continuar leyendo' : 'Listo para empezar') + '</span></div>' +
-              '<h2 class="continue-hero-title">' + escapeHtml(heroBook.titulo) + '</h2>' +
-              '<p class="continue-hero-author">' + escapeHtml(heroBook.autor || 'Autor desconocido') + '</p>' +
-              renderDualProgressMarkup(heroBook, lib) +
-              '<div class="continue-hero-actions">' +
-                '<button id="btn-hero-resume" type="button" class="btn btn-primary btn-sm">' + (myPct > 0 ? 'Seguir leyendo' : 'Empezar a leer') + '</button>' +
-                '<button id="btn-hero-detail" type="button" class="btn btn-ghost btn-sm">Ver ficha</button>' +
-              '</div>' +
+          '<div class="continue-ribbon">' +
+            '<div class="continue-ribbon-cover" id="btn-hero-detail" style="cursor:pointer;" title="Ver ficha">' + renderCoverMarkup(heroBook) + '</div>' +
+            '<div class="continue-ribbon-info">' +
+              '<div class="continue-ribbon-eyebrow">✦ ' + (myPct > 0 ? 'Continuar leyendo' : 'Siguiente lectura') + '</div>' +
+              '<h2 class="continue-ribbon-title">' + escapeHtml(heroBook.titulo) + '</h2>' +
+              '<p class="continue-ribbon-sub">' + escapeHtml(heroBook.autor || 'Autor desconocido') + ' · ' + escapeHtml(progressText) + '</p>' +
             '</div>' +
+            '<button id="btn-hero-resume" type="button" class="btn btn-primary btn-sm" style="flex-shrink:0;">' + (myPct > 0 ? 'Seguir' : 'Leer') + '</button>' +
+            '<div class="continue-ribbon-bar"><div class="continue-ribbon-bar-fill" style="width:' + myPct + '%"></div></div>' +
           '</div>';
 
         if ($('btn-hero-resume')) {
@@ -11076,6 +11373,8 @@
           if (accBtn) { draftAvatarCfg.acc = accBtn.dataset.avAcc; renderAvatarStudio(); return; }
           const outfitBtn = ev.target.closest('[data-av-outfit]');
           if (outfitBtn) { draftAvatarCfg.outfit = outfitBtn.dataset.avOutfit; renderAvatarStudio(); return; }
+          const bgBtn = ev.target.closest('[data-av-bg]');
+          if (bgBtn) { draftAvatarCfg.backdrop = bgBtn.dataset.avBg; renderAvatarStudio(); return; }
           const avPalBtn = ev.target.closest('[data-av-pal]');
           if (avPalBtn) { draftAvatarCfg.palette = avPalBtn.dataset.avPal; renderAvatarStudio(); return; }
         });
@@ -11089,6 +11388,7 @@
             mouth: pick(AVATAR_MOUTHS),
             acc: pick(AVATAR_ACCESSORIES),
             outfit: pick(AVATAR_OUTFITS),
+            backdrop: pick(AVATAR_BACKDROPS),
             palette: pick(AVATAR_PALETTES)
           };
           renderAvatarStudio();
