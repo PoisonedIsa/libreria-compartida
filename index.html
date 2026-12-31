@@ -6,6 +6,8 @@
   <title>Lectura Compartida — Librería Editorial</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A3232'/%3E%3Cpath d='M16 18h14c3.5 0 6 2.2 6 5.5V47c-1.8-1.6-4.1-2.5-6.8-2.5H16V18z' fill='%23F7F3E9'/%3E%3Cpath d='M48 18H34c-3.5 0-6 2.2-6 5.5V47c1.8-1.6 4.1-2.5 6.8-2.5H48V18z' fill='%23EFE8D8'/%3E%3Cpath d='M32 23v24' stroke='%237A3232' stroke-width='2.2'/%3E%3Cpath d='M39 18v15l3.5-2.6L46 33V18z' fill='%23C6A454'/%3E%3C/svg%3E" />
   <meta name="theme-color" content="#F7F3E9" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>(function(){try{if(localStorage.getItem("lectura_compartida_app_theme_v3")==="dark"){document.documentElement.setAttribute("data-app-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#141210");}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -668,6 +670,56 @@
     }
 
 
+
+
+    /* Fase 7: Barra de control de repisas y flechas de orden */
+    .shelves-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 0.85rem;
+    }
+    .shelf-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .shelf-header-row .shelf-toggle-btn {
+      flex: 1;
+      min-width: 0;
+    }
+    .shelf-order-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      flex-shrink: 0;
+    }
+    .shelf-order-btn {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-parchment);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      font-size: 0.82rem;
+      line-height: 1;
+      transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+    .shelf-order-btn:hover:not(:disabled) {
+      border-color: var(--accent-terracotta, #C86D51);
+      color: var(--accent-terracotta, #C86D51);
+    }
+    .shelf-order-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
 
     /* Fase 6: Series de libros (#1, #2, #3...) */
     .series-form-row {
@@ -3166,6 +3218,12 @@
                 <span id="gear-theme-label">Modo oscuro</span>
               </span>
             </button>
+            <button id="gear-toggle-push" type="button" class="dropdown-item">
+              <span class="dropdown-item-left">
+                <svg class="icon-svg" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span id="gear-push-label">Activar notificaciones</span>
+              </span>
+            </button>
             <button id="gear-refresh-books" type="button" class="dropdown-item">
               <span class="dropdown-item-left">
                 <svg class="icon-svg" style="width:16px;height:16px;" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -4394,6 +4452,7 @@
           renderTopbar();
           renderStatsStrip();
           renderBookshelf();
+          syncOneSignalTags();
         } catch (err) {
           if (state.activeLibraryId !== targetLibId) return;
           if (!cached) {
@@ -4611,6 +4670,45 @@
           renderShelfFilterPills();
           renderBookshelf();
           showToast(err.message || 'Error al mover el libro.');
+        }
+      }
+
+      async function reorderShelfQuick(shelfName, delta) {
+        const lib = getActiveLibrary();
+        if (!lib || !state.isAdmin || !shelfName) return;
+        const shelves = getAllShelvesForActiveLibrary().slice();
+        const idx = shelves.indexOf(shelfName);
+        const targetIdx = idx + delta;
+        if (idx === -1 || targetIdx < 0 || targetIdx >= shelves.length) return;
+        const tmp = shelves[idx];
+        shelves[idx] = shelves[targetIdx];
+        shelves[targetIdx] = tmp;
+
+        const prevOrder = Array.isArray(lib.estantes) ? lib.estantes.slice() : shelves.slice();
+        lib.estantes = shelves;
+        renderShelfFilterPills();
+        renderBookshelf();
+        try {
+          const res = await apiPost({
+            action: 'update_library',
+            pin: state.pin,
+            library_id: lib.library_id,
+            nombre: lib.nombre,
+            u1_name: lib.u1_name,
+            u2_name: lib.u2_name,
+            is_private: Boolean(lib.is_private),
+            logo_svg: lib.logo_svg || 'libro',
+            estantes: shelves
+          });
+          if (!res || !res.ok) {
+            throw new Error((res && res.error) || 'No se pudo guardar el orden.');
+          }
+          showToast('Orden de repisas actualizado.');
+        } catch (err) {
+          lib.estantes = prevOrder;
+          renderShelfFilterPills();
+          renderBookshelf();
+          showToast(err.message || 'Error al reordenar repisas.');
         }
       }
 
@@ -5034,16 +5132,39 @@
         });
 
         const collapsedSet = loadCollapsedShelves(state.activeLibraryId);
-        let html = '';
+        const visibleShelfEntries = [];
         groups.forEach((booksInShelf, shelfName) => {
           if (booksInShelf.length === 0 && (!state.isAdmin || (state.shelfFilter !== 'all' && state.shelfFilter !== shelfName))) return;
+          visibleShelfEntries.push([shelfName, booksInShelf]);
+        });
+
+        let html = '';
+        if (visibleShelfEntries.length > 0) {
+          html += '<div class="shelves-toolbar">' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-shelves-action="expand-all">Expandir todo</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-shelves-action="collapse-all">Colapsar todo</button>' +
+            (state.isAdmin ? '<button type="button" class="btn btn-secondary btn-sm" data-shelves-action="new-shelf">+ Nueva repisa</button>' : '') +
+          '</div>';
+        }
+
+        const canReorder = state.isAdmin && state.shelfFilter === 'all' && visibleShelfEntries.length > 1;
+        visibleShelfEntries.forEach(([shelfName, booksInShelf], sIdx) => {
           const isCollapsed = collapsedSet.has(shelfName);
           html += '<section class="shelf-section' + (isCollapsed ? ' is-collapsed' : '') + '" data-shelf-name="' + escapeHtml(shelfName) + '">';
-          html += '<button type="button" class="shelf-header shelf-toggle-btn" data-toggle-shelf="' + escapeHtml(shelfName) + '" aria-expanded="' + (isCollapsed ? 'false' : 'true') + '">' +
-            '<svg class="shelf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
-            '<h2 class="shelf-title">' + escapeHtml(shelfName) + '</h2>' +
-            '<span class="shelf-count">' + booksInShelf.length + (booksInShelf.length === 1 ? ' libro' : ' libros') + '</span>' +
-          '</button>';
+          const orderBtns = canReorder
+            ? '<div class="shelf-order-controls">' +
+                '<button type="button" class="shelf-order-btn" data-move-shelf-up="' + escapeHtml(shelfName) + '" title="Subir repisa" aria-label="Subir ' + escapeHtml(shelfName) + '"' + (sIdx === 0 ? ' disabled' : '') + '>↑</button>' +
+                '<button type="button" class="shelf-order-btn" data-move-shelf-down="' + escapeHtml(shelfName) + '" title="Bajar repisa" aria-label="Bajar ' + escapeHtml(shelfName) + '"' + (sIdx === visibleShelfEntries.length - 1 ? ' disabled' : '') + '>↓</button>' +
+              '</div>'
+            : '';
+          html += '<div class="shelf-header-row">' +
+            '<button type="button" class="shelf-header shelf-toggle-btn" data-toggle-shelf="' + escapeHtml(shelfName) + '" aria-expanded="' + (isCollapsed ? 'false' : 'true') + '">' +
+              '<svg class="shelf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
+              '<h2 class="shelf-title">' + escapeHtml(shelfName) + '</h2>' +
+              '<span class="shelf-count">' + booksInShelf.length + (booksInShelf.length === 1 ? ' libro' : ' libros') + '</span>' +
+            '</button>' +
+            orderBtns +
+          '</div>';
           html += '<div class="shelf-drop-banner">Soltar aquí para mover a “' + escapeHtml(shelfName) + '”</div>';
           html += '<div class="shelf-stage">' + (booksInShelf.length === 0 ? '<p class="shelf-empty-hint">Repisa vacía · arrastra aquí un libro o muévelo desde su ficha.</p>' : '') + '<div class="shelf-books">';
           booksInShelf.forEach((book) => {
@@ -6987,6 +7108,45 @@
       });
 
       $('bookshelf-container').addEventListener('click', (ev) => {
+        const actionBtn = ev.target.closest('[data-shelves-action]');
+        if (actionBtn) {
+          const act = actionBtn.dataset.shelvesAction;
+          if (act === 'new-shelf') {
+            createNewShelfQuick();
+            return;
+          }
+          const sections = $('bookshelf-container').querySelectorAll('.shelf-section[data-shelf-name]');
+          const cSet = new Set();
+          if (act === 'collapse-all') {
+            sections.forEach((sec) => {
+              const sName = sec.dataset.shelfName;
+              if (sName) cSet.add(sName);
+              sec.classList.add('is-collapsed');
+              const tb = sec.querySelector('[data-toggle-shelf]');
+              if (tb) tb.setAttribute('aria-expanded', 'false');
+            });
+          } else if (act === 'expand-all') {
+            sections.forEach((sec) => {
+              sec.classList.remove('is-collapsed');
+              const tb = sec.querySelector('[data-toggle-shelf]');
+              if (tb) tb.setAttribute('aria-expanded', 'true');
+            });
+          }
+          saveCollapsedShelves(state.activeLibraryId, cSet);
+          return;
+        }
+        const upBtn = ev.target.closest('[data-move-shelf-up]');
+        if (upBtn) {
+          ev.stopPropagation();
+          reorderShelfQuick(upBtn.dataset.moveShelfUp, -1);
+          return;
+        }
+        const downBtn = ev.target.closest('[data-move-shelf-down]');
+        if (downBtn) {
+          ev.stopPropagation();
+          reorderShelfQuick(downBtn.dataset.moveShelfDown, 1);
+          return;
+        }
         const toggleBtn = ev.target.closest('[data-toggle-shelf]');
         if (toggleBtn) {
           const sName = toggleBtn.dataset.toggleShelf;
@@ -7333,6 +7493,97 @@
         $('btn-reset-book-icon').addEventListener('click', () => {
           $('edit-book-icon').value = '';
           renderEditBookIconPicker();
+        });
+      }
+
+      // ======================================================================
+      // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
+      // ======================================================================
+      const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
+      let oneSignalReady = false;
+
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      window.OneSignalDeferred.push(async function (OneSignal) {
+        try {
+          await OneSignal.init({
+            appId: ONESIGNAL_APP_ID,
+            serviceWorkerParam: { scope: '/libreria-compartida/' },
+            serviceWorkerPath: '/libreria-compartida/OneSignalSDKWorker.js',
+            notifyButton: { enable: false }
+          });
+          oneSignalReady = true;
+          updatePushGearLabel(OneSignal);
+          syncOneSignalTags();
+          if (OneSignal.Notifications && OneSignal.Notifications.addEventListener) {
+            OneSignal.Notifications.addEventListener('permissionChange', () => {
+              updatePushGearLabel(OneSignal);
+              syncOneSignalTags();
+            });
+          }
+        } catch (e) {
+          // Modo local / offline sin Web Push
+        }
+      });
+
+      function updatePushGearLabel(osInst) {
+        const lbl = $('gear-push-label');
+        if (!lbl) return;
+        const granted = (typeof Notification !== 'undefined' && Notification.permission === 'granted') ||
+          Boolean(osInst && osInst.Notifications && osInst.Notifications.permission);
+        lbl.textContent = granted ? 'Notificaciones activas ✓' : 'Activar notificaciones';
+      }
+
+      function syncOneSignalTags() {
+        if (!state.pin || !state.role) return;
+        window.OneSignalDeferred.push(async function (OneSignal) {
+          if (!oneSignalReady) return;
+          try {
+            const tags = { role: state.role };
+            (state.libraries || []).forEach((lib) => {
+              if (lib && lib.library_id && !lib.is_private) {
+                tags['lib_' + lib.library_id] = '1';
+              }
+            });
+            if (state.activeLibraryId) {
+              tags['lib_' + state.activeLibraryId] = '1';
+            }
+            if (OneSignal.User && typeof OneSignal.User.addTags === 'function') {
+              await OneSignal.User.addTags(tags);
+            }
+          } catch (e) {}
+        });
+      }
+
+      if ($('gear-toggle-push')) {
+        $('gear-toggle-push').addEventListener('click', () => {
+          closeAllDropdowns();
+          if (typeof Notification === 'undefined') {
+            showToast('En iPhone, primero añade esta web a tu pantalla de inicio (Compartir → Añadir a pantalla de inicio).');
+            return;
+          }
+          window.OneSignalDeferred.push(async function (OneSignal) {
+            try {
+              if (!oneSignalReady) {
+                showToast('Cargando servicio de notificaciones... intenta en unos segundos.');
+                return;
+              }
+              if (OneSignal.Notifications && typeof OneSignal.Notifications.requestPermission === 'function') {
+                await OneSignal.Notifications.requestPermission();
+              }
+              if (OneSignal.User && OneSignal.User.PushSubscription && typeof OneSignal.User.PushSubscription.optIn === 'function') {
+                await OneSignal.User.PushSubscription.optIn();
+              }
+              updatePushGearLabel(OneSignal);
+              syncOneSignalTags();
+              if (Notification.permission === 'granted') {
+                showToast('Notificaciones activadas para esta biblioteca.');
+              } else {
+                showToast('Permiso de notificaciones no concedido en el navegador.');
+              }
+            } catch (err) {
+              showToast('No se pudieron activar las notificaciones en este navegador.');
+            }
+          });
         });
       }
 
