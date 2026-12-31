@@ -955,6 +955,12 @@
       background: rgba(150, 130, 108, 0.35);
       border-radius: 999px;
     }
+    .shelf-books::after {
+      content: '';
+      flex: 0 0 58%;
+      min-width: 140px;
+      pointer-events: none;
+    }
     .shelf-books .book-item {
       flex: 0 0 154px;
       width: 154px;
@@ -2025,10 +2031,16 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       font-size: 0.69rem;
-      padding: 0.14rem 0.46rem;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.6);
-      border: 1px solid rgba(43, 37, 32, 0.16);
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--ink-primary);
+      border: 1px solid rgba(43, 37, 32, 0.18);
+    }
+    html[data-app-theme="dark"] .sticky-tag {
+      background: rgba(244, 236, 224, 0.12);
+      color: #F4ECE0;
+      border-color: rgba(244, 236, 224, 0.24);
     }
 
     .sticky-quote {
@@ -3214,8 +3226,9 @@
         font-size: 0.78rem;
       }
       .gallery-shell {
-        width: 100%;
+        width: fit-content;
         max-width: 100%;
+        margin: 0 auto;
         height: clamp(348px, 53vh, 415px);
       }
       .gallery-rail {
@@ -3394,7 +3407,7 @@
       <div id="bookshelf-container"></div>
     </main>
     <footer class="app-version-footer" aria-label="Versión de la página web">
-      <span>Lectura Compartida · Web <strong id="app-version-badge">v2.6.0</strong></span>
+      <span>Lectura Compartida · Web <strong id="app-version-badge">v2.7.0</strong></span>
     </footer>
   </div>
 
@@ -3853,12 +3866,12 @@
        ====================================================================== -->
   <dialog id="book-colors-dialog" class="editorial-dialog">
     <div class="dialog-shell">
-      <div class="dialog-head">
-        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+      <div class="dialog-head" style="flex-direction:column;align-items:stretch;gap:0.55rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;width:100%;">
           <button id="btn-back-book-colors" type="button" class="btn btn-ghost btn-sm hidden" title="Volver a la ficha del libro">← Ficha</button>
-          <h2>Colores de este libro</h2>
+          <button type="button" class="btn btn-ghost btn-sm" style="margin-left:auto;" data-close-dialog="book-colors-dialog">Cerrar</button>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="book-colors-dialog">Cerrar</button>
+        <h2 style="margin:0;">Colores de este libro</h2>
       </div>
       <div class="dialog-body">
         <p id="book-colors-subtitle" style="margin:0 0 0.75rem;font-size:0.86rem;color:var(--ink-secondary);"></p>
@@ -5513,7 +5526,7 @@
 
         $('reader-title').textContent = book.titulo;
         $('reader-chapter').textContent = book.autor || '';
-        $('reader-notes-count').textContent = String((state.bookData.notes || []).length);
+        updateReaderNotesCountUI();
         updateReaderProgressUI(state.currentPct);
         $('reader-sync-status').textContent = 'Abriendo EPUB...';
         $('reader-view').classList.remove('hidden', 'distraction-free');
@@ -5621,7 +5634,7 @@
 
         const isInteractiveTarget = (target) => {
           if (!target || !target.closest) return false;
-          return Boolean(target.closest('a, button, input, textarea, select, [data-epubcfi], g.epubjs-hl'));
+          return Boolean(target.closest('a, button, input, textarea, select, mark, .lc-text-mark, [data-lc-note-id], [data-epubcfi], g.epubjs-hl'));
         };
 
         const handlePageTap = (clientX, target) => {
@@ -5821,7 +5834,16 @@
         paintVisibleNoteHighlights();
       }
 
-      function updateReaderProgressUI(pct) {
+      function updateReaderNotesCountUI() {
+        const el = $('reader-notes-count');
+        if (!el) return;
+        const unlocked = (state.bookData && Array.isArray(state.bookData.notes)) ? state.bookData.notes.length : 0;
+        const locked = (state.bookData && Array.isArray(state.bookData.locked_stubs)) ? state.bookData.locked_stubs.length : 0;
+        const total = unlocked + locked;
+        el.textContent = locked > 0 ? (unlocked + ' / ' + total) : String(unlocked);
+      }
+
+            function updateReaderProgressUI(pct) {
         const clean = Math.max(0, Math.min(100, Number(pct) || 0));
         $('reader-progress-bar').style.width = clean + '%';
         $('reader-progress-text').textContent = clean.toFixed(2) + '%';
@@ -5870,7 +5892,7 @@
             book_id: state.selectedBook.book_id
           });
           const nextCount = (state.bookData.notes || []).length;
-          $('reader-notes-count').textContent = String(nextCount);
+          updateReaderNotesCountUI();
           renderToc();
           paintVisibleNoteHighlights();
           $('reader-sync-status').textContent = 'Guardado';
@@ -5941,36 +5963,112 @@
         }
       }
 
-      function highlightTextInDocument(doc, note) {
-        const needle = note.quote_text.trim();
-        const lowerNeedle = needle.toLowerCase();
-        const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT, null);
-        let textNode;
-        while ((textNode = walker.nextNode())) {
-          const val = textNode.nodeValue || '';
-          const idx = val.toLowerCase().indexOf(lowerNeedle);
-          if (idx === -1) continue;
+      function normalizeMatchText(s) {
+        return String(s || '')
+          .replace(/\u00AD/g, '')
+          .replace(/[“”«»"]/g, '"')
+          .replace(/[‘’']/g, "'")
+          .replace(/[—–-]/g, '-')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+      }
 
-          const range = doc.createRange();
-          range.setStart(textNode, idx);
-          range.setEnd(textNode, idx + needle.length);
-          const mark = doc.createElement('mark');
-          mark.className = 'lc-text-mark';
-          mark.dataset.lcNoteId = note.note_id;
-          const slot = resolveNoteTag(note);
-          mark.style.backgroundColor = slot.color + '55';
-          mark.style.borderBottom = '1.5px solid ' + slot.color;
-          mark.style.color = 'inherit';
-          mark.style.cursor = 'pointer';
-          mark.addEventListener('click', (ev) => {
-            ev.preventDefault();
-            ev.stopPropagation();
-            openNoteThreadDialog(note);
-          });
-          try { range.surroundContents(mark); return true; } catch (e) {}
-          break;
+      function highlightTextInDocument(doc, note) {
+        const rawQuote = String(note.quote_text || '').trim();
+        if (rawQuote.length < 3) return false;
+
+        // Construir mapa normalizado continuo sobre todos los nodos de texto del capítulo
+        const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT, null);
+        const charMap = [];
+        let flat = '';
+        let prevSpace = true;
+        let tn;
+        while ((tn = walker.nextNode())) {
+          if (tn.parentElement && tn.parentElement.closest('script, style, mark.lc-text-mark')) continue;
+          const v = tn.nodeValue || '';
+          for (let i = 0; i < v.length; i++) {
+            const ch = v[i];
+            if (ch === '\u00AD') continue;
+            if (/\s/.test(ch)) {
+              if (!prevSpace) {
+                flat += ' ';
+                charMap.push({ node: tn, offset: i });
+                prevSpace = true;
+              }
+            } else {
+              let norm = ch.toLowerCase();
+              if ('“”«»'.indexOf(ch) !== -1) norm = '"';
+              else if ('‘’'.indexOf(ch) !== -1) norm = "'";
+              else if ('—–'.indexOf(ch) !== -1) norm = '-';
+              flat += norm;
+              charMap.push({ node: tn, offset: i });
+              prevSpace = false;
+            }
+          }
         }
-        return false;
+        if (!flat) return false;
+
+        const fullNorm = normalizeMatchText(rawQuote);
+        const words = fullNorm.split(' ').filter(Boolean);
+        const candidates = [];
+        if (fullNorm.length >= 3) candidates.push(fullNorm);
+        if (fullNorm.length > 65) candidates.push(fullNorm.slice(0, 65).trim());
+        if (words.length >= 6) candidates.push(words.slice(0, 6).join(' '));
+        if (words.length >= 4) candidates.push(words.slice(0, 4).join(' '));
+
+        let matchIdx = -1;
+        let matchLen = 0;
+        for (const cand of candidates) {
+          if (!cand || cand.length < 3) continue;
+          const pos = flat.indexOf(cand);
+          if (pos !== -1) {
+            matchIdx = pos;
+            matchLen = cand.length;
+            break;
+          }
+        }
+        if (matchIdx === -1) return false;
+
+        // Agrupar segmentos por nodo de texto para envolver incluso si cruza cursivas o <span>
+        const slices = [];
+        const endIdx = Math.min(charMap.length - 1, matchIdx + matchLen - 1);
+        for (let k = matchIdx; k <= endIdx; k++) {
+          const entry = charMap[k];
+          const last = slices[slices.length - 1];
+          if (last && last.node === entry.node) {
+            last.end = entry.offset + 1;
+          } else {
+            slices.push({ node: entry.node, start: entry.offset, end: entry.offset + 1 });
+          }
+        }
+        if (slices.length === 0) return false;
+
+        const slot = resolveNoteTag(note);
+        let wrapped = false;
+        for (let s = slices.length - 1; s >= 0; s--) {
+          const sl = slices[s];
+          try {
+            const range = doc.createRange();
+            range.setStart(sl.node, sl.start);
+            range.setEnd(sl.node, Math.min(sl.end, (sl.node.nodeValue || '').length));
+            const mark = doc.createElement('mark');
+            mark.className = 'lc-text-mark';
+            mark.dataset.lcNoteId = note.note_id;
+            mark.style.backgroundColor = slot.color + '55';
+            mark.style.borderBottom = '1.5px solid ' + slot.color;
+            mark.style.color = 'inherit';
+            mark.style.cursor = 'pointer';
+            mark.addEventListener('click', (ev) => {
+              ev.preventDefault();
+              ev.stopPropagation();
+              openNoteThreadDialog(note);
+            });
+            range.surroundContents(mark);
+            wrapped = true;
+          } catch (e) {}
+        }
+        return wrapped;
       }
 
       // ======================================================================
@@ -6063,7 +6161,7 @@
             state.bookData.notes.push(res.note);
             const chapKey = res.note.chapter_title || 'Sin capítulo';
             state.bookData.chapter_note_counts[chapKey] = (state.bookData.chapter_note_counts[chapKey] || 0) + 1;
-            $('reader-notes-count').textContent = String(state.bookData.notes.length);
+            updateReaderNotesCountUI();
             renderToc();
             paintVisibleNoteHighlights();
           }
@@ -6104,7 +6202,7 @@
               counts[k] = (counts[k] || 0) + 1;
             });
             state.bookData.chapter_note_counts = counts;
-            $('reader-notes-count').textContent = String(state.bookData.notes.length);
+            updateReaderNotesCountUI();
           }
 
           // Quitar resaltado del EPUB en vivo
@@ -7817,7 +7915,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v2.6.0';
+      const APP_VERSION = 'v2.7.0';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
