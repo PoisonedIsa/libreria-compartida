@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Lectura Compartida — Librería Editorial</title>
+  <title>In-Folio — Librería Editorial</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A3232'/%3E%3Cpath d='M16 18h14c3.5 0 6 2.2 6 5.5V47c-1.8-1.6-4.1-2.5-6.8-2.5H16V18z' fill='%23F7F3E9'/%3E%3Cpath d='M48 18H34c-3.5 0-6 2.2-6 5.5V47c1.8-1.6 4.1-2.5 6.8-2.5H48V18z' fill='%23EFE8D8'/%3E%3Cpath d='M32 23v24' stroke='%237A3232' stroke-width='2.2'/%3E%3Cpath d='M39 18v15l3.5-2.6L46 33V18z' fill='%23C6A454'/%3E%3C/svg%3E" />
   <meta name="theme-color" content="#F7F3E9" />
   <link rel="manifest" href="manifest.json" />
@@ -3393,7 +3393,7 @@
     </button>
     <section class="login-card" aria-labelledby="login-heading">
       <p class="login-eyebrow">Biblioteca Privada</p>
-      <h1 id="login-heading" class="login-title">Lectura Compartida</h1>
+      <h1 id="login-heading" class="login-title">In-Folio</h1>
       <p class="login-subtitle">Introduce tu clave personal para abrir tu estantería.</p>
       <form id="login-form" novalidate>
         <div class="field">
@@ -3523,7 +3523,7 @@
       <div id="bookshelf-container"></div>
     </main>
     <footer class="app-version-footer" aria-label="Versión de la página web">
-      <span>Lectura Compartida · Web <strong id="app-version-badge">v2.7.0</strong></span>
+      <span>In-Folio · Web <strong id="app-version-badge">v2.9.0</strong></span>
     </footer>
   </div>
 
@@ -3809,7 +3809,7 @@
           <input type="hidden" id="admin-lib-id" />
           <div class="field">
             <label for="admin-lib-name">Nombre de la biblioteca</label>
-            <input id="admin-lib-name" class="input" type="text" placeholder="Ej. Lecturas con Mary" required />
+            <input id="admin-lib-name" class="input" type="text" placeholder="Ej. Lecturas compartidas" required />
           </div>
           <div class="field">
             <label class="checkbox-row">
@@ -3824,7 +3824,7 @@
             </div>
             <div id="admin-u2-name-field" class="field">
               <label for="admin-u2-name">Nombre del invitado (u2)</label>
-              <input id="admin-u2-name" class="input" type="text" placeholder="Ej. Mary" required />
+              <input id="admin-u2-name" class="input" type="text" placeholder="Ej. Invitado" required />
             </div>
           </div>
           <div id="admin-u2-pin-field" class="field">
@@ -3859,6 +3859,12 @@
             <button id="btn-reset-default-tags" type="button" class="btn btn-ghost btn-sm">Restaurar 10 predeterminados</button>
             <button id="btn-save-tags" type="button" class="btn btn-primary btn-sm">Guardar significados</button>
           </div>
+        </section>
+
+        <section id="admin-archived-libs-section" class="hidden" style="margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid var(--border-strong);">
+          <h3 style="font-family:var(--font-display);font-size:1.35rem;margin:0 0 0.35rem;">Bibliotecas archivadas</h3>
+          <p style="margin:0 0 0.7rem;font-size:0.82rem;color:var(--ink-muted);">Estas bibliotecas están ocultas y su PIN de invitado está desactivado. Puedes restaurarlas o eliminarlas definitivamente.</p>
+          <div id="admin-archived-libs-list"></div>
         </section>
 
         <section id="admin-hidden-books-section" class="hidden" style="margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid var(--border-strong);">
@@ -3992,6 +3998,30 @@
     </div>
   </dialog>
 
+  <!-- ======================================================================
+       DIALOG: ARCHIVAR O ELIMINAR BIBLIOTECA (SOLO u1)
+       ====================================================================== -->
+  <dialog id="delete-library-dialog" class="editorial-dialog">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2>Eliminar biblioteca</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="delete-library-dialog">Cerrar</button>
+      </div>
+      <div class="dialog-body">
+        <p id="delete-library-subtitle" style="margin:0 0 0.85rem;font-size:0.9rem;color:var(--ink-secondary);"></p>
+        <button id="btn-archive-library-option" type="button" class="delete-option-card" data-del-lib-mode="archive">
+          <strong>1. Archivar biblioteca (recomendado)</strong>
+          <span>Desaparece de la lista y desactiva el PIN del invitado, pero conserva todos sus libros y notas. Puedes restaurarla en un clic desde Bibliotecas archivadas.</span>
+        </button>
+        <div style="padding:0.75rem 0.85rem;border:1px solid rgba(143,45,45,0.35);border-radius:var(--radius-sm);background:rgba(143,45,45,0.04);">
+          <strong style="display:block;font-size:0.9rem;color:#8F2D2D;margin-bottom:0.2rem;">2. Eliminar definitivamente (irreversible)</strong>
+          <p style="margin:0 0 0.65rem;font-size:0.79rem;color:var(--ink-muted);">Borra esta biblioteca, todos sus libros, notas y respuestas de Google Sheets. Los archivos EPUB y portadas en GitHub no se borran.</p>
+          <button type="button" class="btn btn-danger-confirm btn-sm" data-del-lib-mode="delete">Eliminar biblioteca definitivamente</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
 
   <!-- ======================================================================
        DIALOG: COLORES Y SIGNIFICADOS DE ESTE LIBRO (HEX + PORTADA)
@@ -4104,6 +4134,8 @@
         isAdmin: false,
         repoConfig: { owner: 'PoisonedIsa', repo: 'libreria-compartida', branch: 'main' },
         libraries: [],
+        archivedLibraries: [],
+        deletingLibrary: null,
         activeLibraryId: '',
         books: [],
         hiddenBooks: [],
@@ -4509,6 +4541,7 @@
           state.role = data.role;
           state.isAdmin = Boolean(data.is_admin);
           state.libraries = data.libraries || [];
+          state.archivedLibraries = data.archived_libraries || [];
           if (data.repo_config) state.repoConfig = data.repo_config;
           state.offlineBookIds = await listOfflineBookIds();
 
@@ -4537,20 +4570,20 @@
             } catch (e) {}
             const targetBook = (state.books || []).find((b) => String(b.book_id) === deepBookId);
             if (targetBook) {
-              await openReader(targetBook);
-              if (state.bookData) {
-                const matchedNote = deepNoteId
-                  ? (state.bookData.notes || []).find((n) => String(n.note_id) === deepNoteId)
-                  : null;
-                if (matchedNote) {
-                  openNoteThreadDialog(matchedNote);
-                } else {
-                  const lockedMatch = deepNoteId
-                    ? (state.bookData.locked_stubs || []).find((s) => String(s.note_id) === deepNoteId)
-                    : null;
-                  openNotebookDrawer();
-                  if (lockedMatch) {
-                    showToast('Nota nueva más adelante (se desbloquea al ' + Math.round(Number(lockedMatch.progress_pct) || 0) + '%).');
+              if (!deepNoteId) {
+                openBookDetail(targetBook.book_id);
+              } else {
+                await openReader(targetBook);
+                if (state.bookData) {
+                  const matchedNote = (state.bookData.notes || []).find((n) => String(n.note_id) === deepNoteId);
+                  if (matchedNote) {
+                    openNoteThreadDialog(matchedNote);
+                  } else {
+                    const lockedMatch = (state.bookData.locked_stubs || []).find((s) => String(s.note_id) === deepNoteId);
+                    openNotebookDrawer();
+                    if (lockedMatch) {
+                      showToast('Nota nueva más adelante (se desbloquea al ' + Math.round(Number(lockedMatch.progress_pct) || 0) + '%).');
+                    }
                   }
                 }
               }
@@ -4652,7 +4685,7 @@
         $('active-library-emblem').innerHTML = getLogoSvg(logoKey);
         updateDynamicFavicon(logoKey);
 
-        $('active-library-name').textContent = lib ? lib.nombre : 'Lectura Compartida';
+        $('active-library-name').textContent = lib ? lib.nombre : 'In-Folio';
         const myName = getAuthorDisplayName(state.role, lib);
         const partnerRole = state.role === 'u1' ? 'u2' : 'u1';
         const partnerName = getAuthorDisplayName(partnerRole, lib);
@@ -5522,7 +5555,7 @@
             epub_path: 'books/libro-prueba.epub',
             cover_path: 'covers/libro-prueba.jpg',
             metadata: {
-              editorial: 'Lectura Compartida',
+              editorial: 'In-Folio',
               idioma: 'Español',
               isbn: 'PRUEBA-001',
               paginas: 18,
@@ -6800,6 +6833,7 @@
       function openAdminLibrariesDialog() {
         resetAdminLibraryForm();
         renderAdminLibrariesList();
+        renderAdminArchivedLibraries();
         renderAdminTagsEditor();
         renderAdminHiddenBooks();
         $('admin-libraries-dialog').showModal();
@@ -6866,11 +6900,88 @@
               '<div style="display:flex;align-items:center;gap:0.4rem;">' +
                 '<span class="pin-chip" title="' + (lib.is_private ? 'Biblioteca privada' : 'PIN del invitado') + '">' + (lib.is_private ? 'Privada' : escapeHtml(lib.pin_u2 || '—')) + '</span>' +
                 '<button type="button" class="btn btn-ghost btn-sm" data-edit-lib="' + escapeHtml(lib.library_id) + '">Editar</button>' +
+                '<button type="button" class="btn btn-ghost btn-sm" style="color:#8F2D2D;" data-delete-lib="' + escapeHtml(lib.library_id) + '">Eliminar</button>' +
               '</div>' +
             '</div>' +
             '<div style="font-size:0.78rem;color:var(--ink-muted);">Repisas: ' + escapeHtml((lib.estantes || []).join(' · ')) + '</div>' +
           '</div>'
         ).join('');
+      }
+
+      function renderAdminArchivedLibraries() {
+        const sec = $('admin-archived-libs-section');
+        const list = $('admin-archived-libs-list');
+        if (!sec || !list) return;
+        if (!state.archivedLibraries || state.archivedLibraries.length === 0) {
+          sec.classList.add('hidden');
+          list.innerHTML = '';
+          return;
+        }
+        sec.classList.remove('hidden');
+        list.innerHTML = state.archivedLibraries.map((lib) =>
+          '<div class="admin-lib-card" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;">' +
+            '<div>' +
+              '<strong style="font-size:0.9rem;">' + escapeHtml(lib.nombre) + '</strong>' +
+              '<div style="font-size:0.78rem;color:var(--ink-muted);">' + (lib.is_private ? 'Privada' : (escapeHtml(lib.u1_name) + ' &amp; ' + escapeHtml(lib.u2_name))) + '</div>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:0.4rem;">' +
+              '<button type="button" class="btn btn-secondary btn-sm" data-restore-lib="' + escapeHtml(lib.library_id) + '">Restaurar</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" style="color:#8F2D2D;" data-purge-lib="' + escapeHtml(lib.library_id) + '">Borrar</button>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+      }
+
+      function openDeleteLibraryDialog(libraryId, isAlreadyArchived) {
+        const pool = isAlreadyArchived ? (state.archivedLibraries || []) : (state.libraries || []);
+        const lib = pool.find((l) => l.library_id === libraryId);
+        if (!lib) return;
+        if (!isAlreadyArchived && (state.libraries || []).length <= 1) {
+          showToast('No puedes eliminar tu única biblioteca activa. Crea otra primero.');
+          return;
+        }
+        state.deletingLibrary = { lib: lib, isArchived: Boolean(isAlreadyArchived) };
+        $('delete-library-subtitle').textContent = '«' + lib.nombre + '»' + (lib.is_private ? ' (Privada)' : (' · ' + (lib.u2_name || 'Invitado')));
+        const archBtn = $('btn-archive-library-option');
+        if (archBtn) archBtn.classList.toggle('hidden', Boolean(isAlreadyArchived));
+        $('delete-library-dialog').showModal();
+      }
+
+      async function executeDeleteLibrary(mode) {
+        const ctx = state.deletingLibrary;
+        if (!ctx || !ctx.lib) return;
+        const lib = ctx.lib;
+        if (mode === 'delete') {
+          const ok = window.confirm('¿Seguro que deseas eliminar definitivamente «' + lib.nombre + '» junto con todos sus libros, notas y respuestas en Google Sheets? Esta acción no se puede deshacer.');
+          if (!ok) return;
+        }
+        try {
+          await apiPost({
+            action: 'delete_library',
+            library_id: lib.library_id,
+            mode: mode
+          });
+          $('delete-library-dialog').close();
+          state.deletingLibrary = null;
+          const refreshed = await apiGet({ action: 'get_libraries', pin: state.pin });
+          state.libraries = refreshed.libraries || [];
+          state.archivedLibraries = refreshed.archived_libraries || [];
+          if (!state.libraries.some((l) => l.library_id === state.activeLibraryId)) {
+            state.activeLibraryId = state.libraries[0] ? state.libraries[0].library_id : '';
+            localStorage.setItem(SESSION_KEY, JSON.stringify({
+              pin: state.pin,
+              activeLibraryId: state.activeLibraryId
+            }));
+          }
+          renderAdminLibrariesList();
+          renderAdminArchivedLibraries();
+          resetAdminLibraryForm();
+          renderTopbar();
+          await loadBooks();
+          showToast(mode === 'archive' ? 'Biblioteca archivada. Puedes restaurarla cuando quieras.' : 'Biblioteca eliminada definitivamente.');
+        } catch (err) {
+          showToast(err.message);
+        }
       }
 
       function renderAdminLogoPicker(selectedKey) {
@@ -6938,6 +7049,7 @@
           const res = await apiPost(payload);
           const refreshed = await apiGet({ action: 'get_libraries', pin: state.pin });
           state.libraries = refreshed.libraries || state.libraries;
+          state.archivedLibraries = refreshed.archived_libraries || state.archivedLibraries;
           if (!libId && res.library) {
             state.activeLibraryId = res.library.library_id;
           }
@@ -7107,7 +7219,7 @@
 
         const theme = CARD_THEMES[state.memoryCardTheme] || CARD_THEMES.cream;
         const lib = state.bookData ? state.bookData.library : getActiveLibrary();
-        const book = (state.bookData && state.bookData.book) || state.selectedBook || { titulo: 'Lectura Compartida', autor: '' };
+        const book = (state.bookData && state.bookData.book) || state.selectedBook || { titulo: 'In-Folio', autor: '' };
         const slot = resolveNoteTag(note, lib);
         const authorName = getAuthorDisplayName(note.autor, lib);
         const replies = (state.bookData ? state.bookData.replies : []).filter((r) => r.note_id === note.note_id);
@@ -7235,7 +7347,7 @@
 
         ctx.fillStyle = theme.muted;
         ctx.font = '400 23px "DM Sans", sans-serif';
-        ctx.fillText((book.autor || 'Autor desconocido') + ' · Lectura Compartida', innerX, footerTop + 86);
+        ctx.fillText((book.autor || 'Autor desconocido') + ' · In-Folio', innerX, footerTop + 86);
       }
 
       function openMemoryCardDialog(note) {
@@ -8120,8 +8232,41 @@
       });
 
       $('admin-libraries-list').addEventListener('click', (ev) => {
-        const btn = ev.target.closest('[data-edit-lib]');
-        if (btn) populateAdminEditForm(btn.dataset.editLib);
+        const editBtn = ev.target.closest('[data-edit-lib]');
+        if (editBtn) {
+          populateAdminEditForm(editBtn.dataset.editLib);
+          return;
+        }
+        const delBtn = ev.target.closest('[data-delete-lib]');
+        if (delBtn) openDeleteLibraryDialog(delBtn.dataset.deleteLib, false);
+      });
+
+      $('delete-library-dialog').addEventListener('click', (ev) => {
+        const btn = ev.target.closest('[data-del-lib-mode]');
+        if (btn) executeDeleteLibrary(btn.dataset.delLibMode);
+      });
+
+      $('admin-archived-libs-list').addEventListener('click', async (ev) => {
+        const restoreBtn = ev.target.closest('[data-restore-lib]');
+        if (restoreBtn) {
+          restoreBtn.disabled = true;
+          try {
+            await apiPost({ action: 'restore_library', library_id: restoreBtn.dataset.restoreLib });
+            const refreshed = await apiGet({ action: 'get_libraries', pin: state.pin });
+            state.libraries = refreshed.libraries || state.libraries;
+            state.archivedLibraries = refreshed.archived_libraries || [];
+            renderAdminLibrariesList();
+            renderAdminArchivedLibraries();
+            renderTopbar();
+            showToast('Biblioteca restaurada correctamente.');
+          } catch (err) {
+            showToast(err.message);
+            restoreBtn.disabled = false;
+          }
+          return;
+        }
+        const purgeBtn = ev.target.closest('[data-purge-lib]');
+        if (purgeBtn) openDeleteLibraryDialog(purgeBtn.dataset.purgeLib, true);
       });
       $('btn-gen-pin').addEventListener('click', () => {
         const pin = String(Math.floor(100000 + Math.random() * 900000));
@@ -8181,7 +8326,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v2.8.3';
+      const APP_VERSION = 'v2.9.0';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
