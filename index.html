@@ -2152,6 +2152,20 @@
       border-radius: var(--radius-sm);
       padding: 0.55rem 0.7rem;
     }
+    html[data-app-theme="dark"] .reply-bubble {
+      background: rgba(244, 236, 224, 0.08);
+      border-color: rgba(244, 236, 224, 0.18);
+      color: #F4ECE0;
+    }
+    html[data-app-theme="dark"] .reply-header {
+      color: #C4B8A8;
+    }
+    html[data-app-theme="dark"] .reply-header strong {
+      color: #F4ECE0;
+    }
+    html[data-app-theme="dark"] .reply-body {
+      color: #EFE6D8;
+    }
 
     .reply-header {
       display: flex;
@@ -6640,7 +6654,7 @@
                   '<span>' + escapeHtml(getAuthorDisplayName(n.autor, lib)) + ' · ' + targetPct.toFixed(1) + '%</span>' +
                 '</div>' +
                 '<div class="sticky-locked-body">' +
-                  '<span aria-hidden="true">🔒</span>' +
+                  '<span class="sticky-lock-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;color:var(--accent-gold,#C6A454);flex-shrink:0;margin-top:0.1rem;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>' +
                   '<span>Nota bloqueada sin spoilers. Se abrirá automáticamente cuando llegues al <strong>' + targetPct.toFixed(1) + '%</strong> del libro.</span>' +
                 '</div>' +
                 '<div class="sticky-actions">' +
@@ -6682,10 +6696,54 @@
           await state.rendition.display(note.epub_cfi);
           return;
         }
-        if (state.epubBook.locations && state.epubBook.locations.length() > 0) {
-          const targetCfi = state.epubBook.locations.cfiFromPercentage((Number(note.progress_pct) || 0) / 100);
-          if (targetCfi) await state.rendition.display(targetCfi);
+
+        // Para notas creadas en Kindle (sin epub_cfi): buscar primero el capítulo o % aproximado y luego la frase exacta en el DOM
+        let initialTarget = null;
+        if (note.chapter_title && state.epubBook.navigation && Array.isArray(state.epubBook.navigation.toc)) {
+          const wantedChap = normalizeMatchText(note.chapter_title);
+          const findTocHref = (items) => {
+            for (const it of items) {
+              if (it.label && normalizeMatchText(it.label) === wantedChap && it.href) return it.href;
+              if (it.subitems && it.subitems.length) {
+                const sub = findTocHref(it.subitems);
+                if (sub) return sub;
+              }
+            }
+            return null;
+          };
+          initialTarget = findTocHref(state.epubBook.navigation.toc);
         }
+        if (!initialTarget && state.epubBook.locations && state.epubBook.locations.length() > 0) {
+          initialTarget = state.epubBook.locations.cfiFromPercentage((Number(note.progress_pct) || 0) / 100);
+        }
+        if (initialTarget) {
+          await state.rendition.display(initialTarget);
+        }
+
+        // Refinar a la página exacta buscando la frase subrayada en el documento actual
+        try {
+          const contentsList = state.rendition.getContents ? state.rendition.getContents() : [];
+          for (const contents of contentsList) {
+            const doc = contents && contents.document;
+            if (!doc || !doc.body) continue;
+            let el = doc.querySelector('[data-lc-note-id="' + note.note_id + '"]');
+            if (!el && note.quote_text && note.quote_text.length >= 4) {
+              highlightTextInDocument(doc, note);
+              el = doc.querySelector('[data-lc-note-id="' + note.note_id + '"]');
+            }
+            if (el) {
+              const range = doc.createRange();
+              range.selectNodeContents(el);
+              const exactCfi = contents.cfiFromRange ? contents.cfiFromRange(range) : null;
+              if (exactCfi) {
+                await state.rendition.display(exactCfi);
+              } else if (el.scrollIntoView) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+              return;
+            }
+          }
+        } catch (e) {}
       }
 
       // ======================================================================
@@ -8099,7 +8157,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v2.8.1';
+      const APP_VERSION = 'v2.8.2';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
