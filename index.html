@@ -2850,10 +2850,10 @@
     .gallery-panel.is-featured .gallery-panel-vignette {
       background: linear-gradient(
         180deg,
-        rgba(14, 12, 10, 0.5) 0%,
-        rgba(14, 12, 10, 0.0) 22%,
-        rgba(14, 12, 10, 0.0) 76%,
-        rgba(12, 10, 8, 0.88) 100%
+        rgba(14, 12, 10, 0.34) 0%,
+        rgba(14, 12, 10, 0.0) 16%,
+        rgba(14, 12, 10, 0.0) 84%,
+        rgba(12, 10, 8, 0.72) 100%
       );
     }
 
@@ -2946,6 +2946,9 @@
       margin-bottom: 0.45rem;
     }
     .gallery-panel.is-featured .gallery-panel-meta {
+      display: none;
+    }
+    .gallery-panel.is-featured:has(.gallery-panel-bg-fallback) .gallery-panel-meta {
       display: flex;
     }
 
@@ -3326,7 +3329,7 @@
       <div id="bookshelf-container"></div>
     </main>
     <footer class="app-version-footer" aria-label="Versión de la página web">
-      <span>Lectura Compartida · Web <strong id="app-version-badge">v2.5.1</strong></span>
+      <span>Lectura Compartida · Web <strong id="app-version-badge">v2.5.2</strong></span>
     </footer>
   </div>
 
@@ -7701,7 +7704,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v2.5.1';
+      const APP_VERSION = 'v2.5.2';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
