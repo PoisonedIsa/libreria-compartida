@@ -1079,6 +1079,12 @@
       gap: 0.22rem;
       z-index: 3;
     }
+    html[data-app-theme="dark"] .notes-badge {
+      background: rgba(24, 20, 17, 0.9);
+      color: #F4ECE0;
+      border-color: rgba(212, 168, 108, 0.5);
+      backdrop-filter: blur(4px);
+    }
 
     .book-caption {
       padding: 0.55rem 0.15rem 0.2rem;
@@ -1323,20 +1329,75 @@
     }
 
     .reader-nav-btn {
+      display: none !important;
+    }
+
+    /* Guía táctil efímera estilo Kindle al abrir o cambiar a modo paginado */
+    .paginated-tap-guide {
       position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 38px;
-      height: 62px;
-      border-radius: var(--radius-sm);
-      background: var(--r-btn-bg);
-      border: 1px solid var(--r-border);
-      color: var(--r-ink);
+      inset: 0;
+      z-index: 18;
+      display: grid;
+      grid-template-columns: 30% 40% 30%;
+      pointer-events: auto;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .paginated-tap-guide.is-visible {
+      opacity: 1;
+    }
+    .paginated-tap-guide.hidden {
+      display: none !important;
+    }
+    .tap-zone-col {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 5;
-      opacity: 0.85;
+      text-align: center;
+      padding: 1rem 0.55rem;
+      background: rgba(20, 17, 15, 0.52);
+      color: #F4ECE0;
+      backdrop-filter: blur(2px);
+      gap: 0.35rem;
+    }
+    .tap-zone-col.is-center {
+      background: rgba(20, 17, 15, 0.36);
+      border-left: 1px dashed rgba(244, 236, 224, 0.35);
+      border-right: 1px dashed rgba(244, 236, 224, 0.35);
+    }
+    .tap-zone-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      opacity: 0.92;
+    }
+    .tap-zone-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .tap-zone-sub {
+      font-size: 0.72rem;
+      opacity: 0.82;
+      max-width: 150px;
+      line-height: 1.3;
+    }
+    .kindle-unmatched-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      background: rgba(200, 138, 125, 0.16);
+      border: 1px solid rgba(200, 138, 125, 0.38);
+      color: var(--r-ink);
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .kindle-unmatched-inline:hover {
+      background: rgba(200, 138, 125, 0.28);
     }
 
     .reader-nav-prev { left: 0.45rem; }
@@ -1554,6 +1615,11 @@
       padding: 0.12rem 0.45rem;
       border-radius: 999px;
       flex-shrink: 0;
+    }
+    html[data-app-theme="dark"] .toc-note-pill {
+      background: rgba(212, 168, 108, 0.15);
+      border-color: rgba(212, 168, 108, 0.38);
+      color: #F4ECE0;
     }
 
     /* ========================================================================
@@ -2157,6 +2223,42 @@
       justify-content: flex-end;
       gap: 0.5rem;
       background: var(--surface-paper);
+    }
+
+    #book-detail-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .detail-foot-secondary,
+    .detail-foot-primary {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 640px) {
+      #book-detail-foot {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+      }
+      .detail-foot-secondary,
+      .detail-foot-primary {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+        width: 100%;
+      }
+      .detail-foot-secondary .btn,
+      .detail-foot-primary .btn {
+        width: 100%;
+        justify-content: center;
+        padding-left: 0.55rem;
+        padding-right: 0.55rem;
+      }
     }
 
     .book-detail-grid {
@@ -3512,6 +3614,22 @@
       <button id="btn-next-page" type="button" class="reader-nav-btn reader-nav-next" aria-label="Página siguiente">
         <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
+      <div id="paginated-tap-guide" class="paginated-tap-guide hidden" role="status" aria-live="polite">
+        <div class="tap-zone-col">
+          <span class="tap-zone-icon">‹</span>
+          <span class="tap-zone-title">Anterior</span>
+          <span class="tap-zone-sub">Toca a la izquierda</span>
+        </div>
+        <div class="tap-zone-col is-center">
+          <span class="tap-zone-title">Menú</span>
+          <span class="tap-zone-sub">Toca al centro · Mantén presionado para agregar nota</span>
+        </div>
+        <div class="tap-zone-col">
+          <span class="tap-zone-icon">›</span>
+          <span class="tap-zone-title">Siguiente</span>
+          <span class="tap-zone-sub">Toca a la derecha</span>
+        </div>
+      </div>
     </div>
 
     <footer class="reader-footer">
@@ -3519,6 +3637,10 @@
         <div class="progress-track"><div id="reader-progress-bar" class="progress-fill" style="width:0%"></div></div>
         <span id="reader-progress-text">0.00%</span>
       </div>
+      <button id="btn-kindle-unmatched" type="button" class="kindle-unmatched-inline hidden" title="Notas en este capítulo sin coincidencia exacta en pantalla">
+        <span class="kindle-unmatched-dot"></span>
+        <span id="kindle-unmatched-label">1 nota del cap.</span>
+      </button>
       <span id="reader-sync-status">Listo</span>
     </footer>
 
@@ -3532,11 +3654,7 @@
       </div>
     </div>
 
-    <!-- Botón flotante discreto para citas del Kindle que no coinciden exacto en pantalla -->
-    <button id="btn-kindle-unmatched" type="button" class="kindle-unmatched-fab hidden" title="Notas del Kindle en este capítulo">
-      <span class="kindle-unmatched-dot"></span>
-      <span id="kindle-unmatched-label">1 nota aquí</span>
-    </button>
+
 
     <!-- Botón flotante al subrayar texto en el EPUB -->
     <div id="selection-fab" class="selection-fab hidden">
@@ -5439,16 +5557,17 @@
         }
 
         const isOffline = state.offlineBookIds.has(book.book_id);
-        let footHtml = '<div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-right:auto;">';
+        let footHtml = '<div class="detail-foot-secondary">';
         footHtml += '<button id="btn-toggle-offline" type="button" class="btn btn-ghost btn-sm">' + (isOffline ? 'Quitar copia offline' : 'Guardar offline') + '</button>';
         footHtml += '<button id="btn-open-book-colors-detail" type="button" class="btn btn-ghost btn-sm">Colores</button>';
         if (state.isAdmin) {
           footHtml += '<button id="btn-open-edit-book" type="button" class="btn btn-ghost btn-sm">Editar</button>';
           footHtml += '<button id="btn-open-delete-book" type="button" class="btn btn-danger-ghost btn-sm">Eliminar</button>';
         }
-        footHtml += '</div>';
+        footHtml += '</div><div class="detail-foot-primary">';
         footHtml += '<button id="btn-detail-notebook" type="button" class="btn btn-secondary">Cuaderno (' + unlocked + ')</button>';
         footHtml += '<button id="btn-detail-read" type="button" class="btn btn-primary">Leer ahora</button>';
+        footHtml += '</div>';
         $('book-detail-foot').innerHTML = footHtml;
 
         $('btn-toggle-offline').addEventListener('click', async () => {
@@ -5572,6 +5691,7 @@
             startTarget = state.epubBook.locations.cfiFromPercentage(state.currentPct / 100);
           }
           await mountRendition(startTarget);
+          if (state.typo.flow === 'paginated') showPaginatedTapGuide();
           $('reader-sync-status').textContent = 'Sincronizado';
         } catch (err) {
           $('reader-sync-status').textContent = 'Error al abrir EPUB';
@@ -5581,6 +5701,33 @@
               '<p>Verifica que <code>' + escapeHtml(book.epub_path) + '</code> esté subido en tu repositorio de GitHub Pages.</p>' +
             '</div>';
         }
+      }
+
+      let paginatedGuideTimer = null;
+      let paginatedGuideHideTimer = null;
+      function hidePaginatedTapGuide() {
+        clearTimeout(paginatedGuideTimer);
+        clearTimeout(paginatedGuideHideTimer);
+        const el = $('paginated-tap-guide');
+        if (!el) return;
+        el.classList.remove('is-visible');
+        paginatedGuideHideTimer = setTimeout(() => {
+          el.classList.add('hidden');
+        }, 360);
+      }
+      function showPaginatedTapGuide() {
+        if (state.typo.flow !== 'paginated') return;
+        const ded = $('dedication-overlay');
+        if (ded && !ded.classList.contains('hidden')) return;
+        const el = $('paginated-tap-guide');
+        if (!el) return;
+        clearTimeout(paginatedGuideTimer);
+        clearTimeout(paginatedGuideHideTimer);
+        el.classList.remove('hidden');
+        requestAnimationFrame(() => el.classList.add('is-visible'));
+        paginatedGuideTimer = setTimeout(() => {
+          hidePaginatedTapGuide();
+        }, 2500);
       }
 
       async function mountRendition(targetCfi) {
@@ -5945,18 +6092,17 @@
           });
         });
 
-        // Botón discreto en esquina para notas del Kindle en este capítulo que no se pudieron pintar en el DOM
+        // Indicador discreto en la barra inferior solo si hay notas del capítulo actual sin resaltar en pantalla
         const curChap = (state.currentChapterTitle || '').trim().toLowerCase();
-        state.unmatchedChapterNotes = notes.filter((n) => {
+        state.unmatchedChapterNotes = curChap ? notes.filter((n) => {
           if (n.epub_cfi || matchedIds.has(n.note_id)) return false;
           const nChap = (n.chapter_title || '').trim().toLowerCase();
-          if (curChap && nChap && nChap === curChap) return true;
-          return Math.abs((Number(n.progress_pct) || 0) - state.currentPct) <= 4;
-        });
+          return nChap && nChap === curChap;
+        }) : [];
         const fab = $('btn-kindle-unmatched');
         if (state.unmatchedChapterNotes.length > 0) {
           const c = state.unmatchedChapterNotes.length;
-          $('kindle-unmatched-label').textContent = c === 1 ? '1 nota aquí' : (c + ' notas aquí');
+          $('kindle-unmatched-label').textContent = c === 1 ? '1 nota del cap.' : (c + ' notas del cap.');
           fab.classList.remove('hidden');
         } else {
           fab.classList.add('hidden');
@@ -7645,6 +7791,11 @@
               target = state.epubBook.locations.cfiFromPercentage(state.currentPct / 100);
             }
             mountRendition(target);
+            if (nextFlow === 'paginated') {
+              showPaginatedTapGuide();
+            } else {
+              hidePaginatedTapGuide();
+            }
             showToast(nextFlow === 'scrolled' ? 'Modo scroll vertical activado.' : 'Modo paginado activado.');
           }
           return;
@@ -7762,7 +7913,9 @@
 
       $('btn-start-reading-after-dedication').addEventListener('click', () => {
         $('dedication-overlay').classList.add('hidden');
+        if (state.typo.flow === 'paginated') showPaginatedTapGuide();
       });
+      $('paginated-tap-guide').addEventListener('click', hidePaginatedTapGuide);
 
       $('btn-kindle-unmatched').addEventListener('click', () => {
         if (state.unmatchedChapterNotes.length === 1) {
@@ -7915,7 +8068,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v2.7.0';
+      const APP_VERSION = 'v2.8.0';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
