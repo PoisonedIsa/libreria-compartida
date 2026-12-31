@@ -2232,8 +2232,10 @@
 
     @media (max-width: 680px) {
       .topbar-inner {
-        flex-direction: column;
-        align-items: stretch;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
       }
       .topbar-controls {
         justify-content: space-between;
@@ -3138,48 +3140,59 @@
 
     @media (max-width: 720px) {
       .brand-divider { display: none; }
-      .topbar-inner { padding: 0.6rem 0.85rem; gap: 0.5rem; }
+      .topbar-inner {
+        padding: calc(0.6rem + env(safe-area-inset-top, 0px)) 0.85rem 0.55rem;
+        gap: 0.5rem;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand-wrap {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
       .topbar-nav {
         order: 3;
         width: 100%;
         justify-content: flex-start;
         border-top: 1px solid var(--border-hairline);
         padding-top: 0.45rem;
-        gap: 0.2rem;
+        gap: 0.25rem;
+        overflow-x: auto;
+        scrollbar-width: none;
       }
-      .gallery-rail { display: none; }
+      .topbar-nav::-webkit-scrollbar { display: none; }
       .gallery-shell {
-        width: 100%;
-        height: auto;
+        max-width: 100%;
+        height: 392px;
+      }
+      .gallery-rail {
+        width: 34px;
+        padding: 0.85rem 0;
       }
       .gallery-panels {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        width: 100%;
-      }
-      .gallery-panel,
-      .gallery-panel.is-featured {
-        width: auto;
-        flex: none;
-        height: auto;
-        aspect-ratio: 2 / 3;
-        padding: 0.7rem 0.55rem 0.8rem;
-      }
-      .gallery-panel .gallery-panel-bg {
-        filter: none;
-        transform: scale(1);
-        opacity: 0.94;
-      }
-      .gallery-panel .gallery-panel-spine-title {
-        display: none;
-      }
-      .gallery-panel .gallery-panel-badges {
-        opacity: 1;
-      }
-      .gallery-panel .gallery-panel-meta {
         display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
       }
-      .gallery-panel-title { font-size: 1.05rem; }
+      .gallery-panel {
+        width: 68px;
+        flex: 0 0 68px;
+        height: 392px;
+        padding: 0.75rem 0.35rem 0.85rem;
+      }
+      .gallery-panel.is-featured {
+        width: min(260px, calc(100vw - 116px));
+        flex: 0 0 min(260px, calc(100vw - 116px));
+        height: 392px;
+        padding: 0.85rem 0.75rem 0.9rem;
+      }
+      .gallery-panel-spine-title span {
+        font-size: 0.82rem;
+      }
+      .gallery-panel-title { font-size: 1.08rem; }
       .book-color-row {
         grid-template-columns: 34px 84px 1fr 30px;
         gap: 0.35rem;
@@ -3329,7 +3342,7 @@
       <div id="bookshelf-container"></div>
     </main>
     <footer class="app-version-footer" aria-label="Versión de la página web">
-      <span>Lectura Compartida · Web <strong id="app-version-badge">v2.4.0</strong></span>
+      <span>Lectura Compartida · Web <strong id="app-version-badge">v2.5.0</strong></span>
     </footer>
   </div>
 
@@ -7330,12 +7343,15 @@
         const card = ev.target.closest('[data-book-id]');
         if (!card) return;
         const bid = card.dataset.bookId;
-        const isDesktopGallery = state.viewMode === 'gallery' && window.innerWidth > 720 && card.classList.contains('gallery-panel');
-        if (isDesktopGallery && !card.classList.contains('is-featured')) {
+        const isAccordionGallery = state.viewMode === 'gallery' && card.classList.contains('gallery-panel');
+        if (isAccordionGallery && !card.classList.contains('is-featured')) {
           state.featuredGalleryBookId = bid;
           $('bookshelf-container').querySelectorAll('.gallery-panel').forEach((el) => {
             el.classList.toggle('is-featured', el.dataset.bookId === bid);
           });
+          try {
+            card.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+          } catch (e) {}
           return;
         }
         openBookDetail(bid);
@@ -7701,7 +7717,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v2.4.0';
+      const APP_VERSION = 'v2.5.0';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
