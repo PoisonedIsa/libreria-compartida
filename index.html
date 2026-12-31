@@ -667,6 +667,180 @@
       color: var(--accent-terracotta, #C86D51);
     }
 
+
+
+    /* Fase 6: Series de libros (#1, #2, #3...) */
+    .series-form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: 0.65rem;
+    }
+    .series-vol-badge {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      z-index: 3;
+      padding: 0.14rem 0.44rem;
+      border-radius: 6px;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background: rgba(20, 17, 14, 0.84);
+      color: #F4ECE0;
+      border: 1px solid rgba(244, 236, 224, 0.25);
+      pointer-events: none;
+    }
+    .detail-series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.18rem 0.56rem;
+      margin: 0 0 0.55rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      background: rgba(200, 109, 81, 0.13);
+      color: var(--accent-terracotta, #C86D51);
+      border: 1px solid rgba(200, 109, 81, 0.28);
+    }
+    .series-group-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terracotta, #C86D51);
+      font-weight: 600;
+      margin-right: 0.4rem;
+    }
+
+    /* Fase 5: Selector visual de símbolos Lucide dentro del libro */
+    .symbol-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      background: #1B1815;
+      color: #F4ECE0;
+      border: 1px solid rgba(244, 236, 224, 0.16);
+      margin-bottom: 0.6rem;
+    }
+    .symbol-preview-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+    .symbol-preview-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(244, 236, 224, 0.08);
+      border: 1px solid rgba(244, 236, 224, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #F4ECE0;
+      flex-shrink: 0;
+    }
+    .symbol-preview-badge svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+    }
+    .symbol-preview-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .symbol-preview-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #F6EFE4;
+    }
+    .symbol-preview-sub {
+      font-size: 0.72rem;
+      color: rgba(244, 236, 224, 0.66);
+    }
+    .symbol-cats-bar {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 0.45rem 0;
+      scrollbar-width: none;
+    }
+    .symbol-cats-bar::-webkit-scrollbar { display: none; }
+    .symbol-cat-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-parchment);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 0.24rem 0.62rem;
+      font-size: 0.74rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .symbol-cat-chip.active {
+      background: var(--accent-terracotta, #C86D51);
+      border-color: var(--accent-terracotta, #C86D51);
+      color: #FFFDF8;
+    }
+    .symbol-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 0.42rem;
+      max-height: 208px;
+      overflow-y: auto;
+      padding: 0.35rem 0.15rem;
+    }
+    .symbol-pick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.22rem;
+      padding: 0.48rem 0.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .symbol-pick-btn:hover {
+      border-color: var(--accent-terracotta, #C86D51);
+      transform: translateY(-1px);
+    }
+    .symbol-pick-btn.active {
+      border-color: var(--accent-terracotta, #C86D51);
+      background: rgba(200, 109, 81, 0.14);
+      color: var(--accent-terracotta, #C86D51);
+    }
+    .symbol-pick-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+    }
+    .symbol-pick-btn span {
+      font-size: 0.65rem;
+      color: var(--ink-muted);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .symbol-pick-btn.active span {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
     /* Fase 4: Íconos Lucide en emblema de lomo/portada */
     .gallery-panel-emblem svg.lucide {
       width: 21px;
@@ -2971,6 +3145,7 @@
             </button>
             <div id="shelves-dropdown" class="editorial-dropdown align-left hidden" role="menu"></div>
           </div>
+          <button type="button" class="nav-link-btn" data-main-nav="series">Series</button>
           <button type="button" class="nav-link-btn" data-main-nav="history">Historial</button>
         </nav>
 
@@ -3388,9 +3563,37 @@
           <select id="edit-book-shelf" class="input" required></select>
           <p class="field-hint" style="margin:0.3rem 0 0;font-size:0.76rem;color:var(--ink-muted);">Para crear o renombrar repisas, usa el menú «Repisas» arriba.</p>
         </div>
+        <div class="series-form-row">
+          <div class="field">
+            <label for="edit-book-series">Serie (opcional)</label>
+            <input id="edit-book-series" class="input" type="text" list="series-datalist" placeholder="Ej. El Archivo de las Tormentas" maxlength="120" />
+            <datalist id="series-datalist"></datalist>
+          </div>
+          <div class="field">
+            <label for="edit-book-series-order">Volumen #</label>
+            <input id="edit-book-series-order" class="input" type="number" step="0.5" min="0" placeholder="1" />
+          </div>
+        </div>
         <div class="field">
           <label for="edit-book-dedication">Dedicatoria</label>
           <textarea id="edit-book-dedication" class="textarea" placeholder="Una nota breve para quien abra este libro..."></textarea>
+        </div>
+        <div class="field">
+          <label>Símbolo del libro (aparece en el lomo y la portada)</label>
+          <input type="hidden" id="edit-book-icon" value="" />
+          <div class="symbol-preview-bar">
+            <div class="symbol-preview-left">
+              <span id="edit-book-icon-preview" class="symbol-preview-badge"></span>
+              <div class="symbol-preview-text">
+                <span id="edit-book-icon-name" class="symbol-preview-title">Automático</span>
+                <span class="symbol-preview-sub">Vista previa en el lomo</span>
+              </div>
+            </div>
+            <button id="btn-reset-book-icon" type="button" class="btn btn-ghost btn-sm" style="color:#E8DCC8;border-color:rgba(244,236,224,0.22);">Automático</button>
+          </div>
+          <input id="edit-book-icon-search" class="input" type="search" placeholder="Buscar símbolo (ej. luna, espada, llave, flor...)" autocomplete="off" />
+          <div id="edit-book-icon-cats" class="symbol-cats-bar"></div>
+          <div id="edit-book-icon-grid" class="symbol-picker-grid"></div>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
           <button type="button" class="btn btn-ghost" data-close-dialog="edit-book-dialog">Cancelar</button>
@@ -4111,6 +4314,7 @@
           const k = b.dataset.mainNav;
           const isAct = (k === 'books' && state.mainNav === 'books') ||
                         (k === 'shelves' && state.mainNav === 'shelves') ||
+                        (k === 'series' && state.mainNav === 'series') ||
                         (k === 'history' && state.mainNav === 'history');
           b.classList.toggle('active', isAct);
         });
@@ -4229,6 +4433,86 @@
         { id: 'objetos', label: 'Objetos', icons: ['clock', 'anchor', 'coffee', 'music', 'palette', 'camera', 'map', 'bell'] }
       ];
 
+
+      const LUCIDE_ICON_LABELS = {
+        'sparkles': 'Magia', 'crown': 'Corona', 'castle': 'Castillo', 'sword': 'Espada',
+        'wand-2': 'Varita', 'flame': 'Fuego', 'shield': 'Escudo', 'scroll-text': 'Pergamino',
+        'heart': 'Corazón', 'flower-2': 'Flor', 'feather': 'Pluma', 'mail': 'Carta',
+        'gem': 'Gema', 'infinity': 'Infinito', 'hand-heart': 'Cariño', 'ribbon': 'Lazo',
+        'eye': 'Ojo', 'key-round': 'Llave', 'lock': 'Candado', 'search': 'Lupa',
+        'footprints': 'Huellas', 'skull': 'Calavera', 'fingerprint': 'Indicio', 'compass': 'Brújula',
+        'atom': 'Átomo', 'orbit': 'Órbita', 'telescope': 'Telescopio', 'flask-conical': 'Poción',
+        'dna': 'ADN', 'cpu': 'Circuito', 'rocket': 'Cohete', 'magnet': 'Imán',
+        'leaf': 'Hoja', 'trees': 'Bosque', 'mountain': 'Montaña', 'sprout': 'Brote',
+        'waves': 'Olas', 'sun': 'Sol', 'wind': 'Viento', 'snowflake': 'Nieve',
+        'moon': 'Luna', 'star': 'Estrella', 'cloud-moon': 'Noche', 'eclipse': 'Eclipse',
+        'lamp': 'Farol', 'ghost': 'Espectro', 'moon-star': 'Astro', 'bird': 'Ave',
+        'book-open': 'Libro', 'library': 'Librería', 'bookmark': 'Marcapág.', 'pen-tool': 'Tinta',
+        'glasses': 'Lentes', 'hourglass': 'Reloj arena', 'scale': 'Balanza', 'landmark': 'Templo',
+        'clock': 'Reloj', 'anchor': 'Ancla', 'coffee': 'Café', 'music': 'Música',
+        'palette': 'Arte', 'camera': 'Cámara', 'map': 'Mapa', 'bell': 'Campana'
+      };
+      let editIconActiveCat = 'all';
+
+      function updateEditBookIconPreview() {
+        const iconName = ($('edit-book-icon').value || '').trim();
+        const prevEl = $('edit-book-icon-preview');
+        const nameEl = $('edit-book-icon-name');
+        if (!prevEl || !nameEl) return;
+        if (iconName) {
+          prevEl.innerHTML = '<i data-lucide="' + escapeHtml(iconName) + '"></i>';
+          nameEl.textContent = LUCIDE_ICON_LABELS[iconName] || iconName;
+          refreshLucideIcons(prevEl);
+        } else {
+          prevEl.innerHTML = getLogoSvg('libro');
+          nameEl.textContent = 'Automático (según posición)';
+        }
+      }
+
+      function renderEditBookIconPicker() {
+        const catsEl = $('edit-book-icon-cats');
+        const gridEl = $('edit-book-icon-grid');
+        if (!catsEl || !gridEl) return;
+
+        const selected = ($('edit-book-icon').value || '').trim();
+        const q = ($('edit-book-icon-search').value || '').trim().toLowerCase();
+
+        // Render category tabs
+        const catTabs = [{ id: 'all', label: 'Todas' }].concat(
+          LUCIDE_SYMBOL_CATEGORIES.map((c) => ({ id: c.id, label: c.label }))
+        );
+        catsEl.innerHTML = catTabs.map((c) =>
+          '<button type="button" class="symbol-cat-chip' + (editIconActiveCat === c.id ? ' active' : '') + '" data-icon-cat="' + c.id + '">' + escapeHtml(c.label) + '</button>'
+        ).join('');
+
+        // Gather matching icons
+        const items = [];
+        LUCIDE_SYMBOL_CATEGORIES.forEach((cat) => {
+          if (!q && editIconActiveCat !== 'all' && cat.id !== editIconActiveCat) return;
+          cat.icons.forEach((name) => {
+            const label = LUCIDE_ICON_LABELS[name] || name;
+            if (q) {
+              const hay = (name + ' ' + label + ' ' + cat.label).toLowerCase();
+              if (!hay.includes(q)) return;
+            }
+            items.push({ name, label });
+          });
+        });
+
+        if (items.length === 0) {
+          gridEl.innerHTML = '<p style="grid-column:1/-1;margin:0.6rem 0;font-size:0.8rem;color:var(--ink-muted);text-align:center;">Sin símbolos para esa búsqueda.</p>';
+        } else {
+          gridEl.innerHTML = items.map((it) =>
+            '<button type="button" class="symbol-pick-btn' + (selected === it.name ? ' active' : '') + '" data-pick-book-icon="' + escapeHtml(it.name) + '" title="' + escapeHtml(it.label) + '">' +
+              '<i data-lucide="' + escapeHtml(it.name) + '"></i>' +
+              '<span>' + escapeHtml(it.label) + '</span>' +
+            '</button>'
+          ).join('');
+          refreshLucideIcons(gridEl);
+        }
+        updateEditBookIconPreview();
+      }
+
       function renderBookEmblemMarkup(book, fallbackIdx) {
         const iconName = String((book && book.book_icon) || '').trim().toLowerCase();
         if (iconName && /^[a-z0-9-]+$/.test(iconName) && window.lucide) {
@@ -4308,6 +4592,8 @@
             epub_path: book.epub_path || '',
             cover_path: book.cover_path || '',
             book_icon: book.book_icon || '',
+            serie_nombre: book.serie_nombre || '',
+            serie_orden: book.serie_orden || '',
             metadata: {
               editorial: meta.editorial || '',
               idioma: meta.idioma || '',
@@ -4495,7 +4781,7 @@
           const pct = Number(b.my_progress) || 0;
           if (state.mainNav === 'history' && pct <= 0) return false;
           if (q) {
-            const hay = ((b.titulo || '') + ' ' + (b.autor || '') + ' ' + (b.estante || '')).toLowerCase();
+            const hay = ((b.titulo || '') + ' ' + (b.autor || '') + ' ' + (b.estante || '') + ' ' + (b.serie_nombre || '')).toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -4524,16 +4810,17 @@
         const viewBar = $('active-view-bar');
         const heading = $('active-view-heading');
         const clearBtn = $('btn-clear-view-filter');
-        const hasFilter = state.mainNav === 'shelves' || state.mainNav === 'history' || state.shelfFilter !== 'all' || Boolean(state.searchQuery.trim());
+        const hasFilter = state.mainNav === 'shelves' || state.mainNav === 'series' || state.mainNav === 'history' || state.shelfFilter !== 'all' || Boolean(state.searchQuery.trim());
         if (hasFilter) {
           let title = 'Libros';
           if (state.searchQuery.trim()) title = 'Resultados para “' + state.searchQuery.trim() + '”';
           else if (state.mainNav === 'history') title = 'Historial de lectura';
+          else if (state.mainNav === 'series') title = 'Series de libros';
           else if (state.shelfFilter !== 'all') title = state.shelfFilter;
           else if (state.mainNav === 'shelves') title = 'Todas las repisas';
           heading.innerHTML = escapeHtml(title) + '<span class="active-view-sub">' + visibleBooks.length + (visibleBooks.length === 1 ? ' libro' : ' libros') + '</span>';
           viewBar.classList.remove('hidden');
-          clearBtn.classList.toggle('hidden', state.mainNav === 'shelves' && state.shelfFilter === 'all' && !state.searchQuery.trim());
+          clearBtn.classList.toggle('hidden', (state.mainNav === 'shelves' || state.mainNav === 'series') && state.shelfFilter === 'all' && !state.searchQuery.trim());
         } else {
           viewBar.classList.add('hidden');
         }
@@ -4597,6 +4884,80 @@
           return;
         }
 
+        // VISTA 0.5: SERIES AGRUPADAS Y ORDENADAS POR VOLUMEN (#1, #2, #3...)
+        if (state.mainNav === 'series') {
+          const seriesMap = new Map();
+          const standalone = [];
+          visibleBooks.forEach((b) => {
+            const sName = String(b.serie_nombre || '').trim();
+            if (sName) {
+              if (!seriesMap.has(sName)) seriesMap.set(sName, []);
+              seriesMap.get(sName).push(b);
+            } else {
+              standalone.push(b);
+            }
+          });
+
+          if (seriesMap.size === 0) {
+            container.innerHTML =
+              '<div class="empty-state">' +
+                '<h3>Todavía no has agrupado ninguna serie</h3>' +
+                '<p>Abre cualquier libro, pulsa <strong>Editar</strong> y escribe el nombre de su serie y número de volumen (<code>1</code>, <code>2</code>, <code>3</code>...) para verlos ordenados aquí.</p>' +
+              '</div>';
+            return;
+          }
+
+          const sortedSeriesNames = Array.from(seriesMap.keys()).sort((a, b) => a.localeCompare(b, 'es'));
+          let sHtml = '';
+          const renderSeriesCard = (book) => {
+            const pct = Number(book.my_progress) || 0;
+            const unlocked = Number(book.unlocked_notes_count) || 0;
+            const vol = Number(book.serie_orden) || 0;
+            const badge = unlocked > 0
+              ? '<span class="notes-badge" title="Notas desbloqueadas"><svg class="icon-svg" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' + unlocked + '</span>'
+              : '';
+            const volMark = vol > 0 ? '<span class="series-vol-badge">Vol. ' + escapeHtml(String(vol)) + '</span>' : '';
+            const offlineMark = state.offlineBookIds.has(book.book_id)
+              ? '<span class="offline-badge" title="Guardado offline en este dispositivo"><svg class="icon-svg" style="width:13px;height:13px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>'
+              : '';
+            return (
+              '<button type="button" class="book-item" data-book-id="' + escapeHtml(book.book_id) + '">' +
+                '<div class="book-cover-wrap">' + badge + offlineMark + volMark + renderCoverMarkup(book) + '</div>' +
+                '<div class="book-caption">' +
+                  '<p class="book-title-sm">' + escapeHtml(decodeHtmlEntities(book.titulo)) + '</p>' +
+                  '<p class="book-author-sm">' + escapeHtml(book.autor || 'Autor desconocido') + '</p>' +
+                  '<div class="progress-track"><div class="progress-fill" style="width:' + Math.min(100, pct) + '%"></div></div>' +
+                '</div>' +
+              '</button>'
+            );
+          };
+
+          sortedSeriesNames.forEach((sName) => {
+            const list = seriesMap.get(sName).slice().sort((a, b) => {
+              const oa = Number(a.serie_orden) || 9999;
+              const ob = Number(b.serie_orden) || 9999;
+              if (oa !== ob) return oa - ob;
+              return (a.titulo || '').localeCompare(b.titulo || '', 'es');
+            });
+            sHtml += '<section class="shelf-section">';
+            sHtml += '<div class="shelf-header"><span class="series-group-tag">Serie</span><h2 class="shelf-title">' + escapeHtml(sName) + '</h2><span class="shelf-count">' + list.length + (list.length === 1 ? ' volumen' : ' volúmenes') + '</span></div>';
+            sHtml += '<div class="shelf-stage"><div class="shelf-books">' + list.map(renderSeriesCard).join('') + '</div></div></section>';
+          });
+
+          if (standalone.length > 0) {
+            sHtml += '<section class="shelf-section is-collapsed">';
+            sHtml += '<button type="button" class="shelf-header shelf-toggle-btn" data-toggle-shelf="__standalone__" aria-expanded="false">' +
+              '<svg class="shelf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
+              '<h2 class="shelf-title">Libros independientes</h2>' +
+              '<span class="shelf-count">' + standalone.length + (standalone.length === 1 ? ' libro' : ' libros') + '</span>' +
+            '</button>';
+            sHtml += '<div class="shelf-stage"><div class="shelf-books">' + standalone.map(renderSeriesCard).join('') + '</div></div></section>';
+          }
+
+          container.innerHTML = sHtml;
+          return;
+        }
+
         // VISTA 1: GALERÍA ACORDEÓN (1 portada de frente + demás libros de lomo — estilo Wilderwick)
         if (state.viewMode === 'gallery' && state.mainNav !== 'shelves') {
           let activeFeatured = state.featuredGalleryBookId;
@@ -4619,6 +4980,10 @@
             const offlineMark = state.offlineBookIds.has(book.book_id)
               ? '<span class="gallery-mini-badge" title="Guardado offline">Offline</span>'
               : '';
+            const volNum = Number(book.serie_orden) || 0;
+            const seriesMark = volNum > 0
+              ? '<span class="gallery-mini-badge" title="' + escapeHtml(book.serie_nombre || 'Serie') + '">Vol. ' + escapeHtml(String(volNum)) + '</span>'
+              : '';
             const notesMark = unlocked > 0
               ? '<span class="gallery-mini-badge">' + unlocked + (unlocked === 1 ? ' nota' : ' notas') + '</span>'
               : '';
@@ -4631,7 +4996,7 @@
                 '<div class="gallery-panel-vignette" aria-hidden="true"></div>' +
                 '<div class="gallery-panel-top">' +
                   '<span class="gallery-panel-emblem" aria-hidden="true">' + renderBookEmblemMarkup(book, idx) + '</span>' +
-                  '<div class="gallery-panel-badges">' + notesMark + offlineMark + '</div>' +
+                  '<div class="gallery-panel-badges">' + seriesMark + notesMark + offlineMark + '</div>' +
                 '</div>' +
                 '<div class="gallery-panel-spine-title" aria-hidden="true"><span>' + escapeHtml(decodeHtmlEntities(book.titulo)) + '</span></div>' +
                 '<div class="gallery-panel-bottom">' +
@@ -4692,7 +5057,7 @@
               : '';
             html +=
               '<button type="button" class="book-item" data-book-id="' + escapeHtml(book.book_id) + '"' + (state.isAdmin ? ' draggable="true"' : '') + '>' +
-                '<div class="book-cover-wrap">' + badge + offlineMark + renderCoverMarkup(book) + '</div>' +
+                '<div class="book-cover-wrap">' + badge + offlineMark + (Number(book.serie_orden) > 0 ? '<span class="series-vol-badge">Vol. ' + escapeHtml(String(book.serie_orden)) + '</span>' : '') + renderCoverMarkup(book) + '</div>' +
                 '<div class="book-caption">' +
                   '<p class="book-title-sm">' + escapeHtml(book.titulo) + '</p>' +
                   '<p class="book-author-sm">' + escapeHtml(book.autor || 'Autor desconocido') + '</p>' +
@@ -4770,6 +5135,7 @@
             '<div class="detail-cover-box">' + renderCoverMarkup(book) + '</div>' +
             '<div>' +
               '<p style="margin:0 0 0.25rem;font-family:var(--font-reading);font-style:italic;font-size:1.05rem;color:var(--ink-secondary);">' + escapeHtml(book.autor || 'Autor desconocido') + '</p>' +
+              (book.serie_nombre ? '<div class="detail-series-pill">' + escapeHtml(book.serie_nombre) + (Number(book.serie_orden) > 0 ? ' · Vol. ' + escapeHtml(String(book.serie_orden)) : '') + '</div>' : '') +
               (state.isAdmin
                 ? '<div class="detail-move-row"><span>Repisa:</span><select class="detail-move-select" id="detail-move-shelf-select" aria-label="Mover a repisa">' +
                     getAllShelvesForActiveLibrary().map((s) => '<option value="' + escapeHtml(s) + '"' + (s === (book.estante || 'General') ? ' selected' : '') + '>' + escapeHtml(s) + '</option>').join('') +
@@ -5882,7 +6248,17 @@
           '<option value="' + escapeHtml(s) + '"' + (s === curShelf ? ' selected' : '') + '>' + escapeHtml(s) + '</option>'
         ).join('');
         if (curShelf) $('edit-book-shelf').value = curShelf;
+        const existingSeries = Array.from(new Set(state.books.map((b) => String(b.serie_nombre || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'es'));
+        if ($('series-datalist')) {
+          $('series-datalist').innerHTML = existingSeries.map((s) => '<option value="' + escapeHtml(s) + '"></option>').join('');
+        }
+        $('edit-book-series').value = book.serie_nombre || '';
+        $('edit-book-series-order').value = Number(book.serie_orden) > 0 ? String(book.serie_orden) : '';
         $('edit-book-dedication').value = book.dedicatoria || '';
+        $('edit-book-icon').value = book.book_icon || '';
+        $('edit-book-icon-search').value = '';
+        editIconActiveCat = 'all';
+        renderEditBookIconPicker();
         $('edit-book-dialog').showModal();
       }
 
@@ -5903,7 +6279,9 @@
             dedicatoria: $('edit-book-dedication').value.trim(),
             epub_path: book.epub_path,
             cover_path: book.cover_path,
-            book_icon: book.book_icon || '',
+            book_icon: ($('edit-book-icon').value || '').trim(),
+            serie_nombre: ($('edit-book-series').value || '').trim(),
+            serie_orden: ($('edit-book-series-order').value || '').trim(),
             metadata: book.metadata || {}
           });
           $('edit-book-dialog').close();
@@ -6930,6 +7308,33 @@
         if (ev.key === 'ArrowRight') state.rendition && state.rendition.next();
         if (ev.key === 'ArrowLeft') state.rendition && state.rendition.prev();
       });
+
+      // Fase 5: Eventos del selector visual de símbolos Lucide
+      if ($('edit-book-icon-search')) {
+        $('edit-book-icon-search').addEventListener('input', () => renderEditBookIconPicker());
+      }
+      if ($('edit-book-icon-cats')) {
+        $('edit-book-icon-cats').addEventListener('click', (ev) => {
+          const btn = ev.target.closest('[data-icon-cat]');
+          if (!btn) return;
+          editIconActiveCat = btn.dataset.iconCat;
+          renderEditBookIconPicker();
+        });
+      }
+      if ($('edit-book-icon-grid')) {
+        $('edit-book-icon-grid').addEventListener('click', (ev) => {
+          const btn = ev.target.closest('[data-pick-book-icon]');
+          if (!btn) return;
+          $('edit-book-icon').value = btn.dataset.pickBookIcon;
+          renderEditBookIconPicker();
+        });
+      }
+      if ($('btn-reset-book-icon')) {
+        $('btn-reset-book-icon').addEventListener('click', () => {
+          $('edit-book-icon').value = '';
+          renderEditBookIconPicker();
+        });
+      }
 
       window.addEventListener('load', () => refreshLucideIcons());
 
