@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#ECE1C9" />
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-  <script>(function(){try{var p=localStorage.getItem("in_folio_app_palette_v1");var t=localStorage.getItem("lectura_compartida_app_theme_v3");var isDark=p?p.indexOf("dark-")===0:(t==="dark");if(p){document.documentElement.setAttribute("data-palette",p);}if(isDark){document.documentElement.setAttribute("data-app-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",p==="dark-slate"?"#12161C":(p==="dark-forest"?"#121814":"#161310"));}}catch(e){}})();</script>
+  <script>(function(){try{var bgMap={"light-birch":"#ECE1C9","light-olive":"#F2EFE6","light-linen":"#F7F4EE","light-rose":"#F5ECE9","light-parchment":"#EFE4CE","dark-espresso":"#161310","dark-slate":"#12161C","dark-forest":"#121814","dark-velvet":"#191216","dark-obsidian":"#0E0E10"};var p=localStorage.getItem("in_folio_app_palette_v1");var t=localStorage.getItem("lectura_compartida_app_theme_v3");if(!p||!bgMap[p]){p=(t==="dark")?(localStorage.getItem("in_folio_default_dark_palette_v1")||"dark-espresso"):(localStorage.getItem("in_folio_default_light_palette_v1")||"light-birch");}if(!bgMap[p])p="light-birch";var isDark=p.indexOf("dark-")===0;document.documentElement.setAttribute("data-palette",p);document.documentElement.setAttribute("data-app-theme",isDark?"dark":"light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",bgMap[p]);}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
@@ -292,37 +292,57 @@
       max-width: 30ch;
     }
 
-    .login-loading-overlay {
+    .login-loading-overlay,
+    .book-loading-overlay {
       position: fixed;
       inset: 0;
-      z-index: 30;
+      z-index: 60;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.9rem;
+      gap: 0.85rem;
       padding: 1.5rem;
-      background: rgba(16, 13, 11, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #FAF4E8;
+      background: color-mix(in srgb, var(--surface-paper) 94%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--ink-primary);
       text-align: center;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.26s ease;
     }
 
-    .login-loading-overlay.is-visible {
+    .login-loading-overlay.is-visible,
+    .book-loading-overlay.is-visible {
       opacity: 1;
       pointer-events: auto;
+    }
+
+    .book-loading-cover {
+      width: 84px;
+      aspect-ratio: 2 / 3;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: var(--shadow-book);
+      background: var(--surface-parchment);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 0.2rem;
+    }
+
+    .book-loading-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .login-spinner-ring {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1.8px solid rgba(236, 225, 201, 0.22);
-      border-top-color: #CFA96F;
+      border: 2px solid var(--border-strong);
+      border-top-color: var(--accent-gold, var(--accent-burgundy));
       animation: infolioSpin 0.85s linear infinite;
     }
 
@@ -332,23 +352,24 @@
 
     .login-loading-title {
       font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 500;
+      font-size: 1.48rem;
+      font-weight: 600;
       letter-spacing: 0.02em;
-      color: #FAF4E8;
+      color: var(--ink-primary);
       margin: 0;
+      max-width: 26ch;
     }
 
     .login-loading-sub {
       font-size: 0.84rem;
-      color: rgba(236, 225, 201, 0.76);
-      margin: -0.45rem 0 0;
-      max-width: 28ch;
+      color: var(--ink-secondary);
+      margin: -0.35rem 0 0;
+      max-width: 30ch;
     }
 
     @keyframes appViewFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .app-view-entering {
@@ -1384,7 +1405,7 @@
       -webkit-overflow-scrolling: touch;
       scroll-snap-type: x proximity;
       gap: 1.15rem;
-      align-items: flex-end;
+      align-items: flex-start;
       position: relative;
       z-index: 2;
       padding: 0.25rem 0.2rem 0.55rem;
@@ -1536,7 +1557,9 @@
       font-family: var(--font-display);
       font-size: 1.02rem;
       font-weight: 600;
-      line-height: 1.15;
+      line-height: 1.18;
+      min-height: 2.36em;
+      height: 2.36em;
       color: var(--ink-primary);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -4424,7 +4447,182 @@
       background: rgba(18, 24, 20, 0.92);
     }
 
-    /* Selector visual de 6 temas */
+    html[data-palette="light-rose"] {
+      --surface-paper: #F5ECE9;
+      --surface-parchment: #EBDDD8;
+      --surface-card: #FBF5F3;
+      --surface-wood-top: #D7BDB5;
+      --surface-wood-face: #C1A299;
+      --ink-primary: #382426;
+      --ink-secondary: #5E4347;
+      --ink-muted: #846A6E;
+      --accent-burgundy: #8C4A52;
+      --accent-burgundy-hover: #733A41;
+      --accent-earth: #A16B5A;
+      --accent-gold: #C79E72;
+      --accent-sage: #677A6B;
+      --border-hairline: rgba(56, 36, 38, 0.14);
+      --border-strong: rgba(56, 36, 38, 0.28);
+    }
+
+    html[data-palette="light-rose"] .topbar {
+      background: rgba(245, 236, 233, 0.94);
+    }
+
+    html[data-palette="light-parchment"] {
+      --surface-paper: #EFE4CE;
+      --surface-parchment: #E4D4B4;
+      --surface-card: #F7EFE0;
+      --surface-wood-top: #CEB58E;
+      --surface-wood-face: #B59668;
+      --ink-primary: #2E2419;
+      --ink-secondary: #574734;
+      --ink-muted: #7C6A52;
+      --accent-burgundy: #6B4C2A;
+      --accent-burgundy-hover: #53391E;
+      --accent-earth: #8B6336;
+      --accent-gold: #B58A4A;
+      --accent-sage: #5D6949;
+      --border-hairline: rgba(46, 36, 25, 0.15);
+      --border-strong: rgba(46, 36, 25, 0.3);
+    }
+
+    html[data-palette="light-parchment"] .topbar {
+      background: rgba(239, 228, 206, 0.94);
+    }
+
+    html[data-palette="dark-velvet"] {
+      --surface-paper: #191216;
+      --surface-parchment: #241A20;
+      --surface-card: #2B2026;
+      --surface-wood-top: #3C2C35;
+      --surface-wood-face: #2E2128;
+      --ink-primary: #EFE3E6;
+      --ink-secondary: #C5B2B8;
+      --ink-muted: #937E86;
+      --accent-burgundy: #C97A8E;
+      --accent-burgundy-hover: #DA91A3;
+      --accent-earth: #D2AE72;
+      --accent-gold: #D2AE72;
+      --accent-sage: #859E8E;
+      --border-hairline: rgba(239, 227, 230, 0.13);
+      --border-strong: rgba(239, 227, 230, 0.25);
+    }
+
+    html[data-palette="dark-velvet"] .topbar {
+      background: rgba(25, 18, 22, 0.92);
+    }
+
+    html[data-palette="dark-obsidian"] {
+      --surface-paper: #0E0E10;
+      --surface-parchment: #17171A;
+      --surface-card: #1E1E22;
+      --surface-wood-top: #2E2C29;
+      --surface-wood-face: #22201E;
+      --ink-primary: #EDEDEA;
+      --ink-secondary: #B8B7B2;
+      --ink-muted: #84837E;
+      --accent-burgundy: #C5A267;
+      --accent-burgundy-hover: #D8BC83;
+      --accent-earth: #C5A267;
+      --accent-gold: #D8BC83;
+      --accent-sage: #7E9687;
+      --border-hairline: rgba(237, 237, 234, 0.13);
+      --border-strong: rgba(237, 237, 234, 0.26);
+    }
+
+    html[data-palette="dark-obsidian"] .topbar {
+      background: rgba(14, 14, 16, 0.93);
+    }
+
+    /* Secciones plegables en Bibliotecas y PINs */
+    .admin-collapsible {
+      margin-top: 1.05rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--surface-parchment);
+      overflow: hidden;
+    }
+
+    .admin-collapsible-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.78rem 0.95rem;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      user-select: none;
+    }
+
+    .admin-collapsible-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .admin-collapsible-summary::after {
+      content: '▾';
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .admin-collapsible[open] .admin-collapsible-summary::after {
+      transform: rotate(180deg);
+    }
+
+    .admin-collapsible-body {
+      padding: 0.85rem 0.95rem 1rem;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--surface-card);
+    }
+
+    .theme-mode-group-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0.75rem 0 0.42rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .theme-mode-group-title:first-child {
+      margin-top: 0;
+    }
+
+    .theme-default-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.08rem 0.42rem;
+      border-radius: 999px;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(207, 169, 111, 0.22);
+      color: var(--accent-earth, #8D5830);
+      border: 1px solid rgba(207, 169, 111, 0.5);
+    }
+
+    html[data-app-theme="dark"] .theme-default-pill {
+      color: var(--accent-gold, #CFA96F);
+    }
+
+    .profile-version-note {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* Selector visual de 10 temas */
     .theme-swatches-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4621,7 +4819,23 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin: 0.08rem 0 0;
+      margin: 0.06rem 0 0;
+    }
+
+    .continue-ribbon-progress {
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      line-height: 1.28;
+      margin: 0.18rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.5rem;
+    }
+
+    .continue-ribbon-progress-sep {
+      opacity: 0.45;
     }
 
     .continue-ribbon-bar {
@@ -4641,22 +4855,30 @@
 
     @media (max-width: 860px) {
       .topbar-inner {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
         flex-wrap: nowrap !important;
-        padding: 0.52rem 0.9rem !important;
+        padding: 0.52rem 0.85rem !important;
         gap: 0.5rem !important;
       }
 
       .brand-wrap {
-        flex: 1;
-        min-width: 0;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        display: flex !important;
+        justify-content: flex-start !important;
       }
 
       .brand-trigger {
         max-width: 100%;
+        justify-content: flex-start !important;
+        text-align: left !important;
       }
 
       .brand-text-col {
         min-width: 0;
+        text-align: left !important;
       }
 
       .brand-title {
@@ -4674,52 +4896,81 @@
       }
 
       .topbar-actions {
-        flex-shrink: 0;
-        gap: 0.2rem !important;
+        flex: 0 0 auto !important;
+        justify-content: flex-end !important;
+        gap: 0.15rem !important;
       }
 
       .main-shell {
         padding-top: 0.85rem !important;
-        padding-bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)) !important;
       }
 
-      .app-version-footer {
-        padding-bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px)) !important;
-      }
-
-      /* Barra inferior discreta y elegante, anclada suavemente al borde inferior */
+      /* Barra inferior fija, homogénea y con auto-ocultado al bajar */
       .mobile-bottom-nav {
+        position: fixed !important;
         left: 0 !important;
         right: 0 !important;
         bottom: 0 !important;
-        transform: none !important;
+        z-index: 45 !important;
+        transform: translateY(0) !important;
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
         width: 100% !important;
+        max-width: none !important;
         border-radius: 0 !important;
-        padding: 0.35rem 0.5rem calc(0.42rem + env(safe-area-inset-bottom, 0px)) !important;
-        background: color-mix(in srgb, var(--surface-paper) 92%, transparent) !important;
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        align-items: center !important;
+        gap: 0.15rem !important;
+        padding: 0.36rem 0.35rem calc(0.42rem + env(safe-area-inset-bottom, 0px)) !important;
+        background: color-mix(in srgb, var(--surface-paper) 94%, transparent) !important;
         border: none !important;
         border-top: 1px solid var(--border-hairline) !important;
         box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
       }
 
+      .mobile-bottom-nav.is-hidden-scroll {
+        transform: translateY(110%) !important;
+        pointer-events: none !important;
+      }
+
       html[data-app-theme="dark"] .mobile-bottom-nav {
-        background: color-mix(in srgb, var(--surface-paper) 94%, transparent) !important;
+        background: color-mix(in srgb, var(--surface-paper) 95%, transparent) !important;
         box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35) !important;
       }
 
       .mbnav-btn {
         position: relative;
+        width: 100% !important;
+        min-width: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.18rem !important;
         background: transparent !important;
+        border: none !important;
         border-radius: 10px !important;
-        padding: 0.3rem 0.15rem 0.38rem !important;
+        padding: 0.3rem 0.1rem 0.38rem !important;
         color: var(--ink-muted) !important;
         font-size: 0.65rem !important;
+        font-weight: 500 !important;
+      }
+
+      .mbnav-btn .icon-svg {
+        width: 20px !important;
+        height: 20px !important;
+      }
+
+      .mbnav-btn .mbnav-avatar-ring {
+        width: 20px !important;
+        height: 20px !important;
       }
 
       .mbnav-btn.active {
         background: transparent !important;
         color: var(--accent-burgundy) !important;
-        font-weight: 600;
+        font-weight: 600 !important;
       }
 
       html[data-app-theme="dark"] .mbnav-btn.active {
@@ -4739,9 +4990,10 @@
       }
 
       .mbnav-add-btn {
-        width: 36px !important;
-        height: 36px !important;
-        border-radius: 50% !important;
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 10px !important;
+        border: none !important;
         background: transparent !important;
         border: 1.5px solid var(--accent-earth, #8D5830) !important;
         color: var(--accent-earth, #8D5830) !important;
@@ -4947,8 +5199,9 @@
         <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         <span>Repisas</span>
       </button>
-      <button id="mbnav-upload-btn" type="button" class="mbnav-add-btn" title="Subir libro (.epub)" aria-label="Subir libro">
-        <svg class="icon-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <button id="mbnav-upload-btn" type="button" class="mbnav-btn" title="Subir libro (.epub)" aria-label="Subir libro">
+        <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <span>Subir</span>
       </button>
       <button type="button" class="mbnav-btn" data-mbnav="history">
         <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -4959,15 +5212,18 @@
         <span>Perfil</span>
       </button>
     </nav>
-    <footer class="app-version-footer" aria-label="Versión de la página web">
-      <span>In-Folio · Web <strong id="app-version-badge">v3.0.1</strong></span>
-    </footer>
   </div>
 
   <!-- ======================================================================
        VISTA 3: LECTOR EPUB INTEGRADO (MÓVIL-FIRST + MODO OSCURO)
        ====================================================================== -->
   <section id="reader-view" class="reader-view hidden" data-theme="cream" data-flow="paginated" aria-label="Lector EPUB">
+    <div id="book-loading-overlay" class="book-loading-overlay" aria-live="polite" aria-hidden="true">
+      <div id="book-loading-cover" class="book-loading-cover hidden"></div>
+      <div class="login-spinner-ring" aria-hidden="true"></div>
+      <p id="book-loading-title" class="login-loading-title">Abriendo libro...</p>
+      <p id="book-loading-sub" class="login-loading-sub">Preparando páginas y notas compartidas</p>
+    </div>
     <button id="btn-exit-clean" type="button" class="exit-clean-fab hidden">Mostrar menú</button>
 
     <header class="reader-bar">
@@ -5234,8 +5490,11 @@
       <div class="dialog-body">
         <div id="admin-libraries-list"></div>
 
-        <form id="admin-library-form" style="margin-top:1.15rem;padding-top:1.1rem;border-top:1px solid var(--border-strong);">
-          <h3 id="admin-form-title" style="font-family:var(--font-display);font-size:1.35rem;margin:0 0 0.85rem;">Nueva biblioteca</h3>
+        <details id="admin-form-collapse" class="admin-collapsible">
+          <summary id="admin-form-summary" class="admin-collapsible-summary">+ Nueva biblioteca</summary>
+          <div class="admin-collapsible-body">
+        <form id="admin-library-form">
+          <h3 id="admin-form-title" class="hidden" style="font-family:var(--font-display);font-size:1.25rem;margin:0 0 0.85rem;">Nueva biblioteca</h3>
           <input type="hidden" id="admin-lib-id" />
           <div class="field">
             <label for="admin-lib-name">Nombre de la biblioteca</label>
@@ -5292,9 +5551,13 @@
             <button id="btn-save-library" type="submit" class="btn btn-primary">Guardar biblioteca</button>
           </div>
         </form>
+          </div>
+        </details>
 
-        <section id="admin-tags-section" style="margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid var(--border-strong);">
-          <h3 style="font-family:var(--font-display);font-size:1.35rem;margin:0 0 0.25rem;">Significado de los 10 colores</h3>
+        <details id="admin-tags-collapse" class="admin-collapsible">
+          <summary class="admin-collapsible-summary">Significado de los 10 colores</summary>
+          <div class="admin-collapsible-body">
+        <section id="admin-tags-section">
           <p style="margin:0 0 0.85rem;font-size:0.82rem;color:var(--ink-muted);">
             Base fija de 10 colores para <strong id="admin-tags-lib-name">esta biblioteca</strong> (9 categorías + 1 para Otros). Puedes cambiar el significado de cada color cuando quieras.
           </p>
@@ -5304,6 +5567,8 @@
             <button id="btn-save-tags" type="button" class="btn btn-primary btn-sm">Guardar significados</button>
           </div>
         </section>
+          </div>
+        </details>
 
         <section id="admin-archived-libs-section" class="hidden" style="margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid var(--border-strong);">
           <h3 style="font-family:var(--font-display);font-size:1.35rem;margin:0 0 0.35rem;">Bibliotecas archivadas</h3>
@@ -5493,7 +5758,7 @@
           <button type="button" class="avatar-tab-btn" data-av-tab="face">Rostro</button>
           <button type="button" class="avatar-tab-btn" data-av-tab="accessories">Accesorios</button>
           <button type="button" class="avatar-tab-btn" data-av-tab="style">Ropa y tinta</button>
-          <button type="button" class="avatar-tab-btn" data-av-tab="themes">Temas (6)</button>
+          <button type="button" class="avatar-tab-btn" data-av-tab="themes">Temas (10)</button>
         </div>
 
         <div id="av-panel-hair" data-av-panel="hair">
@@ -5534,11 +5799,12 @@
         </div>
 
         <div id="av-panel-themes" data-av-panel="themes" class="hidden">
-          <p style="margin:0 0 0.65rem;font-size:0.82rem;color:var(--ink-secondary);">Elige el ambiente de toda la biblioteca (3 claros y 3 oscuros):</p>
-          <div id="app-theme-swatches" class="theme-swatches-grid"></div>
+          <p style="margin:0 0 0.65rem;font-size:0.82rem;color:var(--ink-secondary);">Elige tu tema favorito para <strong>modo claro</strong> y otro para <strong>modo oscuro</strong>. Quedan guardados en este navegador:</p>
+          <div id="app-theme-swatches"></div>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.95rem;padding-top:0.75rem;border-top:1px solid var(--border-hairline);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-top:0.95rem;padding-top:0.75rem;border-top:1px solid var(--border-hairline);">
+          <span class="profile-version-note">In-Folio · Web <span id="app-version-badge">v3.1.0</span></span>
           <button id="btn-save-avatar" type="button" class="btn btn-primary btn-sm">Guardar cambios</button>
         </div>
       </div>
@@ -7395,12 +7661,40 @@
       // ======================================================================
       // LECTOR EPUB INTEGRADO (MÓVIL-FIRST + TEMAS + SWIPE)
       // ======================================================================
+      function showBookLoadingOverlay(book, subText) {
+        const ov = $('book-loading-overlay');
+        if (!ov) return;
+        if ($('book-loading-title')) $('book-loading-title').textContent = (book && book.titulo) ? book.titulo : 'Abriendo libro...';
+        if ($('book-loading-sub')) $('book-loading-sub').textContent = subText || 'Preparando páginas y notas compartidas...';
+        const cov = $('book-loading-cover');
+        if (cov) {
+          if (book && book.cover_path) {
+            cov.innerHTML = '<img src="' + escapeHtml(book.cover_path) + '" alt="" />';
+            cov.classList.remove('hidden');
+          } else {
+            cov.innerHTML = '';
+            cov.classList.add('hidden');
+          }
+        }
+        ov.setAttribute('aria-hidden', 'false');
+        ov.classList.add('is-visible');
+      }
+
+      function hideBookLoadingOverlay() {
+        const ov = $('book-loading-overlay');
+        if (!ov) return;
+        ov.classList.remove('is-visible');
+        ov.setAttribute('aria-hidden', 'true');
+      }
+
       async function openReader(book, preloadedData) {
         if (book && book.book_id) {
           try { localStorage.setItem('in_folio_last_book_id_v1', String(book.book_id)); } catch (_) {}
         }
         closeAllDropdowns();
         $('app-view').classList.add('hidden');
+        $('reader-view').classList.remove('hidden', 'distraction-free');
+        showBookLoadingOverlay(book, 'Cargando progreso y notas...');
         state.selectedBook = book;
         state.featuredGalleryBookId = book.book_id;
         try {
@@ -7470,10 +7764,13 @@
           if (state.currentPct > 0.5) {
             startTarget = state.epubBook.locations.cfiFromPercentage(state.currentPct / 100);
           }
+          showBookLoadingOverlay(book, 'Renderizando páginas...');
           await mountRendition(startTarget);
+          hideBookLoadingOverlay();
           if (state.typo.flow === 'paginated') showPaginatedTapGuide();
           $('reader-sync-status').textContent = 'Sincronizado';
         } catch (err) {
+          hideBookLoadingOverlay();
           $('reader-sync-status').textContent = 'Error al abrir EPUB';
           $('epub-viewer').innerHTML =
             '<div class="empty-state" style="margin-top:3rem;">' +
@@ -8812,6 +9109,8 @@
 
       function resetAdminLibraryForm() {
         $('admin-form-title').textContent = 'Nueva biblioteca';
+        if ($('admin-form-summary')) $('admin-form-summary').textContent = '+ Nueva biblioteca';
+        if ($('admin-form-collapse')) $('admin-form-collapse').open = false;
         $('admin-lib-id').value = '';
         $('admin-lib-name').value = '';
         $('admin-u1-name').value = 'PoisonedIsa';
@@ -8828,6 +9127,8 @@
       function populateAdminEditForm(libraryId) {
         const lib = state.libraries.find((l) => l.library_id === libraryId);
         if (!lib) return;
+        if ($('admin-form-collapse')) $('admin-form-collapse').open = true;
+        if ($('admin-form-summary')) $('admin-form-summary').textContent = 'Editando: ' + lib.nombre;
         $('admin-form-title').textContent = 'Editando: ' + lib.nombre;
         $('admin-lib-id').value = lib.library_id;
         $('admin-lib-name').value = lib.nombre;
@@ -9342,7 +9643,7 @@
       applyAppTheme(state.appTheme);
 
       $('btn-login-theme').addEventListener('click', () => {
-        applyAppTheme(state.appTheme === 'dark' ? 'light' : 'dark');
+        toggleLightDarkWithDefaults();
       });
 
       // Selector de bibliotecas en barra superior (solo admin 33133)
@@ -9467,8 +9768,7 @@
         if (wasHidden) dd.classList.remove('hidden');
       });
       $('gear-toggle-theme').addEventListener('click', () => {
-        const curPal = getSavedAppPaletteId();
-        applyAppPalette(curPal.startsWith('dark-') ? 'light-birch' : 'dark-espresso');
+        toggleLightDarkWithDefaults();
         closeAllDropdowns();
       });
       $('gear-refresh-books').addEventListener('click', () => {
@@ -10175,7 +10475,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.0.1';
+      const APP_VERSION = 'v3.1.0';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
@@ -10818,49 +11118,105 @@
       //         PROGRESO DUAL, HERO CONTINUAR LEYENDO Y BARRA INFERIOR MÓVIL
       // ======================================================================
       const APP_PALETTE_KEY = 'in_folio_app_palette_v1';
+      const DEFAULT_LIGHT_PALETTE_KEY = 'in_folio_default_light_palette_v1';
+      const DEFAULT_DARK_PALETTE_KEY = 'in_folio_default_dark_palette_v1';
       const APP_PALETTES = [
-        { id: 'light-birch', name: 'Abedul', mode: 'light', tag: 'Claro · Clásico', bg: '#ECE1C9', ink: '#342B22', accent: '#793B2B', gold: '#CFA96F' },
-        { id: 'light-olive', name: 'Marfil y Oliva', mode: 'light', tag: 'Claro · Botánico', bg: '#F2EFE6', ink: '#262E24', accent: '#4E5D46', gold: '#BFA065' },
-        { id: 'light-linen', name: 'Papel de Lino', mode: 'light', tag: 'Claro · Museo', bg: '#F7F4EE', ink: '#2B2520', accent: '#395065', gold: '#B89352' },
-        { id: 'dark-espresso', name: 'Espresso', mode: 'dark', tag: 'Oscuro · Cálido', bg: '#161310', ink: '#ECE1C9', accent: '#C97761', gold: '#CFA96F' },
-        { id: 'dark-slate', name: 'Museo Nocturno', mode: 'dark', tag: 'Oscuro · Pizarra', bg: '#12161C', ink: '#E6E8EC', accent: '#7FA3C2', gold: '#C8A86E' },
-        { id: 'dark-forest', name: 'Bosque de Tinta', mode: 'dark', tag: 'Oscuro · Musgo', bg: '#121814', ink: '#E8E3D5', accent: '#C47B63', gold: '#B9A66B' }
+        { id: 'light-birch', name: 'Abedul', mode: 'light', tag: 'Clásico', bg: '#ECE1C9', ink: '#342B22', accent: '#793B2B', gold: '#CFA96F' },
+        { id: 'light-olive', name: 'Marfil y Oliva', mode: 'light', tag: 'Botánico', bg: '#F2EFE6', ink: '#262E24', accent: '#4E5D46', gold: '#BFA065' },
+        { id: 'light-linen', name: 'Papel de Lino', mode: 'light', tag: 'Museo', bg: '#F7F4EE', ink: '#2B2520', accent: '#395065', gold: '#B89352' },
+        { id: 'light-rose', name: 'Rosa Antiguo', mode: 'light', tag: 'Romántico', bg: '#F5ECE9', ink: '#382426', accent: '#8C4A52', gold: '#C79E72' },
+        { id: 'light-parchment', name: 'Tinta Sepia', mode: 'light', tag: 'Archivo', bg: '#EFE4CE', ink: '#2E2419', accent: '#6B4C2A', gold: '#B58A4A' },
+        { id: 'dark-espresso', name: 'Espresso', mode: 'dark', tag: 'Cálido', bg: '#161310', ink: '#ECE1C9', accent: '#C97761', gold: '#CFA96F' },
+        { id: 'dark-slate', name: 'Museo Nocturno', mode: 'dark', tag: 'Pizarra', bg: '#12161C', ink: '#E6E8EC', accent: '#7FA3C2', gold: '#C8A86E' },
+        { id: 'dark-forest', name: 'Bosque de Tinta', mode: 'dark', tag: 'Musgo', bg: '#121814', ink: '#E8E3D5', accent: '#C47B63', gold: '#B9A66B' },
+        { id: 'dark-velvet', name: 'Terciopelo Vino', mode: 'dark', tag: 'Gótico', bg: '#191216', ink: '#EFE3E6', accent: '#C97A8E', gold: '#D2AE72' },
+        { id: 'dark-obsidian', name: 'Obsidiana', mode: 'dark', tag: 'Contraste', bg: '#0E0E10', ink: '#EDEDEA', accent: '#C5A267', gold: '#D8BC83' }
       ];
+
+      function getDefaultLightPaletteId() {
+        try {
+          const saved = localStorage.getItem(DEFAULT_LIGHT_PALETTE_KEY);
+          if (saved && APP_PALETTES.some((p) => p.id === saved && p.mode === 'light')) return saved;
+        } catch (_) {}
+        return 'light-birch';
+      }
+
+      function getDefaultDarkPaletteId() {
+        try {
+          const saved = localStorage.getItem(DEFAULT_DARK_PALETTE_KEY);
+          if (saved && APP_PALETTES.some((p) => p.id === saved && p.mode === 'dark')) return saved;
+        } catch (_) {}
+        return 'dark-espresso';
+      }
 
       function getSavedAppPaletteId() {
         try {
           const saved = localStorage.getItem(APP_PALETTE_KEY);
           if (saved && APP_PALETTES.some((p) => p.id === saved)) return saved;
         } catch (_) {}
-        return state.appTheme === 'dark' ? 'dark-espresso' : 'light-birch';
+        return state.appTheme === 'dark' ? getDefaultDarkPaletteId() : getDefaultLightPaletteId();
       }
 
       function applyAppPalette(paletteId) {
         const pal = APP_PALETTES.find((p) => p.id === paletteId) || APP_PALETTES[0];
         document.documentElement.setAttribute('data-palette', pal.id);
-        try { localStorage.setItem(APP_PALETTE_KEY, pal.id); } catch (_) {}
+        try {
+          localStorage.setItem(APP_PALETTE_KEY, pal.id);
+          if (pal.mode === 'light') {
+            localStorage.setItem(DEFAULT_LIGHT_PALETTE_KEY, pal.id);
+          } else {
+            localStorage.setItem(DEFAULT_DARK_PALETTE_KEY, pal.id);
+          }
+        } catch (_) {}
         applyAppTheme(pal.mode);
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute('content', pal.bg);
         renderAppThemeSwatches();
       }
 
+      function toggleLightDarkWithDefaults() {
+        const curPal = getSavedAppPaletteId();
+        const isDark = curPal.startsWith('dark-');
+        applyAppPalette(isDark ? getDefaultLightPaletteId() : getDefaultDarkPaletteId());
+      }
+
       function renderAppThemeSwatches() {
         const grid = $('app-theme-swatches');
         if (!grid) return;
         const activeId = getSavedAppPaletteId();
-        grid.innerHTML = APP_PALETTES.map((p) =>
-          '<button type="button" class="theme-swatch-card' + (p.id === activeId ? ' is-selected' : '') + '" data-select-palette="' + p.id + '">' +
-            '<div class="theme-swatch-dots">' +
-              '<span class="theme-swatch-dot" style="background:' + p.bg + ';"></span>' +
-              '<span class="theme-swatch-dot" style="background:' + p.ink + ';"></span>' +
-              '<span class="theme-swatch-dot" style="background:' + p.accent + ';"></span>' +
-              '<span class="theme-swatch-dot" style="background:' + p.gold + ';"></span>' +
+        const defLight = getDefaultLightPaletteId();
+        const defDark = getDefaultDarkPaletteId();
+        const renderGroup = (mode, title, defId) => {
+          const items = APP_PALETTES.filter((p) => p.mode === mode);
+          return (
+            '<div class="theme-mode-group-title">' +
+              '<span>' + escapeHtml(title) + '</span>' +
             '</div>' +
-            '<div class="theme-swatch-name">' + escapeHtml(p.name) + '</div>' +
-            '<div class="theme-swatch-tag">' + escapeHtml(p.tag) + '</div>' +
-          '</button>'
-        ).join('');
+            '<div class="theme-swatches-grid">' +
+              items.map((p) => {
+                const isDef = p.id === defId;
+                return (
+                  '<button type="button" class="theme-swatch-card' + (p.id === activeId ? ' is-selected' : '') + '" data-select-palette="' + p.id + '">' +
+                    '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.25rem;">' +
+                      '<div class="theme-swatch-dots">' +
+                        '<span class="theme-swatch-dot" style="background:' + p.bg + ';"></span>' +
+                        '<span class="theme-swatch-dot" style="background:' + p.ink + ';"></span>' +
+                        '<span class="theme-swatch-dot" style="background:' + p.accent + ';"></span>' +
+                        '<span class="theme-swatch-dot" style="background:' + p.gold + ';"></span>' +
+                      '</div>' +
+                      (isDef ? '<span class="theme-default-pill">Default</span>' : '') +
+                    '</div>' +
+                    '<div class="theme-swatch-name">' + escapeHtml(p.name) + '</div>' +
+                    '<div class="theme-swatch-tag">' + escapeHtml(p.tag) + '</div>' +
+                  '</button>'
+                );
+              }).join('') +
+            '</div>'
+          );
+        };
+        grid.innerHTML =
+          renderGroup('light', 'Modo claro (5)', defLight) +
+          renderGroup('dark', 'Modo oscuro (5)', defDark);
       }
 
       const AVATAR_HAIR_STYLES = [
@@ -11298,9 +11654,9 @@
         const myPct = Math.max(0, Math.min(100, Number(heroBook.my_progress) || 0));
         const partnerPct = state.role === 'u2' ? (Number(heroBook.progreso_u1) || 0) : (Number(heroBook.progreso_u2) || 0);
         const partnerName = lib && !lib.is_private ? (state.role === 'u2' ? lib.u1_name : lib.u2_name) : '';
-        const progressText = partnerName
-          ? ('Tú ' + myPct.toFixed(0) + '% · ' + partnerName + ' ' + partnerPct.toFixed(0) + '%')
-          : (myPct.toFixed(0) + '% leído');
+        const progressHtml = partnerName
+          ? ('<span>Tú <strong>' + myPct.toFixed(0) + '%</strong></span><span class="continue-ribbon-progress-sep">·</span><span>' + escapeHtml(partnerName) + ' <strong>' + partnerPct.toFixed(0) + '%</strong></span>')
+          : ('<span><strong>' + myPct.toFixed(0) + '%</strong> leído</span>');
         host.classList.remove('hidden');
         host.innerHTML =
           '<div class="continue-ribbon">' +
@@ -11308,7 +11664,8 @@
             '<div class="continue-ribbon-info">' +
               '<div class="continue-ribbon-eyebrow">✦ ' + (myPct > 0 ? 'Continuar leyendo' : 'Siguiente lectura') + '</div>' +
               '<h2 class="continue-ribbon-title">' + escapeHtml(heroBook.titulo) + '</h2>' +
-              '<p class="continue-ribbon-sub">' + escapeHtml(heroBook.autor || 'Autor desconocido') + ' · ' + escapeHtml(progressText) + '</p>' +
+              '<p class="continue-ribbon-sub">' + escapeHtml(heroBook.autor || 'Autor desconocido') + '</p>' +
+              '<div class="continue-ribbon-progress">' + progressHtml + '</div>' +
             '</div>' +
             '<button id="btn-hero-resume" type="button" class="btn btn-primary btn-sm" style="flex-shrink:0;">' + (myPct > 0 ? 'Seguir' : 'Leer') + '</button>' +
             '<div class="continue-ribbon-bar"><div class="continue-ribbon-bar-fill" style="width:' + myPct + '%"></div></div>' +
@@ -11354,8 +11711,29 @@
             nb.classList.toggle('active', nb.dataset.mainNav === target);
           });
           renderBookshelf();
+          if ($('mobile-bottom-nav')) $('mobile-bottom-nav').classList.remove('is-hidden-scroll');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+
+        let lastMbNavScrollY = window.scrollY || 0;
+        let mbNavScrollTicking = false;
+        window.addEventListener('scroll', () => {
+          if (mbNavScrollTicking) return;
+          mbNavScrollTicking = true;
+          requestAnimationFrame(() => {
+            mbNavScrollTicking = false;
+            const nav = $('mobile-bottom-nav');
+            if (!nav || $('app-view').classList.contains('hidden')) return;
+            const curY = Math.max(0, window.scrollY || 0);
+            const delta = curY - lastMbNavScrollY;
+            if (curY <= 48 || delta < -6) {
+              nav.classList.remove('is-hidden-scroll');
+            } else if (delta > 10 && curY > 80) {
+              nav.classList.add('is-hidden-scroll');
+            }
+            lastMbNavScrollY = curY;
+          });
+        }, { passive: true });
       }
       if ($('profile-avatar-dialog')) {
         $('profile-avatar-dialog').addEventListener('click', (ev) => {
