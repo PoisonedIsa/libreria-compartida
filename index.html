@@ -1188,6 +1188,17 @@
       display: none;
     }
 
+    .reader-view.distraction-free .reader-nav-btn {
+      display: none;
+    }
+
+    .reader-view.distraction-free .reader-stage {
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
     .exit-clean-fab {
       position: fixed;
       top: calc(0.65rem + env(safe-area-inset-top, 0px));
@@ -1496,6 +1507,37 @@
     /* ========================================================================
        TARJETAS ESTILO PAPEL PEGADO (NOTAS Y RESPUESTAS)
        ======================================================================== */
+    .sticky-note-locked {
+      background: color-mix(in srgb, var(--paper-card) 86%, var(--paper-bg));
+      border: 1.5px dashed var(--border-strong, var(--border));
+      opacity: 0.9;
+    }
+    .sticky-locked-body {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      margin: 0.45rem 0 0.55rem;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--ink-primary) 5%, transparent);
+      color: var(--ink-secondary);
+      font-size: 0.86rem;
+      font-family: var(--font-reading);
+      font-style: italic;
+    }
+    .sticky-locked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
     .sticky-note {
       border-radius: 3px;
       padding: 1rem 1.05rem;
@@ -5494,12 +5536,43 @@
         view._lcGesturesBound = true;
         let startX = 0;
         let startY = 0;
+        let startTime = 0;
+        let lastTouchTapAt = 0;
+
+        const isInteractiveTarget = (target) => {
+          if (!target || !target.closest) return false;
+          return Boolean(target.closest('a, button, input, textarea, select, [data-epubcfi], g.epubjs-hl'));
+        };
+
+        const handlePageTap = (clientX, target) => {
+          if (state.typo.flow === 'scrolled') return;
+          if (isInteractiveTarget(target)) return;
+          const sel = view.window && view.window.getSelection ? view.window.getSelection() : null;
+          if (sel && sel.toString().trim().length > 0) return;
+          if (!$('typography-popover').classList.contains('hidden')) {
+            $('typography-popover').classList.add('hidden');
+            return;
+          }
+
+          const rect = view.iframe ? view.iframe.getBoundingClientRect() : null;
+          const globalX = rect ? (rect.left + clientX) : clientX;
+          const ratio = globalX / Math.max(1, window.innerWidth);
+
+          if (ratio <= 0.30) {
+            if (state.rendition) state.rendition.prev();
+          } else if (ratio >= 0.70) {
+            if (state.rendition) state.rendition.next();
+          } else if ($('reader-view').classList.contains('distraction-free')) {
+            $('btn-exit-clean').classList.toggle('hidden');
+          }
+        };
 
         view.document.addEventListener('touchstart', (ev) => {
           if (state.typo.flow === 'scrolled') return;
           if (ev.touches.length !== 1) return;
           startX = ev.touches[0].clientX;
           startY = ev.touches[0].clientY;
+          startTime = Date.now();
         }, { passive: true });
 
         view.document.addEventListener('touchend', (ev) => {
@@ -5508,22 +5581,36 @@
           const sel = view.window.getSelection();
           if (sel && sel.toString().trim().length > 0) return;
 
-          const dx = ev.changedTouches[0].clientX - startX;
-          const dy = ev.changedTouches[0].clientY - startY;
+          const touch = ev.changedTouches[0];
+          const dx = touch.clientX - startX;
+          const dy = touch.clientY - startY;
+          const dt = Date.now() - startTime;
+
           if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            lastTouchTapAt = Date.now();
             if (dx < 0) state.rendition && state.rendition.next();
             else state.rendition && state.rendition.prev();
+            return;
+          }
+
+          if (Math.abs(dx) < 14 && Math.abs(dy) < 14 && dt < 380) {
+            lastTouchTapAt = Date.now();
+            handlePageTap(touch.clientX, ev.target);
           }
         }, { passive: true });
+
+        view.document.addEventListener('click', (ev) => {
+          if (Date.now() - lastTouchTapAt < 500) return;
+          handlePageTap(ev.clientX, ev.target);
+        });
       }
 
       function closeReader() {
         clearTimeout(state.progressTimer);
         hideSelectionFab();
         $('typography-popover').classList.add('hidden');
+        exitReaderFullscreen(false);
         $('reader-view').classList.add('hidden');
-        $('reader-view').classList.remove('distraction-free');
-        $('btn-exit-clean').classList.add('hidden');
         if (state.pin) $('app-view').classList.remove('hidden');
         if (state.epubBook) {
           try { state.epubBook.destroy(); } catch (e) {}
@@ -6117,29 +6204,69 @@
       function renderNotebookList() {
         const list = $('notebook-list');
         const notes = (state.bookData && state.bookData.notes) ? state.bookData.notes : [];
+        const lockedStubs = (state.bookData && Array.isArray(state.bookData.locked_stubs)) ? state.bookData.locked_stubs : [];
         const replies = (state.bookData && state.bookData.replies) ? state.bookData.replies : [];
         const lib = state.bookData ? state.bookData.library : getActiveLibrary();
-        const filtered = notes.filter((n) => {
+        const userPct = Number((state.bookData && state.bookData.user_progress) || 0);
+
+        const matchesFilter = (n, isLocked) => {
           if (state.notebookTagFilter !== 'all' && resolveNoteTag(n, lib).id !== state.notebookTagFilter) return false;
           if (state.notebookAuthorFilter === 'u1' && n.autor !== 'u1') return false;
           if (state.notebookAuthorFilter === 'u2' && n.autor !== 'u2') return false;
-          if (state.notebookPhotoOnly && !n.image_data) return false;
+          if (state.notebookPhotoOnly && (isLocked || !n.image_data)) return false;
           return true;
+        };
+
+        const combined = [];
+        notes.forEach((n) => {
+          if (matchesFilter(n, false)) combined.push({ item: n, locked: false });
+        });
+        lockedStubs.forEach((s) => {
+          if (matchesFilter(s, true)) combined.push({ item: s, locked: true });
+        });
+        combined.sort((a, b) => {
+          const pa = Number(a.item.progress_pct || 0);
+          const pb = Number(b.item.progress_pct || 0);
+          if (pa !== pb) return pa - pb;
+          return String(a.item.created_at || '').localeCompare(String(b.item.created_at || ''));
         });
 
-        if (filtered.length === 0) {
-          list.innerHTML = '<p style="color:var(--ink-muted);font-family:var(--font-reading);font-style:italic;">Aún no hay notas desbloqueadas con este filtro.</p>';
+        if (combined.length === 0) {
+          list.innerHTML = '<p style="color:var(--ink-muted);font-family:var(--font-reading);font-style:italic;">Aún no hay notas con este filtro.</p>';
           return;
         }
 
-        list.innerHTML = filtered.map((n) => {
-          const repCount = replies.filter((r) => r.note_id === n.note_id).length;
+        list.innerHTML = combined.map((entry) => {
+          const n = entry.item;
           const slot = resolveNoteTag(n, lib);
+          const targetPct = Number(n.progress_pct || 0);
+
+          if (entry.locked) {
+            const remaining = Math.max(0.1, targetPct - userPct);
+            return (
+              '<article class="sticky-note sticky-note-locked">' +
+                '<div class="sticky-meta">' +
+                  '<span class="sticky-tag"><span class="color-dot" style="background:' + escapeHtml(slot.color) + ';"></span>' + escapeHtml(slot.label) + '</span>' +
+                  '<span>' + escapeHtml(getAuthorDisplayName(n.autor, lib)) + ' · ' + targetPct.toFixed(1) + '%</span>' +
+                '</div>' +
+                '<div class="sticky-locked-body">' +
+                  '<span aria-hidden="true">🔒</span>' +
+                  '<span>Nota bloqueada sin spoilers. Se abrirá automáticamente cuando llegues al <strong>' + targetPct.toFixed(1) + '%</strong> del libro.</span>' +
+                '</div>' +
+                '<div class="sticky-actions">' +
+                  '<span style="color:var(--ink-muted);">' + escapeHtml(n.chapter_title || 'Más adelante en el libro') + '</span>' +
+                  '<span class="sticky-locked-pill">Faltan +' + remaining.toFixed(1) + '%</span>' +
+                '</div>' +
+              '</article>'
+            );
+          }
+
+          const repCount = replies.filter((r) => r.note_id === n.note_id).length;
           return (
             '<article class="sticky-note" style="--note-bg:' + escapeHtml(slot.bg) + ';--note-border:' + escapeHtml(slot.border) + ';">' +
               '<div class="sticky-meta">' +
                 '<span class="sticky-tag"><span class="color-dot" style="background:' + escapeHtml(slot.color) + ';"></span>' + escapeHtml(slot.label) + '</span>' +
-                '<span>' + escapeHtml(getAuthorDisplayName(n.autor, lib)) + ' · ' + Number(n.progress_pct || 0).toFixed(1) + '%</span>' +
+                '<span>' + escapeHtml(getAuthorDisplayName(n.autor, lib)) + ' · ' + targetPct.toFixed(1) + '%</span>' +
               '</div>' +
               (n.quote_text ? '<blockquote class="sticky-quote">“' + escapeHtml(n.quote_text) + '”</blockquote>' : '') +
               (n.note_text ? '<p class="sticky-text">' + escapeHtml(n.note_text) + '</p>' : '') +
@@ -7194,19 +7321,58 @@
       $('btn-close-notebook').addEventListener('click', () => $('notebook-drawer').classList.add('hidden'));
       $('btn-toggle-typo').addEventListener('click', () => $('typography-popover').classList.toggle('hidden'));
 
-      $('btn-toggle-clean').addEventListener('click', () => {
+      function resizeReaderSoon() {
+        setTimeout(() => {
+          try {
+            if (state.rendition && typeof state.rendition.resize === 'function') {
+              state.rendition.resize();
+            }
+          } catch (e) {}
+        }, 180);
+      }
+
+      function enterReaderFullscreen() {
         $('typography-popover').classList.add('hidden');
         $('reader-view').classList.add('distraction-free');
         $('btn-exit-clean').classList.remove('hidden');
-      });
-      $('btn-reader-expand').addEventListener('click', () => {
-        $('typography-popover').classList.add('hidden');
-        $('reader-view').classList.add('distraction-free');
-        $('btn-exit-clean').classList.remove('hidden');
-      });
-      $('btn-exit-clean').addEventListener('click', () => {
+        try {
+          const el = document.documentElement;
+          if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            if (el.requestFullscreen) {
+              const p = el.requestFullscreen({ navigationUI: 'hide' });
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            } else if (el.webkitRequestFullscreen) {
+              el.webkitRequestFullscreen();
+            }
+          }
+        } catch (e) {}
+        resizeReaderSoon();
+      }
+
+      function exitReaderFullscreen(doResize = true) {
         $('reader-view').classList.remove('distraction-free');
         $('btn-exit-clean').classList.add('hidden');
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            const p = document.exitFullscreen();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        } catch (e) {}
+        if (doResize) resizeReaderSoon();
+      }
+
+      $('btn-toggle-clean').addEventListener('click', enterReaderFullscreen);
+      $('btn-reader-expand').addEventListener('click', enterReaderFullscreen);
+      $('btn-exit-clean').addEventListener('click', () => exitReaderFullscreen(true));
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && $('reader-view').classList.contains('distraction-free')) {
+          $('reader-view').classList.remove('distraction-free');
+          $('btn-exit-clean').classList.add('hidden');
+        }
+        if (!$('reader-view').classList.contains('hidden')) resizeReaderSoon();
       });
 
       $('typography-popover').addEventListener('click', (ev) => {
@@ -7501,6 +7667,7 @@
       // ======================================================================
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
       let oneSignalReady = false;
+      let oneSignalInitError = '';
 
       window.OneSignalDeferred = window.OneSignalDeferred || [];
       window.OneSignalDeferred.push(async function (OneSignal) {
@@ -7508,10 +7675,11 @@
           await OneSignal.init({
             appId: ONESIGNAL_APP_ID,
             serviceWorkerParam: { scope: '/libreria-compartida/' },
-            serviceWorkerPath: '/libreria-compartida/OneSignalSDKWorker.js',
+            serviceWorkerPath: 'libreria-compartida/OneSignalSDKWorker.js',
             notifyButton: { enable: false }
           });
           oneSignalReady = true;
+          oneSignalInitError = '';
           updatePushGearLabel(OneSignal);
           syncOneSignalTags();
           if (OneSignal.Notifications && OneSignal.Notifications.addEventListener) {
@@ -7520,8 +7688,15 @@
               syncOneSignalTags();
             });
           }
+          if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.addEventListener) {
+            OneSignal.User.PushSubscription.addEventListener('change', () => {
+              updatePushGearLabel(OneSignal);
+              syncOneSignalTags();
+            });
+          }
         } catch (e) {
-          // Modo local / offline sin Web Push
+          oneSignalInitError = (e && e.message) ? e.message : String(e || 'Error');
+          console.warn('OneSignal init error:', e);
         }
       });
 
@@ -7547,9 +7722,21 @@
             if (state.activeLibraryId) {
               tags['lib_' + state.activeLibraryId] = '1';
             }
+            const currentLibKeys = Object.keys(tags).filter((k) => k.startsWith('lib_'));
+            let prevLibKeys = [];
+            try {
+              prevLibKeys = JSON.parse(localStorage.getItem('lc_os_tagged_libs') || '[]');
+            } catch (e) {}
+            const staleKeys = prevLibKeys.filter((k) => !currentLibKeys.includes(k));
+            if (staleKeys.length > 0 && OneSignal.User && typeof OneSignal.User.removeTags === 'function') {
+              await OneSignal.User.removeTags(staleKeys);
+            }
             if (OneSignal.User && typeof OneSignal.User.addTags === 'function') {
               await OneSignal.User.addTags(tags);
             }
+            try {
+              localStorage.setItem('lc_os_tagged_libs', JSON.stringify(currentLibKeys));
+            } catch (e) {}
           } catch (e) {}
         });
       }
@@ -7564,7 +7751,7 @@
           window.OneSignalDeferred.push(async function (OneSignal) {
             try {
               if (!oneSignalReady) {
-                showToast('Cargando servicio de notificaciones... intenta en unos segundos.');
+                showToast(oneSignalInitError ? ('Notificaciones no disponibles: ' + oneSignalInitError) : 'Cargando servicio de notificaciones... intenta en unos segundos.');
                 return;
               }
               if (OneSignal.Notifications && typeof OneSignal.Notifications.requestPermission === 'function') {
