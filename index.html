@@ -2647,6 +2647,593 @@
       white-space: pre-wrap;
     }
 
+    .reply-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .reply-del-btn {
+      background: transparent;
+      border: 0;
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 140ms ease, background 140ms ease;
+    }
+    .reply-del-btn:hover {
+      color: var(--accent-crimson, #A34A4A);
+      background: rgba(163, 74, 74, 0.1);
+    }
+    .reply-del-btn.is-confirming {
+      color: #fff;
+      background: var(--accent-crimson, #A34A4A);
+      font-weight: 600;
+    }
+
+    .note-reactions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
+    }
+
+    .reaction-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.24rem 0.52rem;
+      border-radius: 999px;
+      border: 1px solid rgba(43, 37, 32, 0.18);
+      background: rgba(255, 255, 255, 0.42);
+      color: var(--ink-muted);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease, transform 120ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .reaction-pill svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    .reaction-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+    .reaction-pill:active {
+      transform: scale(0.95);
+    }
+    .reaction-pill.is-active {
+      border-color: var(--accent-burgundy);
+      background: color-mix(in srgb, var(--accent-burgundy) 13%, transparent);
+      color: var(--accent-burgundy);
+      font-weight: 600;
+    }
+    .reaction-pill.is-active svg path.rx-fill {
+      fill: currentColor;
+      fill-opacity: 0.22;
+    }
+    html[data-app-theme="dark"] .reaction-pill {
+      border-color: rgba(244, 236, 224, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: #C4B8A8;
+    }
+    html[data-app-theme="dark"] .reaction-pill:hover {
+      color: #F4ECE0;
+      border-color: rgba(244, 236, 224, 0.34);
+    }
+    html[data-app-theme="dark"] .reaction-pill.is-active {
+      border-color: var(--accent-gold, #C6A454);
+      background: rgba(198, 164, 84, 0.16);
+      color: var(--accent-gold, #E2C578);
+    }
+
+    .note-inline-edit-box {
+      margin-top: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .note-inline-edit-box textarea {
+      min-height: 82px;
+      font-family: var(--font-reading);
+      font-size: 0.96rem;
+    }
+    .note-inline-edit-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+
+    .card-font-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .card-font-btn {
+      padding: 0.36rem 0.68rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      background: var(--surface-paper);
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    .card-font-btn.active {
+      border-color: var(--accent-burgundy);
+      background: var(--surface-parchment);
+      font-weight: 600;
+    }
+    .memory-dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ========================================================================
+       FASE 5: CALENDARIO DE LECTURA, RACHAS, PREMIOS, ARCHIVO DE CITAS Y CIERRE
+       ======================================================================== */
+    .history-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .history-subtab-btn {
+      padding: 0.44rem 0.82rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .history-subtab-btn.is-active {
+      background: var(--accent-burgundy);
+      border-color: var(--accent-burgundy);
+      color: #FAF6F0;
+      font-weight: 600;
+    }
+    html[data-app-theme="dark"] .history-subtab-btn.is-active {
+      background: var(--accent-gold, #C6A454);
+      border-color: var(--accent-gold, #C6A454);
+      color: #1A1612;
+    }
+
+    .streak-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .streak-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .streak-card.is-shared {
+      border-color: color-mix(in srgb, var(--accent-gold, #C6A454) 55%, var(--border-hairline));
+      background: color-mix(in srgb, var(--accent-gold, #C6A454) 7%, var(--surface-card));
+    }
+    .streak-avatars {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .streak-avatar-ring {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--surface-parchment);
+    }
+    .streak-avatar-ring.is-overlap {
+      margin-left: -12px;
+      box-shadow: 0 0 0 2px var(--surface-card);
+    }
+    .streak-avatar-ring svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .streak-info {
+      min-width: 0;
+    }
+    .streak-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 0.1rem;
+    }
+    .streak-num {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      line-height: 1.05;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+    .streak-sub {
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      margin: 0.12rem 0 0;
+    }
+
+    .reading-cal-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .reading-cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .reading-cal-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin: 0;
+      text-transform: capitalize;
+    }
+    .reading-cal-nav {
+      display: inline-flex;
+      gap: 0.3rem;
+    }
+    .reading-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.3rem;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding-bottom: 0.25rem;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.18rem;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      background: color-mix(in srgb, var(--surface-parchment) 45%, transparent);
+    }
+    .cal-cell.is-empty {
+      background: transparent;
+    }
+    .cal-cell.is-today {
+      border-color: var(--accent-burgundy);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    html[data-app-theme="dark"] .cal-cell.is-today {
+      border-color: var(--accent-gold, #C6A454);
+    }
+    .cal-cell.has-both {
+      background: color-mix(in srgb, var(--accent-gold, #C6A454) 22%, var(--surface-card));
+      border-color: color-mix(in srgb, var(--accent-gold, #C6A454) 55%, transparent);
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .cal-cell.has-me:not(.has-both) {
+      background: color-mix(in srgb, var(--accent-burgundy) 14%, var(--surface-card));
+      color: var(--ink-primary);
+    }
+    .cal-cell.has-partner:not(.has-both) {
+      background: color-mix(in srgb, var(--accent-slate, #5E7A94) 16%, var(--surface-card));
+      color: var(--ink-primary);
+    }
+    .cal-dots {
+      display: inline-flex;
+      gap: 3px;
+      min-height: 6px;
+    }
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+    .cal-dot.is-me { background: var(--accent-burgundy); }
+    html[data-app-theme="dark"] .cal-dot.is-me { background: var(--accent-gold, #C6A454); }
+    .cal-dot.is-partner { background: var(--accent-slate, #6B8CA8); }
+    .reading-cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.7rem;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+    .reading-cal-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+    }
+
+    .collectibles-section-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin: 0.25rem 0 0.65rem;
+    }
+    .collectibles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 0.65rem;
+    }
+    .collectible-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.35rem;
+    }
+    .collectible-card.is-locked {
+      opacity: 0.56;
+    }
+    .collectible-card.is-unlocked {
+      border-color: color-mix(in srgb, var(--accent-gold, #C6A454) 60%, var(--border-hairline));
+      background: color-mix(in srgb, var(--accent-gold, #C6A454) 7%, var(--surface-card));
+    }
+    .collectible-seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-muted);
+    }
+    .collectible-card.is-unlocked .collectible-seal {
+      border-style: solid;
+      border-color: var(--accent-gold, #C6A454);
+      color: var(--accent-burgundy);
+      background: color-mix(in srgb, var(--accent-gold, #C6A454) 18%, transparent);
+    }
+    html[data-app-theme="dark"] .collectible-card.is-unlocked .collectible-seal {
+      color: var(--accent-gold, #E2C578);
+    }
+    .collectible-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+    .collectible-desc {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .collectible-status {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-burgundy);
+      margin-top: 0.1rem;
+    }
+    html[data-app-theme="dark"] .collectible-status {
+      color: var(--accent-gold, #C6A454);
+    }
+    .collectible-card.is-locked .collectible-status {
+      color: var(--ink-muted);
+    }
+
+    .quotes-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.8rem;
+    }
+    .quotes-archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.75rem;
+    }
+    .quote-archive-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--q-color, var(--accent-burgundy));
+      border-radius: var(--radius-md);
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .quote-archive-book {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .quote-archive-blockquote {
+      margin: 0;
+      font-family: var(--font-reading);
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.48;
+      color: var(--ink-primary);
+    }
+    .quote-archive-note {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      white-space: pre-wrap;
+    }
+    .quote-archive-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: auto;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-hairline);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .book-closing-section {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .closing-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+    .closing-reader-card {
+      background: color-mix(in srgb, var(--surface-parchment) 55%, var(--surface-card));
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.8rem;
+    }
+    .closing-reader-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .closing-reader-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .closing-stars-display {
+      color: var(--accent-gold, #C6A454);
+      letter-spacing: 0.06em;
+      font-size: 0.92rem;
+    }
+    .closing-stars-picker {
+      display: inline-flex;
+      gap: 0.25rem;
+      margin-bottom: 0.45rem;
+    }
+    .star-pick-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .star-pick-btn.is-on {
+      border-color: var(--accent-gold, #C6A454);
+      background: color-mix(in srgb, var(--accent-gold, #C6A454) 16%, transparent);
+      color: var(--accent-gold, #C6A454);
+    }
+
+    /* ========================================================================
+       FASE 6: BÚSQUEDA EN EL LIBRO, SCRUBBER Y VOLVER A DONDE ESTABA
+       ======================================================================== */
+    .reader-scrubber-input {
+      flex: 1;
+      min-width: 110px;
+      accent-color: var(--accent-burgundy);
+      cursor: pointer;
+      height: 18px;
+      background: transparent;
+    }
+    html[data-app-theme="dark"] .reader-scrubber-input {
+      accent-color: var(--accent-gold, #C6A454);
+    }
+    .reader-jump-back-pill {
+      position: fixed;
+      left: 50%;
+      bottom: 58px;
+      transform: translateX(-50%);
+      z-index: 65;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+    }
+    .book-search-form {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+    .book-search-results {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .book-search-hit {
+      text-align: left;
+      background: var(--surface-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.75rem;
+      cursor: pointer;
+      color: var(--ink-primary);
+      transition: border-color 140ms ease;
+    }
+    .book-search-hit:hover {
+      border-color: var(--accent-burgundy);
+    }
+    .book-search-hit-chap {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-burgundy);
+      margin-bottom: 0.2rem;
+    }
+    html[data-app-theme="dark"] .book-search-hit-chap {
+      color: var(--accent-gold, #C6A454);
+    }
+    .book-search-hit-excerpt {
+      font-family: var(--font-reading);
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+
     /* ========================================================================
        DIÁLOGOS MODALES (<dialog>)
        ======================================================================== */
@@ -2670,9 +3257,7 @@
       display: flex;
       flex-direction: column;
       max-height: 90dvh;
-      isolation: isolate;
-      transform: translateZ(0);
-      background: var(--surface-card);
+      background-color: var(--surface-card);
     }
 
     .dialog-head {
@@ -2695,6 +3280,8 @@
     .dialog-body {
       padding: 1.15rem 1.25rem;
       overflow-y: auto;
+      background-color: var(--surface-card);
+      overscroll-behavior: contain;
     }
 
     .dialog-foot {
@@ -4256,16 +4843,16 @@
       }
 
       .mbnav-avatar-ring {
-        width: 20px;
-        height: 20px;
+        width: 22px;
+        height: 22px;
         border-radius: 50%;
         overflow: hidden;
-        background: #ECE1C9;
-        border: 1.5px solid rgba(236, 225, 201, 0.75);
+        background: transparent;
+        border: none;
       }
 
       .mbnav-btn.active .mbnav-avatar-ring {
-        border-color: #26211C;
+        border: none;
       }
 
       .continue-hero {
@@ -4640,6 +5227,167 @@
       letter-spacing: 0.03em;
     }
 
+    /* ======================================================================
+       FASE 3D: FONDO ARTÍSTICO OPCIONAL + CONTINUAR LEYENDO TRANSLÚCIDO
+       ====================================================================== */
+    .app-art-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      display: none;
+    }
+
+    html[data-art-bg="on"] .app-art-backdrop {
+      display: block;
+    }
+
+    .app-art-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      transform: scale(1.03);
+    }
+
+    .app-art-backdrop img.is-loaded {
+      opacity: 1;
+    }
+
+    .app-art-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--surface-paper) 76%, transparent) 0%,
+        color-mix(in srgb, var(--surface-paper) 82%, transparent) 48%,
+        color-mix(in srgb, var(--surface-paper) 90%, transparent) 100%
+      );
+    }
+
+    html[data-app-theme="dark"] .app-art-veil {
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--surface-paper) 78%, transparent) 0%,
+        color-mix(in srgb, var(--surface-paper) 84%, transparent) 48%,
+        color-mix(in srgb, var(--surface-paper) 92%, transparent) 100%
+      );
+    }
+
+    html[data-art-bg="on"] #app-view {
+      background: transparent !important;
+    }
+
+    html[data-art-bg="on"] .main-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    html[data-art-bg="on"] .topbar {
+      background: color-mix(in srgb, var(--surface-paper) 76%, transparent) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    html[data-art-bg="on"] .continue-ribbon {
+      background: color-mix(in srgb, var(--surface-card) 58%, transparent) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: color-mix(in srgb, var(--ink-primary) 16%, transparent) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .art-bg-toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 0.85rem;
+      border-radius: 10px;
+      background: var(--surface-parchment);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .art-bg-toggle-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .art-bg-toggle-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .art-bg-toggle-sub {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      margin: 0.14rem 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .art-bg-toggle-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .editorial-switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .editorial-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .editorial-switch-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .editorial-switch-slider::before {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface-card);
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+
+    .editorial-switch input:checked + .editorial-switch-slider {
+      background: var(--accent-burgundy);
+    }
+
+    html[data-app-theme="dark"] .editorial-switch input:checked + .editorial-switch-slider {
+      background: var(--accent-gold, #CFA96F);
+    }
+
+    .editorial-switch input:checked + .editorial-switch-slider::before {
+      transform: translateX(18px);
+    }
+
     /* Selector visual de 10 temas */
     .theme-swatches-grid {
       display: grid;
@@ -4785,14 +5533,19 @@
       margin-bottom: 0.7rem;
     }
 
-    /* Pestañas del estudio de avatar */
+    /* Pestañas del estudio de avatar (limpias, sin barra inferior ni scroll horizontal) */
     .avatar-studio-tabs {
       display: flex;
-      gap: 0.35rem;
-      overflow-x: auto;
-      padding-bottom: 0.25rem;
-      margin-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+      gap: 0.32rem;
+      overflow: visible;
+      padding-bottom: 0;
+      margin-bottom: 0.85rem;
+      border-bottom: none;
+      scrollbar-width: none;
+    }
+    .avatar-studio-tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .avatar-tab-btn {
@@ -5151,13 +5904,14 @@
       }
 
       .mbnav-avatar-ring {
-        width: 21px !important;
-        height: 21px !important;
-        border: 1.5px solid var(--border-strong) !important;
+        width: 22px !important;
+        height: 22px !important;
+        border: none !important;
+        background: transparent !important;
       }
 
       .mbnav-btn.active .mbnav-avatar-ring {
-        border-color: currentColor !important;
+        border: none !important;
       }
     }
 
@@ -5224,6 +5978,10 @@
        VISTA 2: ESTANTERÍA EDITORIAL (BOOKSHELF)
        ====================================================================== -->
   <div id="app-view" class="hidden">
+    <div id="app-art-backdrop" class="app-art-backdrop" aria-hidden="true">
+      <img id="app-art-backdrop-img" alt="" />
+      <div class="app-art-veil"></div>
+    </div>
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand-wrap">
@@ -5393,6 +6151,7 @@
         <span class="typo-label">Acciones del libro</span>
         <div class="segmented-row">
           <button id="btn-open-toc" type="button" class="seg-btn">Índice</button>
+          <button id="btn-open-book-search" type="button" class="seg-btn">Buscar</button>
           <button id="btn-reader-book-colors" type="button" class="seg-btn">Colores</button>
           <button id="btn-toggle-clean" type="button" class="seg-btn">Pantalla completa</button>
         </div>
@@ -5481,7 +6240,8 @@
 
     <footer class="reader-footer">
       <div class="reader-footer-progress">
-        <div class="progress-track"><div id="reader-progress-bar" class="progress-fill" style="width:0%"></div></div>
+        <div class="progress-track" style="display:none;"><div id="reader-progress-bar" class="progress-fill" style="width:0%"></div></div>
+        <input id="reader-progress-scrubber" class="reader-scrubber-input" type="range" min="0" max="100" step="0.5" value="0" aria-label="Progreso de lectura" />
         <span id="reader-progress-text">0.00%</span>
       </div>
       <button id="btn-kindle-unmatched" type="button" class="kindle-unmatched-inline hidden" title="Notas en este capítulo sin coincidencia exacta en pantalla">
@@ -5490,6 +6250,7 @@
       </button>
       <span id="reader-sync-status">Listo</span>
     </footer>
+    <button id="btn-reader-jump-back" type="button" class="reader-jump-back-pill hidden">← Volver a donde estaba</button>
 
     <!-- Hoja de cortesía con dedicatoria al abrir un libro en 0% -->
     <div id="dedication-overlay" class="dedication-overlay hidden">
@@ -5532,6 +6293,7 @@
       <div class="drawer-head">
         <h3>Cuaderno de notas</h3>
         <div style="display:flex;gap:0.35rem;align-items:center;">
+          <button id="btn-export-notebook" type="button" class="btn btn-ghost btn-sm" title="Descargar cuaderno listo para imprimir">Exportar</button>
           <button id="btn-notebook-book-colors" type="button" class="btn btn-ghost btn-sm" title="Personalizar colores de este libro">Colores</button>
           <button id="btn-close-notebook" type="button" class="btn btn-ghost btn-sm">Cerrar</button>
         </div>
@@ -5548,6 +6310,24 @@
   <!-- ======================================================================
        DIALOG: FICHA DEL LIBRO
        ====================================================================== -->
+  <dialog id="book-search-dialog" class="editorial-dialog">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2>Buscar en el libro</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="book-search-dialog">Cerrar</button>
+      </div>
+      <div class="dialog-body">
+        <form id="book-search-form" class="book-search-form">
+          <input id="book-search-input" type="search" class="input" placeholder="Escribe una palabra o frase..." style="flex:1;" required />
+          <button id="btn-run-book-search" type="submit" class="btn btn-primary btn-sm">Buscar</button>
+        </form>
+        <div id="book-search-results" class="book-search-results">
+          <p style="margin:0;color:var(--ink-muted);font-size:0.86rem;font-style:italic;">Busca nombres de personajes, lugares o frases dentro de este EPUB.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="book-detail-dialog" class="editorial-dialog">
     <div class="dialog-shell">
       <div class="dialog-head">
@@ -5794,13 +6574,25 @@
           <canvas id="memory-card-canvas" class="memory-preview-canvas"></canvas>
         </div>
         <div class="field">
-          <label>Fondo editorial</label>
+          <label>Fondo ilustrado</label>
           <div id="memory-theme-row" class="card-theme-row">
-            <button type="button" class="card-theme-btn active" data-card-theme="cream"><span class="color-dot" style="background:#EFE8D8;border:1px solid #B5A792;"></span>Papel crema</button>
+            <button type="button" class="card-theme-btn active" data-card-theme="cream"><span class="color-dot" style="background:#EFE8D8;border:1px solid #B5A792;"></span>Ex-libris crema</button>
             <button type="button" class="card-theme-btn" data-card-theme="parchment"><span class="color-dot" style="background:#DFCFAF;border:1px solid #9F855E;"></span>Pergamino</button>
-            <button type="button" class="card-theme-btn" data-card-theme="night"><span class="color-dot" style="background:#1B1815;border:1px solid #594E44;"></span>Nocturno</button>
-            <button type="button" class="card-theme-btn" data-card-theme="botanical"><span class="color-dot" style="background:#DCE7DF;border:1px solid #6B9479;"></span>Botánico</button>
-            <button type="button" class="card-theme-btn" data-card-theme="burgundy"><span class="color-dot" style="background:#4B1F25;border:1px solid #8A4A52;"></span>Rojo vino</button>
+            <button type="button" class="card-theme-btn" data-card-theme="night"><span class="color-dot" style="background:#151822;border:1px solid #5B6480;"></span>Noche astral</button>
+            <button type="button" class="card-theme-btn" data-card-theme="botanical"><span class="color-dot" style="background:#DCE7DF;border:1px solid #6B9479;"></span>Herbario</button>
+            <button type="button" class="card-theme-btn" data-card-theme="burgundy"><span class="color-dot" style="background:#4B1F25;border:1px solid #C89F66;"></span>Terciopelo vino</button>
+            <button type="button" class="card-theme-btn" data-card-theme="engraving"><span class="color-dot" style="background:#1A1816;border:1px solid #C6A454;"></span>Grabado dorado</button>
+            <button type="button" class="card-theme-btn" data-card-theme="mist"><span class="color-dot" style="background:#DDE5EC;border:1px solid #7C92A8;"></span>Acuarela niebla</button>
+            <button type="button" class="card-theme-btn" data-card-theme="minimal"><span class="color-dot" style="background:#FAF8F4;border:1px solid #2B2520;"></span>Tinta minimal</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Tipografía</label>
+          <div id="memory-font-row" class="card-font-row">
+            <button type="button" class="card-font-btn active" data-card-font="classic" style="font-family:'Cormorant Garamond',Georgia,serif;">Clásica</button>
+            <button type="button" class="card-font-btn" data-card-font="editorial" style="font-family:'Newsreader',Georgia,serif;">Editorial</button>
+            <button type="button" class="card-font-btn" data-card-font="book" style="font-family:'Libre Baskerville',Georgia,serif;">Libro antiguo</button>
+            <button type="button" class="card-font-btn" data-card-font="modern" style="font-family:'Lora',Georgia,serif;">Moderna</button>
           </div>
         </div>
         <div class="field">
@@ -5810,8 +6602,9 @@
             <button type="button" class="seg-btn" data-card-ratio="9:16">Historia / Fondo (9:16)</button>
           </div>
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+        <div class="memory-dialog-actions">
           <button type="button" class="btn btn-ghost" data-close-dialog="memory-card-dialog">Cancelar</button>
+          <button id="btn-share-memory-card" type="button" class="btn btn-secondary">Compartir</button>
           <button id="btn-download-memory-card" type="button" class="btn btn-primary">Descargar PNG</button>
         </div>
       </div>
@@ -5895,14 +6688,19 @@
 
         <div id="avatar-studio-tabs" class="avatar-studio-tabs" role="tablist">
           <button type="button" class="avatar-tab-btn is-active" data-av-tab="hair">Cabello</button>
-          <button type="button" class="avatar-tab-btn" data-av-tab="eyes">Ojos y piel</button>
+          <button type="button" class="avatar-tab-btn" data-av-tab="eyes">Rostro</button>
           <button type="button" class="avatar-tab-btn" data-av-tab="outfit">Prenda</button>
+          <button type="button" class="avatar-tab-btn" data-av-tab="acc">Accesorios</button>
           <button type="button" class="avatar-tab-btn" data-av-tab="bg">Fondo</button>
-          <button type="button" class="avatar-tab-btn" data-av-tab="themes">Temas (10)</button>
+          <button type="button" class="avatar-tab-btn" data-av-tab="themes">Temas</button>
         </div>
 
         <div id="av-panel-hair" data-av-panel="hair">
           <div id="illus-hair-grid" class="illus-grid-4"></div>
+          <div class="field" style="margin-bottom:0.65rem;">
+            <label>Color de cabello</label>
+            <div id="illus-hair-color-pills" class="illus-color-row"></div>
+          </div>
           <div class="field" style="margin-bottom:0;">
             <label>Color de iris y mechas</label>
             <div id="illus-accent-pills" class="illus-color-row"></div>
@@ -5911,14 +6709,22 @@
 
         <div id="av-panel-eyes" data-av-panel="eyes" class="hidden">
           <div id="illus-eyes-grid" class="illus-grid-4"></div>
+          <div class="field" style="margin-bottom:0.65rem;">
+            <label>Expresión y barba</label>
+            <div id="illus-mouth-pills" class="illus-color-row"></div>
+          </div>
           <div class="field" style="margin-bottom:0;">
-            <label>Tono de piel y detalle</label>
+            <label>Tono de piel y detalles</label>
             <div id="illus-skin-pills" class="illus-color-row"></div>
           </div>
         </div>
 
         <div id="av-panel-outfit" data-av-panel="outfit" class="hidden">
           <div id="illus-outfit-grid" class="illus-grid-4" style="margin-bottom:0;"></div>
+        </div>
+
+        <div id="av-panel-acc" data-av-panel="acc" class="hidden">
+          <div id="illus-acc-grid" class="illus-grid-4" style="margin-bottom:0;"></div>
         </div>
 
         <div id="av-panel-bg" data-av-panel="bg" class="hidden">
@@ -5929,12 +6735,25 @@
         </div>
 
         <div id="av-panel-themes" data-av-panel="themes" class="hidden">
+          <div class="art-bg-toggle-card">
+            <div class="art-bg-toggle-info">
+              <p class="art-bg-toggle-title">Fondo artístico en la estantería</p>
+              <p id="art-bg-current-label" class="art-bg-toggle-sub">Desactivado · fondo limpio del tema</p>
+            </div>
+            <div class="art-bg-toggle-actions">
+              <button id="btn-cycle-art-bg" type="button" class="btn btn-ghost btn-sm hidden">Otra obra</button>
+              <label class="editorial-switch" aria-label="Activar fondo artístico">
+                <input id="toggle-art-bg" type="checkbox" />
+                <span class="editorial-switch-slider"></span>
+              </label>
+            </div>
+          </div>
           <p style="margin:0 0 0.65rem;font-size:0.82rem;color:var(--ink-secondary);">Elige tu tema favorito para <strong>modo claro</strong> y otro para <strong>modo oscuro</strong>. Quedan guardados en este navegador:</p>
           <div id="app-theme-swatches"></div>
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-top:0.95rem;padding-top:0.75rem;border-top:1px solid var(--border-hairline);">
-          <span class="profile-version-note">In-Folio · Web <span id="app-version-badge">v3.2.1</span></span>
+          <span class="profile-version-note">In-Folio · Web <span id="app-version-badge">v3.7.0</span></span>
           <button id="btn-save-avatar" type="button" class="btn btn-primary btn-sm">Guardar cambios</button>
         </div>
       </div>
@@ -6134,12 +6953,45 @@
       const MAX_IMAGE_DATA_CHARS = 45000;
 
       const CARD_THEMES = {
-        cream:     { bg: '#F7F3E9', panel: '#FBF8F1', ink: '#2B2520', muted: '#6D6156', accent: '#7A3232', border: '#D7CBB8', replyBg: '#EFE8D8' },
-        parchment: { bg: '#E9DFC7', panel: '#F2E9D5', ink: '#2B2016', muted: '#695642', accent: '#834A26', border: '#C9B491', replyBg: '#E2D4B7' },
-        night:     { bg: '#181512', panel: '#211D19', ink: '#ECE4D6', muted: '#A89C8D', accent: '#D48B7E', border: '#3A332C', replyBg: '#2A2520' },
-        botanical: { bg: '#E4ECE6', panel: '#EEF4EF', ink: '#1E2C23', muted: '#516658', accent: '#446952', border: '#B9CCB9', replyBg: '#DAE6DD' },
-        burgundy:  { bg: '#38171C', panel: '#461E24', ink: '#F6EDE4', muted: '#C9B1A8', accent: '#E0B07B', border: '#6B343C', replyBg: '#52252C' }
+        cream:     { bg: '#F5EFE2', panel: '#FBF8F1', ink: '#2B2520', muted: '#6D6156', accent: '#7A3232', border: '#D7CBB8', ornament: 'rgba(122,50,50,0.22)', replyBg: '#EFE8D8', dark: false, motif: 'exlibris' },
+        parchment: { bg: '#E6D8BC', panel: '#F1E6CE', ink: '#2B2016', muted: '#695642', accent: '#834A26', border: '#C4AD87', ornament: 'rgba(131,74,38,0.24)', replyBg: '#DFCFAF', dark: false, motif: 'archive' },
+        night:     { bg: '#111521', panel: '#181E2E', ink: '#ECE7DC', muted: '#9DA7BD', accent: '#E0C07B', border: '#34405C', ornament: 'rgba(224,192,123,0.34)', replyBg: '#20283B', dark: true,  motif: 'astral' },
+        botanical: { bg: '#DCE6DE', panel: '#ECF2ED', ink: '#1E2C23', muted: '#4E6355', accent: '#3F664D', border: '#B0C5B4', ornament: 'rgba(63,102,77,0.26)', replyBg: '#D4E2D7', dark: false, motif: 'herbarium' },
+        burgundy:  { bg: '#35141A', panel: '#441B22', ink: '#F6EDE4', muted: '#C9B1A8', accent: '#E0B578', border: '#6F3640', ornament: 'rgba(224,181,120,0.32)', replyBg: '#50232B', dark: true,  motif: 'velvet' },
+        engraving: { bg: '#181614', panel: '#201D1A', ink: '#EFE7D8', muted: '#A99C8B', accent: '#D5B062', border: '#5A4A2E', ornament: 'rgba(213,176,98,0.38)', replyBg: '#292521', dark: true,  motif: 'arch' },
+        mist:      { bg: '#D8E1E9', panel: '#EEF3F7', ink: '#1F2A35', muted: '#56687A', accent: '#3F5F7D', border: '#AFC0D0', ornament: 'rgba(63,95,125,0.22)', replyBg: '#DFE8F0', dark: false, motif: 'watercolor' },
+        minimal:   { bg: '#FAF8F4', panel: '#FAF8F4', ink: '#1F1C18', muted: '#756C61', accent: '#7A3232', border: '#2B2520', ornament: 'rgba(43,37,32,0.16)', replyBg: '#F1ECE2', dark: false, motif: 'minimal' }
       };
+
+      const CARD_FONTS = {
+        classic:   { quote: 'italic 500 42px "Cormorant Garamond", Georgia, serif', note: '400 31px "Newsreader", Georgia, serif', title: '600 34px "Cormorant Garamond", Georgia, serif', ui: '500 23px "DM Sans", sans-serif', quoteLH: 54, noteLH: 44 },
+        editorial: { quote: 'italic 400 36px "Newsreader", Georgia, serif',          note: '400 29px "Lora", Georgia, serif',       title: '600 30px "Newsreader", Georgia, serif',         ui: '500 22px "DM Sans", sans-serif', quoteLH: 50, noteLH: 43 },
+        book:      { quote: 'italic 400 32px "Libre Baskerville", Georgia, serif',   note: '400 28px "Literata", Georgia, serif',   title: '700 27px "Libre Baskerville", Georgia, serif',  ui: '500 22px "DM Sans", sans-serif', quoteLH: 48, noteLH: 42 },
+        modern:    { quote: 'italic 500 35px "Lora", Georgia, serif',                note: '400 28px "DM Sans", sans-serif',        title: '600 30px "Lora", Georgia, serif',               ui: '500 22px "DM Sans", sans-serif', quoteLH: 49, noteLH: 42 }
+      };
+
+      const NOTE_REACTIONS = [
+        {
+          key: 'heart',
+          label: 'Me encantó',
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="rx-fill" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+        },
+        {
+          key: 'spark',
+          label: 'Genial',
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="rx-fill" d="M12 3l2.1 6.4L20.5 11.5l-6.4 2.1L12 20l-2.1-6.4L3.5 11.5l6.4-2.1L12 3z"/></svg>'
+        },
+        {
+          key: 'laugh',
+          label: 'Me hizo reír',
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="rx-fill" cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.6 2.2 2.4 3.5 2.4s2.6-.8 3.5-2.4"/><path d="M8.5 9.8c.5-.6 1.3-.6 1.8 0"/><path d="M13.7 9.8c.5-.6 1.3-.6 1.8 0"/></svg>'
+        },
+        {
+          key: 'eye',
+          label: 'Qué detalle',
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="rx-fill" d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.7"/></svg>'
+        }
+      ];
 
       const state = {
         pin: '',
@@ -6183,6 +7035,15 @@
         unmatchedChapterNotes: [],
         memoryCardNote: null,
         memoryCardTheme: 'cream',
+        memoryCardFont: 'classic',
+        historySubTab: 'reads',
+        activityHub: null,
+        activityHubLoading: false,
+        calYear: new Date().getFullYear(),
+        calMonth: new Date().getMonth(),
+        quotesFilter: 'all',
+        lastJumpBackCfi: '',
+        announcedUnlockIds: new Set(),
         memoryCardRatio: '4:5',
         typo: loadTypo()
       };
@@ -7278,6 +8139,477 @@
         );
       }
 
+      // ======================================================================
+      // FASE 5: CALENDARIO DE LECTURA, RACHAS, PREMIOS, ARCHIVO DE CITAS Y CIERRE
+      // ======================================================================
+      const COLLECTIBLES_CATALOG = [
+        {
+          id: 'first_spark',
+          name: 'Primera chispa',
+          desc: 'Registra tu primer día de lectura.',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 6.3L20.5 11.5l-6.3 2.2L12 20l-2.2-6.3L3.5 11.5l6.3-2.2L12 3z"/></svg>',
+          eval: (h, role) => ({ cur: (role === 'u2' ? h.summary.total_days_u2 : h.summary.total_days_u1) || 0, target: 1, unit: 'día' })
+        },
+        {
+          id: 'streak_3',
+          name: 'Ritmo constante',
+          desc: '3 días seguidos leyendo.',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 3.2 5 6.3 5 10a5 5 0 1 1-10 0c0-2.5 1.3-4.8 3-6.6.3 1.8 1.4 2.7 2 2.7 0-2.1.6-4.2 0-6.1z"/></svg>',
+          eval: (h, role) => ({ cur: (role === 'u2' ? h.streaks.u2.best : h.streaks.u1.best) || 0, target: 3, unit: 'días' })
+        },
+        {
+          id: 'streak_7',
+          name: 'Semana de tinta',
+          desc: '7 días seguidos leyendo.',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>',
+          eval: (h, role) => ({ cur: (role === 'u2' ? h.streaks.u2.best : h.streaks.u1.best) || 0, target: 7, unit: 'días' })
+        },
+        {
+          id: 'sync_3',
+          name: 'Sincronía',
+          desc: '3 días leyendo juntos el mismo día.',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4a5 5 0 0 1 7.1-7.1L12 6l.4-.5a5 5 0 0 1 7.1 7.1z"/></svg>',
+          eval: (h) => ({ cur: (h.summary.total_days_shared) || 0, target: 3, unit: 'días juntos' })
+        },
+        {
+          id: 'notes_5',
+          name: 'Tinta en el margen',
+          desc: '5 notas creadas en la biblioteca.',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
+          eval: (h) => ({ cur: h.summary.total_notes || 0, target: 5, unit: 'notas' })
+        },
+        {
+          id: 'replies_10',
+          name: 'Diálogo abierto',
+          desc: '10 respuestas intercambiadas.',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+          eval: (h) => ({ cur: h.summary.total_replies || 0, target: 10, unit: 'respuestas' })
+        },
+        {
+          id: 'book_1',
+          name: 'Primer cierre',
+          desc: 'Termina tu primer libro (99%+).',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+          eval: (h, role) => ({ cur: (role === 'u2' ? h.summary.books_finished_u2 : h.summary.books_finished_u1) || 0, target: 1, unit: 'libro' })
+        },
+        {
+          id: 'both_1',
+          name: 'Lectura compartida',
+          desc: 'Ambos terminan el mismo libro.',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 5.9L21 8.8l-4.5 4.4 1.1 6.3L12 16.5 6.4 19.5l1.1-6.3L3 8.8l6.1-.9L12 2z"/></svg>',
+          eval: (h) => ({ cur: h.summary.books_finished_both || 0, target: 1, unit: 'libro' })
+        }
+      ];
+
+      async function loadActivityHub(force) {
+        if (!state.pin || !state.activeLibraryId) return;
+        const cacheKey = 'in_folio_hub_' + state.activeLibraryId + '_' + state.role;
+        if (!force && !state.activityHub) {
+          const cached = readLocalCache(cacheKey);
+          if (cached && cached.days) state.activityHub = cached;
+        }
+        if (state.activityHubLoading) return;
+        state.activityHubLoading = true;
+        try {
+          const res = await apiGet({ action: 'get_activity_hub', pin: state.pin, library_id: state.activeLibraryId });
+          if (res && res.ok) {
+            state.activityHub = res;
+            writeLocalCache(cacheKey, res);
+            if (state.mainNav === 'history') renderBookshelf();
+          }
+        } catch (_) {
+          // Si Code.gs aún es v3.3, mostrar vista vacía elegante sin romper la app
+        } finally {
+          state.activityHubLoading = false;
+        }
+      }
+
+      function renderHistoryHubView(container, visibleBooks) {
+        const lib = getActiveLibrary();
+        const isShared = Boolean(lib && !lib.is_private);
+        const subTab = state.historySubTab || 'reads';
+
+        if ((subTab === 'calendar' || subTab === 'quotes') && !state.activityHub && !state.activityHubLoading) {
+          loadActivityHub(false);
+        }
+
+        let html =
+          '<div class="history-subtabs" role="tablist">' +
+            '<button type="button" class="history-subtab-btn' + (subTab === 'reads' ? ' is-active' : '') + '" data-hist-tab="reads">Lecturas</button>' +
+            '<button type="button" class="history-subtab-btn' + (subTab === 'calendar' ? ' is-active' : '') + '" data-hist-tab="calendar">Calendario y rachas</button>' +
+            '<button type="button" class="history-subtab-btn' + (subTab === 'quotes' ? ' is-active' : '') + '" data-hist-tab="quotes">Archivo de citas</button>' +
+          '</div>';
+
+        if (subTab === 'reads') {
+          if (visibleBooks.length === 0) {
+            html +=
+              '<div class="empty-state">' +
+                '<h3>Sin libros en el historial</h3>' +
+                '<p>Todavía no has empezado a leer ningún libro aquí.</p>' +
+              '</div>';
+          } else {
+            const histBooks = visibleBooks.slice().sort((a, b) =>
+              String(b.ultima_actualizacion || '').localeCompare(String(a.ultima_actualizacion || ''))
+            );
+            html += '<div class="history-list">';
+            histBooks.forEach((book) => {
+              const pct = Number(book.my_progress) || 0;
+              const unlocked = Number(book.unlocked_notes_count) || 0;
+              const notesLabel = unlocked === 1 ? '1 nota' : (unlocked + ' notas');
+              const dateLabel = formatHistoryDate(book.ultima_actualizacion);
+              html +=
+                '<button type="button" class="history-row" data-book-id="' + escapeHtml(book.book_id) + '">' +
+                  '<div class="history-thumb">' + renderCoverMarkup(book) + '</div>' +
+                  '<div class="history-main">' +
+                    '<h3 class="history-title">' + escapeHtml(decodeHtmlEntities(book.titulo)) + '</h3>' +
+                    '<p class="history-author">' + escapeHtml(book.autor || 'Autor desconocido') + '</p>' +
+                    '<div class="history-meta-line">' +
+                      '<span class="history-shelf-pill">' + escapeHtml(book.estante || 'General') + '</span>' +
+                      '<span>' + escapeHtml(notesLabel) + '</span>' +
+                      '<span>Última lectura: ' + escapeHtml(dateLabel) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="history-progress-col">' +
+                    '<span class="history-pct">' + pct.toFixed(1) + '%</span>' +
+                    '<div class="history-bar"><span style="width:' + Math.min(100, pct) + '%"></span></div>' +
+                  '</div>' +
+                '</button>';
+            });
+            html += '</div>';
+          }
+        } else if (subTab === 'calendar') {
+          const hub = state.activityHub || {
+            days: { u1: [], u2: [], shared: [] },
+            streaks: { u1: { current: 0, best: 0, total: 0 }, u2: { current: 0, best: 0, total: 0 }, shared: { current: 0, best: 0, total: 0 } },
+            summary: { books_finished_u1: 0, books_finished_u2: 0, books_finished_both: 0, total_notes: 0, total_replies: 0, total_days_u1: 0, total_days_u2: 0, total_days_shared: 0 }
+          };
+          const myRole = state.role === 'u2' ? 'u2' : 'u1';
+          const partnerRole = myRole === 'u1' ? 'u2' : 'u1';
+          const myName = getAuthorDisplayName(myRole, lib);
+          const partnerName = getAuthorDisplayName(partnerRole, lib);
+          const myStreak = hub.streaks[myRole] || { current: 0, best: 0, total: 0 };
+          const partnerStreak = hub.streaks[partnerRole] || { current: 0, best: 0, total: 0 };
+          const sharedStreak = hub.streaks.shared || { current: 0, best: 0, total: 0 };
+          const myAv = buildInkAvatarSvg(getSavedAvatarConfig(myRole));
+          const partnerAv = buildInkAvatarSvg(getSavedAvatarConfig(partnerRole));
+
+          html += '<div class="streak-cards-grid">';
+          html +=
+            '<div class="streak-card">' +
+              '<div class="streak-avatars"><span class="streak-avatar-ring">' + myAv + '</span></div>' +
+              '<div class="streak-info">' +
+                '<p class="streak-label">Tu racha</p>' +
+                '<p class="streak-num">' + myStreak.current + (myStreak.current === 1 ? ' día' : ' días') + '</p>' +
+                '<p class="streak-sub">Récord: ' + myStreak.best + ' · Total: ' + myStreak.total + '</p>' +
+              '</div>' +
+            '</div>';
+          if (isShared) {
+            html +=
+              '<div class="streak-card">' +
+                '<div class="streak-avatars"><span class="streak-avatar-ring">' + partnerAv + '</span></div>' +
+                '<div class="streak-info">' +
+                  '<p class="streak-label">' + escapeHtml(partnerName) + '</p>' +
+                  '<p class="streak-num">' + partnerStreak.current + (partnerStreak.current === 1 ? ' día' : ' días') + '</p>' +
+                  '<p class="streak-sub">Récord: ' + partnerStreak.best + ' · Total: ' + partnerStreak.total + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="streak-card is-shared">' +
+                '<div class="streak-avatars"><span class="streak-avatar-ring">' + myAv + '</span><span class="streak-avatar-ring is-overlap">' + partnerAv + '</span></div>' +
+                '<div class="streak-info">' +
+                  '<p class="streak-label">Racha juntos</p>' +
+                  '<p class="streak-num">' + sharedStreak.current + (sharedStreak.current === 1 ? ' día' : ' días') + '</p>' +
+                  '<p class="streak-sub">Días coincidiendo: ' + sharedStreak.total + '</p>' +
+                '</div>' +
+              '</div>';
+          }
+          html += '</div>';
+
+          // Calendario mensual
+          const yr = state.calYear;
+          const mo = state.calMonth;
+          const monthDate = new Date(yr, mo, 1);
+          const monthLabel = monthDate.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+          const firstDow = (monthDate.getDay() + 6) % 7; // Lunes = 0
+          const daysInMonth = new Date(yr, mo + 1, 0).getDate();
+          const now = new Date();
+          const todayKey = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+          const mySet = new Set(hub.days[myRole] || []);
+          const partnerSet = new Set(hub.days[partnerRole] || []);
+
+          html +=
+            '<div class="reading-cal-card">' +
+              '<div class="reading-cal-head">' +
+                '<h3 class="reading-cal-title">' + escapeHtml(monthLabel) + '</h3>' +
+                '<div class="reading-cal-nav">' +
+                  '<button type="button" class="btn btn-ghost btn-sm" data-cal-nav="-1" aria-label="Mes anterior">‹</button>' +
+                  '<button type="button" class="btn btn-ghost btn-sm" data-cal-nav="0">Hoy</button>' +
+                  '<button type="button" class="btn btn-ghost btn-sm" data-cal-nav="1" aria-label="Mes siguiente">›</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="reading-cal-grid">' +
+                ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d) => '<div class="cal-dow">' + d + '</div>').join('');
+
+          for (let e = 0; e < firstDow; e++) {
+            html += '<div class="cal-cell is-empty"></div>';
+          }
+          for (let d = 1; d <= daysInMonth; d++) {
+            const dk = yr + '-' + String(mo + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+            const hasMe = mySet.has(dk);
+            const hasPartner = isShared && partnerSet.has(dk);
+            const hasBoth = hasMe && hasPartner;
+            const cls = 'cal-cell' +
+              (dk === todayKey ? ' is-today' : '') +
+              (hasBoth ? ' has-both' : (hasMe ? ' has-me' : (hasPartner ? ' has-partner' : '')));
+            html +=
+              '<div class="' + cls + '">' +
+                '<span>' + d + '</span>' +
+                '<span class="cal-dots">' +
+                  (hasMe ? '<i class="cal-dot is-me"></i>' : '') +
+                  (hasPartner ? '<i class="cal-dot is-partner"></i>' : '') +
+                '</span>' +
+              '</div>';
+          }
+          html +=
+              '</div>' +
+              '<div class="reading-cal-legend">' +
+                '<span><i class="cal-dot is-me"></i> ' + escapeHtml(myName) + '</span>' +
+                (isShared ? '<span><i class="cal-dot is-partner"></i> ' + escapeHtml(partnerName) + '</span><span>✦ Juntos el mismo día</span>' : '') +
+              '</div>' +
+            '</div>';
+
+          // Coleccionables desbloqueables
+          html += '<h3 class="collectibles-section-title">Sellos y premios de lectura</h3>';
+          html += '<div class="collectibles-grid">';
+          COLLECTIBLES_CATALOG.forEach((item) => {
+            if (!isShared && (item.id === 'sync_3' || item.id === 'both_1')) return;
+            const res = item.eval(hub, myRole);
+            const unlocked = res.cur >= res.target;
+            html +=
+              '<div class="collectible-card ' + (unlocked ? 'is-unlocked' : 'is-locked') + '">' +
+                '<div class="collectible-seal">' + item.svg + '</div>' +
+                '<p class="collectible-name">' + escapeHtml(item.name) + '</p>' +
+                '<p class="collectible-desc">' + escapeHtml(item.desc) + '</p>' +
+                '<span class="collectible-status">' + (unlocked ? 'Desbloqueado' : (Math.min(res.cur, res.target) + ' / ' + res.target + ' ' + res.unit)) + '</span>' +
+              '</div>';
+          });
+          html += '</div>';
+        } else {
+          // Archivo global de citas y fotos
+          const hubQuotes = (state.activityHub && Array.isArray(state.activityHub.quotes)) ? state.activityHub.quotes : [];
+          const qFilter = state.quotesFilter || 'all';
+          const filtered = hubQuotes.filter((q) => {
+            if (qFilter === 'fav') return q.is_fav_quote;
+            if (qFilter === 'photo') return q.is_photo;
+            return true;
+          });
+
+          html +=
+            '<div class="quotes-filter-row">' +
+              '<button type="button" class="filter-pill' + (qFilter === 'all' ? ' active' : '') + '" data-q-filter="all">Todas (' + hubQuotes.length + ')</button>' +
+              '<button type="button" class="filter-pill' + (qFilter === 'fav' ? ' active' : '') + '" data-q-filter="fav">Citas favoritas</button>' +
+              '<button type="button" class="filter-pill' + (qFilter === 'photo' ? ' active' : '') + '" data-q-filter="photo">Con foto</button>' +
+            '</div>';
+
+          if (state.activityHubLoading && hubQuotes.length === 0) {
+            html += '<p style="color:var(--ink-muted);font-style:italic;">Reuniendo tus citas y recuerdos de la biblioteca...</p>';
+          } else if (filtered.length === 0) {
+            html +=
+              '<div class="empty-state">' +
+                '<h3>Tu archivo de citas está vacío</h3>' +
+                '<p>Las notas marcadas como <strong>Cita favorita</strong> o con foto adjunta aparecerán reunidas aquí automáticamente.</p>' +
+              '</div>';
+          } else {
+            html += '<div class="quotes-archive-grid">';
+            filtered.forEach((q, idx) => {
+              html +=
+                '<article class="quote-archive-card" style="--q-color:' + escapeHtml(q.color_hex || '#C6A454') + ';">' +
+                  '<div class="quote-archive-book"><strong>' + escapeHtml(decodeHtmlEntities(q.book_title)) + '</strong><span>' + Number(q.progress_pct || 0).toFixed(0) + '%</span></div>' +
+                  (q.quote_text ? '<blockquote class="quote-archive-blockquote">“' + escapeHtml(q.quote_text) + '”</blockquote>' : '') +
+                  (q.note_text ? '<p class="quote-archive-note">' + escapeHtml(q.note_text) + '</p>' : '') +
+                  (q.image_data ? '<div class="sticky-image-wrap"><img class="sticky-image" src="' + escapeHtml(q.image_data) + '" data-archive-img="' + idx + '" alt="Recuerdo con foto" /></div>' : '') +
+                  '<div class="quote-archive-foot">' +
+                    '<span>' + escapeHtml(getAuthorDisplayName(q.autor, lib)) + ' · ' + escapeHtml(formatDate(q.created_at)) + '</span>' +
+                    '<button type="button" class="btn btn-ghost btn-sm" data-archive-memory="' + idx + '">Guardar recuerdo</button>' +
+                  '</div>' +
+                '</article>';
+            });
+            html += '</div>';
+          }
+        }
+
+        container.innerHTML = html;
+
+        // Wire subtabs & controls
+        container.querySelectorAll('[data-hist-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.historySubTab = btn.dataset.histTab;
+            if (state.historySubTab !== 'reads') loadActivityHub(false);
+            renderBookshelf();
+          });
+        });
+        container.querySelectorAll('[data-cal-nav]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const delta = Number(btn.dataset.calNav);
+            if (delta === 0) {
+              const t = new Date();
+              state.calYear = t.getFullYear();
+              state.calMonth = t.getMonth();
+            } else {
+              const d = new Date(state.calYear, state.calMonth + delta, 1);
+              state.calYear = d.getFullYear();
+              state.calMonth = d.getMonth();
+            }
+            renderBookshelf();
+          });
+        });
+        container.querySelectorAll('[data-q-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.quotesFilter = btn.dataset.qFilter;
+            renderBookshelf();
+          });
+        });
+        container.querySelectorAll('[data-archive-img]').forEach((img) => {
+          img.addEventListener('click', () => {
+            const hubQuotes = (state.activityHub && state.activityHub.quotes) || [];
+            const q = hubQuotes.filter((x) => state.quotesFilter === 'fav' ? x.is_fav_quote : (state.quotesFilter === 'photo' ? x.is_photo : true))[Number(img.dataset.archiveImg)];
+            if (q && q.image_data) openImageLightbox(q.image_data);
+          });
+        });
+        container.querySelectorAll('[data-archive-memory]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const hubQuotes = (state.activityHub && state.activityHub.quotes) || [];
+            const q = hubQuotes.filter((x) => state.quotesFilter === 'fav' ? x.is_fav_quote : (state.quotesFilter === 'photo' ? x.is_photo : true))[Number(btn.dataset.archiveMemory)];
+            if (!q) return;
+            state.selectedBook = { book_id: q.book_id, titulo: q.book_title, autor: q.book_author };
+            openMemoryCardDialog({
+              note_id: q.note_id,
+              autor: q.autor,
+              quote_text: q.quote_text,
+              note_text: q.note_text,
+              tag: q.tag,
+              color: q.color_hex,
+              progress_pct: q.progress_pct,
+              created_at: q.created_at
+            });
+          });
+        });
+      }
+
+      function renderStarsText(n) {
+        const count = Math.max(0, Math.min(5, Number(n) || 0));
+        return '★'.repeat(count) + '☆'.repeat(5 - count);
+      }
+
+      function buildBookClosingHtml(book, lib) {
+        const myRole = state.role === 'u2' ? 'u2' : 'u1';
+        const partnerRole = myRole === 'u1' ? 'u2' : 'u1';
+        const isShared = Boolean(lib && !lib.is_private);
+        const myPct = Number(book.my_progress) || 0;
+        const cierre = (book.cierre && typeof book.cierre === 'object') ? book.cierre : { u1: null, u2: null };
+        const myClosing = cierre[myRole];
+        const partnerClosing = cierre[partnerRole];
+        const canWrite = myPct >= 98 || Boolean(myClosing);
+
+        let html = '<div class="book-closing-section">';
+        html += '<p style="margin:0 0 0.55rem;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);">Cierre de lectura</p>';
+
+        if (!canWrite) {
+          html += '<p style="margin:0;font-size:0.84rem;color:var(--ink-muted);font-style:italic;">Al llegar al final del libro (98%+) podrás guardar tu calificación y frase final compartida' + (isShared && partnerClosing ? ' (tu pareja ya dejó su cierre esperándote).' : '.') + '</p></div>';
+          return html;
+        }
+
+        if (myClosing || (isShared && partnerClosing)) {
+          html += '<div class="closing-cards-stack">';
+          [myRole, ...(isShared ? [partnerRole] : [])].forEach((r) => {
+            const item = cierre[r];
+            if (!item) return;
+            html +=
+              '<div class="closing-reader-card">' +
+                '<div class="closing-reader-head">' +
+                  '<span class="closing-reader-id"><span class="mini-avatar-badge">' + buildInkAvatarSvg(getSavedAvatarConfig(r)) + '</span>' + escapeHtml(getAuthorDisplayName(r, lib)) + '</span>' +
+                  '<span class="closing-stars-display" aria-label="' + item.rating + ' de 5 estrellas">' + renderStarsText(item.rating) + '</span>' +
+                '</div>' +
+                (item.quote ? '<p style="margin:0 0 0.3rem;font-family:var(--font-reading);font-style:italic;font-size:0.9rem;color:var(--ink-secondary);">“' + escapeHtml(item.quote) + '”</p>' : '') +
+                (item.note ? '<p style="margin:0;font-size:0.88rem;color:var(--ink-primary);white-space:pre-wrap;">' + escapeHtml(item.note) + '</p>' : '') +
+              '</div>';
+          });
+          html += '</div>';
+        }
+
+        const currentRating = (myClosing && myClosing.rating) ? myClosing.rating : 5;
+        html +=
+          '<div id="book-closing-form" style="display:flex;flex-direction:column;gap:0.45rem;">' +
+            '<div class="closing-stars-picker" id="closing-stars-picker" data-rating="' + currentRating + '">' +
+              [1, 2, 3, 4, 5].map((n) =>
+                '<button type="button" class="star-pick-btn' + (n <= currentRating ? ' is-on' : '') + '" data-star-val="' + n + '" aria-label="' + n + ' estrellas">★</button>'
+              ).join('') +
+            '</div>' +
+            '<textarea id="closing-note-input" class="textarea" style="min-height:66px;" placeholder="¿Qué te dejó este libro? Escribe tu frase de cierre...">' + escapeHtml((myClosing && myClosing.note) || '') + '</textarea>' +
+            '<div style="display:flex;justify-content:flex-end;gap:0.4rem;flex-wrap:wrap;">' +
+              (myClosing ? '<button type="button" id="btn-export-closing-card" class="btn btn-secondary btn-sm">Guardar tarjeta de cierre</button>' : '') +
+              '<button type="button" id="btn-save-book-closing" class="btn btn-primary btn-sm">' + (myClosing ? 'Actualizar cierre' : 'Guardar cierre') + '</button>' +
+            '</div>' +
+          '</div>';
+        html += '</div>';
+        return html;
+      }
+
+      function wireBookClosingHandlers(book, lib) {
+        const picker = $('closing-stars-picker');
+        if (picker) {
+          picker.addEventListener('click', (ev) => {
+            const btn = ev.target.closest('[data-star-val]');
+            if (!btn) return;
+            const val = Number(btn.dataset.starVal) || 5;
+            picker.dataset.rating = String(val);
+            picker.querySelectorAll('.star-pick-btn').forEach((b) => {
+              b.classList.toggle('is-on', Number(b.dataset.starVal) <= val);
+            });
+          });
+        }
+        const saveBtn = $('btn-save-book-closing');
+        if (saveBtn) {
+          saveBtn.addEventListener('click', async () => {
+            const rating = Number(($('closing-stars-picker') && $('closing-stars-picker').dataset.rating) || 5);
+            const note = ($('closing-note-input') && $('closing-note-input').value.trim()) || '';
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Guardando...';
+            try {
+              const res = await apiPost({ action: 'save_book_closing', book_id: book.book_id, rating: rating, note: note });
+              if (res && res.cierre) {
+                book.cierre = res.cierre;
+                state.activityHub = null;
+                showToast('Cierre de lectura guardado.');
+                openBookDetail(book.book_id);
+              }
+            } catch (err) {
+              showToast(err.message || 'No se pudo guardar el cierre.');
+              saveBtn.disabled = false;
+              saveBtn.textContent = 'Guardar cierre';
+            }
+          });
+        }
+        const exportBtn = $('btn-export-closing-card');
+        if (exportBtn) {
+          exportBtn.addEventListener('click', () => {
+            const myRole = state.role === 'u2' ? 'u2' : 'u1';
+            const myClosing = book.cierre && book.cierre[myRole];
+            if (!myClosing) return;
+            state.selectedBook = book;
+            openMemoryCardDialog({
+              note_id: 'closing_' + book.book_id,
+              autor: myRole,
+              quote_text: renderStarsText(myClosing.rating) + '  ·  Libro terminado',
+              note_text: myClosing.note || '',
+              tag: 'Cierre de lectura',
+              color: '#C6A454',
+              progress_pct: 100,
+              created_at: myClosing.updated_at || new Date().toISOString()
+            });
+          });
+        }
+      }
+
       function renderBookshelf() {
         if (typeof renderContinueReadingHero === 'function') renderContinueReadingHero();
         if (typeof syncMobileBottomNav === 'function') syncMobileBottomNav();
@@ -7318,7 +8650,7 @@
           return;
         }
 
-        if (visibleBooks.length === 0 && !(state.mainNav === 'shelves' && state.isAdmin)) {
+        if (visibleBooks.length === 0 && !(state.mainNav === 'shelves' && state.isAdmin) && state.mainNav !== 'history') {
           container.innerHTML =
             '<div class="empty-state">' +
               '<h3>Sin libros en esta vista</h3>' +
@@ -7327,37 +8659,9 @@
           return;
         }
 
-        // VISTA 0: HISTORIAL ESTILO KOREADER (lista ordenada por última apertura)
+        // VISTA 0: HISTORIAL, CALENDARIO/RACHAS/PREMIOS Y ARCHIVO GLOBAL DE CITAS (Fase 5)
         if (state.mainNav === 'history') {
-          const histBooks = visibleBooks.slice().sort((a, b) =>
-            String(b.ultima_actualizacion || '').localeCompare(String(a.ultima_actualizacion || ''))
-          );
-          let hHtml = '<div class="history-list">';
-          histBooks.forEach((book) => {
-            const pct = Number(book.my_progress) || 0;
-            const unlocked = Number(book.unlocked_notes_count) || 0;
-            const notesLabel = unlocked === 1 ? '1 nota' : (unlocked + ' notas');
-            const dateLabel = formatHistoryDate(book.ultima_actualizacion);
-            hHtml +=
-              '<button type="button" class="history-row" data-book-id="' + escapeHtml(book.book_id) + '">' +
-                '<div class="history-thumb">' + renderCoverMarkup(book) + '</div>' +
-                '<div class="history-main">' +
-                  '<h3 class="history-title">' + escapeHtml(decodeHtmlEntities(book.titulo)) + '</h3>' +
-                  '<p class="history-author">' + escapeHtml(book.autor || 'Autor desconocido') + '</p>' +
-                  '<div class="history-meta-line">' +
-                    '<span class="history-shelf-pill">' + escapeHtml(book.estante || 'General') + '</span>' +
-                    '<span>' + escapeHtml(notesLabel) + '</span>' +
-                    '<span>Última lectura: ' + escapeHtml(dateLabel) + '</span>' +
-                  '</div>' +
-                '</div>' +
-                '<div class="history-progress-col">' +
-                  '<span class="history-pct">' + pct.toFixed(1) + '%</span>' +
-                  '<div class="history-bar"><span style="width:' + Math.min(100, pct) + '%"></span></div>' +
-                '</div>' +
-              '</button>';
-          });
-          hHtml += '</div>';
-          container.innerHTML = hHtml;
+          renderHistoryHubView(container, visibleBooks);
           return;
         }
 
@@ -7720,7 +9024,9 @@
           bodyHtml += '</div></div>';
         }
 
+        bodyHtml += buildBookClosingHtml(book, activeLibForDetail);
         $('book-detail-body').innerHTML = bodyHtml;
+        wireBookClosingHandlers(book, activeLibForDetail);
         const moveSel = $('detail-move-shelf-select');
         if (moveSel) {
           moveSel.addEventListener('change', () => {
@@ -8202,9 +9508,10 @@
         el.textContent = locked > 0 ? (unlocked + ' / ' + total) : String(unlocked);
       }
 
-            function updateReaderProgressUI(pct) {
+      function updateReaderProgressUI(pct) {
         const clean = Math.max(0, Math.min(100, Number(pct) || 0));
-        $('reader-progress-bar').style.width = clean + '%';
+        if ($('reader-progress-bar')) $('reader-progress-bar').style.width = clean + '%';
+        if ($('reader-progress-scrubber')) $('reader-progress-scrubber').value = String(clean);
         $('reader-progress-text').textContent = clean.toFixed(2) + '%';
       }
 
@@ -8229,6 +9536,21 @@
         }
         state.currentPct = pct;
         updateReaderProgressUI(pct);
+
+        // Aviso en vivo al alcanzar una nota que estaba bloqueada
+        if (state.bookData && Array.isArray(state.bookData.locked_stubs)) {
+          const newlyReached = state.bookData.locked_stubs.filter((s) => {
+            const target = Number(s.progress_pct) || 0;
+            return pct >= target && !state.announcedUnlockIds.has(s.note_id);
+          });
+          if (newlyReached.length > 0) {
+            newlyReached.forEach((s) => state.announcedUnlockIds.add(s.note_id));
+            showToast(newlyReached.length === 1 ? '¡Desbloqueaste 1 nota nueva en este capítulo!' : ('¡Desbloqueaste ' + newlyReached.length + ' notas nuevas en este capítulo!'));
+            clearTimeout(state.progressTimer);
+            syncReaderProgress(pct);
+            return;
+          }
+        }
 
         clearTimeout(state.progressTimer);
         state.progressTimer = setTimeout(() => syncReaderProgress(pct), 2500);
@@ -8542,6 +9864,117 @@
         return Boolean(note && (state.isAdmin || note.autor === state.role));
       }
 
+      function canDeleteReply(reply) {
+        return Boolean(reply && (state.isAdmin || reply.autor === state.role));
+      }
+
+      function normalizeNoteReactions(note) {
+        const base = { heart: [], spark: [], laugh: [], eye: [] };
+        const raw = note && note.reactions && typeof note.reactions === 'object' ? note.reactions : {};
+        NOTE_REACTIONS.forEach((r) => {
+          base[r.key] = Array.isArray(raw[r.key]) ? raw[r.key].filter((u) => u === 'u1' || u === 'u2') : [];
+        });
+        return base;
+      }
+
+      function renderReactionsRowHtml(note, lib) {
+        const reactions = normalizeNoteReactions(note);
+        return (
+          '<div class="note-reactions-row" data-reactions-for="' + escapeHtml(note.note_id) + '">' +
+            NOTE_REACTIONS.map((rx) => {
+              const who = reactions[rx.key] || [];
+              const active = who.includes(state.role);
+              const count = who.length;
+              const whoNames = who.map((r) => getAuthorDisplayName(r, lib)).join(', ');
+              const title = rx.label + (whoNames ? ' · ' + whoNames : '');
+              return (
+                '<button type="button" class="reaction-pill' + (active ? ' is-active' : '') + '" ' +
+                  'data-react-note="' + escapeHtml(note.note_id) + '" ' +
+                  'data-react-key="' + rx.key + '" ' +
+                  'title="' + escapeHtml(title) + '" ' +
+                  'aria-label="' + escapeHtml(title) + '" ' +
+                  'aria-pressed="' + (active ? 'true' : 'false') + '">' +
+                  rx.svg +
+                  (count > 0 ? '<span>' + count + '</span>' : '') +
+                '</button>'
+              );
+            }).join('') +
+          '</div>'
+        );
+      }
+
+      async function handleToggleNoteReaction(noteId, reactionKey) {
+        if (!state.bookData || !noteId || !reactionKey) return;
+        const note = (state.bookData.notes || []).find((n) => n.note_id === noteId);
+        if (!note) return;
+
+        const prev = JSON.parse(JSON.stringify(normalizeNoteReactions(note)));
+        const next = normalizeNoteReactions(note);
+        const arr = next[reactionKey] || [];
+        const idx = arr.indexOf(state.role);
+        if (idx !== -1) arr.splice(idx, 1);
+        else arr.push(state.role);
+        next[reactionKey] = arr;
+        note.reactions = next;
+
+        // Actualización inmediata en el cuaderno y en el diálogo si está abierto
+        renderNotebookList();
+        if ($('note-thread-dialog').open && state.activeThreadNoteId === noteId) {
+          const rxBox = $('note-thread-body').querySelector('[data-reactions-for="' + noteId + '"]');
+          if (rxBox) {
+            const lib = state.bookData ? state.bookData.library : getActiveLibrary();
+            rxBox.outerHTML = renderReactionsRowHtml(note, lib);
+          }
+        }
+
+        try {
+          const res = await apiPost({ action: 'toggle_reaction', note_id: noteId, reaction: reactionKey });
+          if (res && res.reactions) {
+            note.reactions = res.reactions;
+            renderNotebookList();
+            if ($('note-thread-dialog').open && state.activeThreadNoteId === noteId) {
+              const rxBox = $('note-thread-body').querySelector('[data-reactions-for="' + noteId + '"]');
+              if (rxBox) {
+                const lib = state.bookData ? state.bookData.library : getActiveLibrary();
+                rxBox.outerHTML = renderReactionsRowHtml(note, lib);
+              }
+            }
+          }
+        } catch (err) {
+          note.reactions = prev;
+          renderNotebookList();
+          if ($('note-thread-dialog').open && state.activeThreadNoteId === noteId) {
+            openNoteThreadDialog(note);
+          }
+          showToast(err.message || 'No se pudo guardar la reacción.');
+        }
+      }
+
+      async function executeDeleteReply(replyId, parentNote, btnEl) {
+        if (!replyId) return;
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = '...';
+        }
+        try {
+          await apiPost({ action: 'delete_reply', reply_id: replyId });
+          if (state.bookData && Array.isArray(state.bookData.replies)) {
+            state.bookData.replies = state.bookData.replies.filter((r) => r.reply_id !== replyId);
+          }
+          if (parentNote && $('note-thread-dialog').open) {
+            openNoteThreadDialog(parentNote);
+          }
+          renderNotebookList();
+          showToast('Respuesta eliminada.');
+        } catch (err) {
+          showToast(err.message || 'No se pudo eliminar la respuesta.');
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = 'Eliminar';
+          }
+        }
+      }
+
       async function executeDeleteNote(note, btnEl) {
         if (!note) return;
         if (btnEl) {
@@ -8611,6 +10044,7 @@
       }
 
       function openNoteThreadDialog(note) {
+        state.activeThreadNoteId = note.note_id;
         const lib = state.bookData ? state.bookData.library : getActiveLibrary();
         const replies = (state.bookData ? state.bookData.replies : []).filter((r) => r.note_id === note.note_id);
         const authorName = getAuthorDisplayName(note.autor, lib);
@@ -8623,12 +10057,23 @@
               '<span>' + escapeHtml(authorName) + ' · ' + Number(note.progress_pct || 0).toFixed(1) + '% · ' + escapeHtml(formatDate(note.created_at)) + '</span>' +
             '</div>' +
             (note.quote_text ? '<blockquote class="sticky-quote">“' + escapeHtml(note.quote_text) + '”</blockquote>' : '') +
-            (note.note_text ? '<p class="sticky-text">' + escapeHtml(note.note_text) + '</p>' : '') +
+            '<div id="thread-note-text-view">' +
+              (note.note_text ? '<p class="sticky-text">' + escapeHtml(note.note_text) + '</p>' : '') +
+            '</div>' +
+            '<div id="thread-note-edit-box" class="note-inline-edit-box hidden">' +
+              '<textarea id="thread-note-edit-input" class="textarea" placeholder="Edita tu comentario...">' + escapeHtml(note.note_text || '') + '</textarea>' +
+              '<div class="note-inline-edit-actions">' +
+                '<button type="button" id="btn-cancel-edit-note" class="btn btn-ghost btn-sm">Cancelar</button>' +
+                '<button type="button" id="btn-save-edit-note" class="btn btn-primary btn-sm">Guardar cambios</button>' +
+              '</div>' +
+            '</div>' +
             (note.image_data ? '<div class="sticky-image-wrap"><img class="sticky-image" src="' + escapeHtml(note.image_data) + '" data-lightbox-img="1" alt="Imagen adjunta a la nota" /></div>' : '') +
-            '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-top:0.35rem;">' +
+            renderReactionsRowHtml(note, lib) +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-top:0.55rem;flex-wrap:wrap;">' +
               '<span style="font-size:0.75rem;color:var(--ink-muted);">' + (note.chapter_title ? 'Capítulo: ' + escapeHtml(note.chapter_title) : '') + '</span>' +
               '<div style="display:flex;gap:0.35rem;flex-wrap:wrap;">' +
                 '<button type="button" id="btn-memory-thread-note" class="btn btn-secondary btn-sm">Guardar recuerdo</button>' +
+                (canDeleteNote(note) ? '<button type="button" id="btn-edit-thread-note" class="btn btn-ghost btn-sm">Editar</button>' : '') +
                 (canDeleteNote(note) ? '<button type="button" id="btn-delete-thread-note" class="btn btn-danger-ghost btn-sm">Eliminar</button>' : '') +
               '</div>' +
             '</div>' +
@@ -8637,7 +10082,13 @@
                 ? '<p style="margin:0;font-size:0.84rem;color:var(--ink-muted);font-style:italic;">Aún no hay respuestas en esta nota.</p>'
                 : replies.map((r) =>
                     '<div class="reply-bubble">' +
-                      '<div class="reply-header"><strong>' + escapeHtml(getAuthorDisplayName(r.autor, lib)) + '</strong><span>' + escapeHtml(formatDate(r.created_at)) + '</span></div>' +
+                      '<div class="reply-header">' +
+                        '<strong>' + escapeHtml(getAuthorDisplayName(r.autor, lib)) + '</strong>' +
+                        '<span class="reply-meta-right">' +
+                          '<span>' + escapeHtml(formatDate(r.created_at)) + '</span>' +
+                          (canDeleteReply(r) ? '<button type="button" class="reply-del-btn" data-delete-reply="' + escapeHtml(r.reply_id) + '">Eliminar</button>' : '') +
+                        '</span>' +
+                      '</div>' +
                       '<p class="reply-body">' + escapeHtml(r.reply_text) + '</p>' +
                     '</div>'
                   ).join('')) +
@@ -8660,6 +10111,66 @@
         if (delBtn) {
           delBtn.addEventListener('click', () => handleDeleteButtonTap(delBtn, note));
         }
+        const editBtn = $('btn-edit-thread-note');
+        if (editBtn) {
+          editBtn.addEventListener('click', () => {
+            $('thread-note-text-view').classList.add('hidden');
+            $('thread-note-edit-box').classList.remove('hidden');
+            const inp = $('thread-note-edit-input');
+            inp.value = note.note_text || '';
+            inp.focus();
+          });
+        }
+        const cancelEditBtn = $('btn-cancel-edit-note');
+        if (cancelEditBtn) {
+          cancelEditBtn.addEventListener('click', () => {
+            $('thread-note-edit-box').classList.add('hidden');
+            $('thread-note-text-view').classList.remove('hidden');
+          });
+        }
+        const saveEditBtn = $('btn-save-edit-note');
+        if (saveEditBtn) {
+          saveEditBtn.addEventListener('click', async () => {
+            const newText = $('thread-note-edit-input').value.trim();
+            if (!newText) {
+              showToast('Escribe un comentario antes de guardar.');
+              return;
+            }
+            saveEditBtn.disabled = true;
+            saveEditBtn.textContent = 'Guardando...';
+            try {
+              await apiPost({ action: 'edit_note', note_id: note.note_id, note_text: newText });
+              note.note_text = newText;
+              renderNotebookList();
+              openNoteThreadDialog(note);
+              showToast('Nota actualizada.');
+            } catch (err) {
+              showToast(err.message || 'No se pudo actualizar la nota.');
+              saveEditBtn.disabled = false;
+              saveEditBtn.textContent = 'Guardar cambios';
+            }
+          });
+        }
+        $('note-thread-body').querySelectorAll('[data-delete-reply]').forEach((rBtn) => {
+          rBtn.addEventListener('click', () => {
+            if (rBtn.dataset.confirming === '1') {
+              clearTimeout(rBtn._confirmTimer);
+              rBtn.dataset.confirming = '0';
+              executeDeleteReply(rBtn.dataset.deleteReply, note, rBtn);
+              return;
+            }
+            rBtn.dataset.confirming = '1';
+            rBtn.textContent = '¿Confirmar?';
+            rBtn.classList.add('is-confirming');
+            clearTimeout(rBtn._confirmTimer);
+            rBtn._confirmTimer = setTimeout(() => {
+              rBtn.dataset.confirming = '0';
+              rBtn.textContent = 'Eliminar';
+              rBtn.classList.remove('is-confirming');
+            }, 3800);
+          });
+        });
+
         const memBtn = $('btn-memory-thread-note');
         if (memBtn) {
           memBtn.addEventListener('click', () => openMemoryCardDialog(note));
@@ -8842,6 +10353,7 @@
               (n.quote_text ? '<blockquote class="sticky-quote">“' + escapeHtml(n.quote_text) + '”</blockquote>' : '') +
               (n.note_text ? '<p class="sticky-text">' + escapeHtml(n.note_text) + '</p>' : '') +
               (n.image_data ? '<div class="sticky-image-wrap"><img class="sticky-image" src="' + escapeHtml(n.image_data) + '" data-open-lightbox="' + escapeHtml(n.note_id) + '" alt="Imagen adjunta" /></div>' : '') +
+              renderReactionsRowHtml(n, lib) +
               '<div class="sticky-actions">' +
                 '<span style="color:var(--ink-muted);">' + escapeHtml(n.chapter_title || '') + '</span>' +
                 '<div style="display:flex;gap:0.35rem;flex-wrap:wrap;">' +
@@ -9460,6 +10972,150 @@
         return lines;
       }
 
+      function drawMemoryCardMotif(ctx, W, H, pad, theme) {
+        ctx.save();
+        ctx.strokeStyle = theme.ornament;
+        ctx.fillStyle = theme.ornament;
+        ctx.lineWidth = 1.6;
+
+        if (theme.motif === 'exlibris') {
+          // Doble marco fino + ornamentos de esquina ex-libris
+          ctx.strokeRect(pad + 14, pad + 14, W - (pad + 14) * 2, H - (pad + 14) * 2);
+          const corners = [
+            [pad + 26, pad + 26, 1, 1],
+            [W - pad - 26, pad + 26, -1, 1],
+            [pad + 26, H - pad - 26, 1, -1],
+            [W - pad - 26, H - pad - 26, -1, -1]
+          ];
+          corners.forEach(([cx, cy, dx, dy]) => {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + dy * 34);
+            ctx.lineTo(cx, cy);
+            ctx.lineTo(cx + dx * 34, cy);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cx + dx * 10, cy + dy * 10, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else if (theme.motif === 'archive') {
+          // Borde doble con rombos grabados en los puntos medios
+          ctx.strokeRect(pad + 12, pad + 12, W - (pad + 12) * 2, H - (pad + 12) * 2);
+          const mids = [[W / 2, pad + 12], [W / 2, H - pad - 12], [pad + 12, H / 2], [W - pad - 12, H / 2]];
+          mids.forEach(([mx, my]) => {
+            ctx.beginPath();
+            ctx.moveTo(mx, my - 8);
+            ctx.lineTo(mx + 8, my);
+            ctx.lineTo(mx, my + 8);
+            ctx.lineTo(mx - 8, my);
+            ctx.closePath();
+            ctx.fill();
+          });
+        } else if (theme.motif === 'astral') {
+          // Constelaciones + luna creciente arriba a la derecha + estrellas sutiles
+          const stars = [
+            [pad + 42, pad + 42, 3], [pad + 112, pad + 64, 2], [pad + 78, pad + 122, 2.2],
+            [W - pad - 140, pad + 56, 2.4], [W - pad - 74, pad + 112, 2], [W - pad - 128, pad + 132, 1.8],
+            [pad + 64, H - pad - 96, 2.2], [W - pad - 88, H - pad - 82, 2.6], [W / 2, pad + 34, 2.4]
+          ];
+          ctx.beginPath();
+          ctx.moveTo(stars[0][0], stars[0][1]);
+          ctx.lineTo(stars[1][0], stars[1][1]);
+          ctx.lineTo(stars[2][0], stars[2][1]);
+          ctx.stroke();
+          stars.forEach(([sx, sy, sr]) => {
+            ctx.beginPath();
+            ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          // Luna creciente delicada
+          const lx = W - pad - 56, ly = pad + 56;
+          ctx.beginPath();
+          ctx.arc(lx, ly, 18, 0.35 * Math.PI, 1.65 * Math.PI, false);
+          ctx.arc(lx + 7, ly - 3, 15, 1.55 * Math.PI, 0.45 * Math.PI, true);
+          ctx.closePath();
+          ctx.fill();
+        } else if (theme.motif === 'herbarium') {
+          // Ramitas botánicas en esquina superior derecha e inferior izquierda
+          const drawSprig = (ox, oy, flipX, flipY) => {
+            ctx.save();
+            ctx.translate(ox, oy);
+            ctx.scale(flipX, flipY);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(36, 42, 92, 66);
+            ctx.stroke();
+            const leaves = [[26, 24, -0.7], [48, 40, 0.5], [68, 52, -0.6], [84, 60, 0.4]];
+            leaves.forEach(([lx, ly, ang]) => {
+              ctx.save();
+              ctx.translate(lx, ly);
+              ctx.rotate(ang);
+              ctx.beginPath();
+              ctx.ellipse(12, 0, 13, 5.5, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            });
+            ctx.restore();
+          };
+          drawSprig(W - pad - 14, pad + 14, -1, 1);
+          drawSprig(pad + 14, H - pad - 14, 1, -1);
+        } else if (theme.motif === 'velvet') {
+          // Doble filete dorado + medallón editorial superior
+          ctx.strokeRect(pad + 14, pad + 14, W - (pad + 14) * 2, H - (pad + 14) * 2);
+          ctx.strokeRect(pad + 22, pad + 22, W - (pad + 22) * 2, H - (pad + 22) * 2);
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - 44, pad + 22);
+          ctx.quadraticCurveTo(W / 2, pad + 4, W / 2 + 44, pad + 22);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(W / 2, pad + 22, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (theme.motif === 'arch') {
+          // Arco arquitectónico grabado dorado
+          const inset = pad + 20;
+          const archW = W - inset * 2;
+          const archR = archW / 2;
+          const archTop = inset + 90;
+          ctx.beginPath();
+          ctx.moveTo(inset, H - inset);
+          ctx.lineTo(inset, archTop + 120);
+          ctx.quadraticCurveTo(inset, inset, W / 2, inset);
+          ctx.quadraticCurveTo(W - inset, inset, W - inset, archTop + 120);
+          ctx.lineTo(W - inset, H - inset);
+          ctx.closePath();
+          ctx.stroke();
+          // Sol grabado pequeño arriba al centro
+          ctx.beginPath();
+          ctx.arc(W / 2, inset + 32, 6, 0, Math.PI * 2);
+          ctx.stroke();
+          for (let a = 0; a < 8; a++) {
+            const rad = (a * Math.PI) / 4;
+            ctx.beginPath();
+            ctx.moveTo(W / 2 + Math.cos(rad) * 10, inset + 32 + Math.sin(rad) * 10);
+            ctx.lineTo(W / 2 + Math.cos(rad) * 17, inset + 32 + Math.sin(rad) * 17);
+            ctx.stroke();
+          }
+        } else if (theme.motif === 'watercolor') {
+          // Halos translúcidos de acuarela en esquinas opuestas
+          const g1 = ctx.createRadialGradient(W - pad - 40, pad + 60, 10, W - pad - 40, pad + 60, 260);
+          g1.addColorStop(0, 'rgba(91, 134, 173, 0.20)');
+          g1.addColorStop(1, 'rgba(91, 134, 173, 0)');
+          ctx.fillStyle = g1;
+          ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
+          const g2 = ctx.createRadialGradient(pad + 60, H - pad - 80, 10, pad + 60, H - pad - 80, 280);
+          g2.addColorStop(0, 'rgba(130, 158, 184, 0.18)');
+          g2.addColorStop(1, 'rgba(130, 158, 184, 0)');
+          ctx.fillStyle = g2;
+          ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
+        } else if (theme.motif === 'minimal') {
+          // Línea de margen vertical izquierda estilo libro de bolsillo
+          ctx.beginPath();
+          ctx.moveTo(pad + 26, pad + 42);
+          ctx.lineTo(pad + 26, H - pad - 42);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
       function renderMemoryCardCanvas() {
         const note = state.memoryCardNote;
         if (!note) return;
@@ -9471,19 +11127,19 @@
         canvas.height = H;
 
         const theme = CARD_THEMES[state.memoryCardTheme] || CARD_THEMES.cream;
+        const fontPack = CARD_FONTS[state.memoryCardFont] || CARD_FONTS.classic;
         const lib = state.bookData ? state.bookData.library : getActiveLibrary();
         const book = (state.bookData && state.bookData.book) || state.selectedBook || { titulo: 'In-Folio', autor: '' };
         const slot = resolveNoteTag(note, lib);
         const authorName = getAuthorDisplayName(note.autor, lib);
         const replies = (state.bookData ? state.bookData.replies : []).filter((r) => r.note_id === note.note_id);
 
-        // Fondo + textura sutil de papel
+        // Fondo + grano sutil de papel
         ctx.fillStyle = theme.bg;
         ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = state.memoryCardTheme === 'night' || state.memoryCardTheme === 'burgundy'
-          ? 'rgba(255,255,255,0.025)' : 'rgba(43,37,32,0.03)';
-        for (let x = 24; x < W; x += 36) {
-          for (let y = 24; y < H; y += 36) {
+        ctx.fillStyle = theme.dark ? 'rgba(255,255,255,0.028)' : 'rgba(43,37,32,0.028)';
+        for (let x = 24; x < W; x += 34) {
+          for (let y = 24; y < H; y += 34) {
             ctx.fillRect(x, y, 2, 2);
           }
         }
@@ -9492,13 +11148,18 @@
         const pad = 74;
         ctx.fillStyle = theme.panel;
         ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
-        ctx.strokeStyle = theme.border;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+        if (theme.motif !== 'minimal') {
+          ctx.strokeStyle = theme.border;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+        }
 
-        const innerX = pad + 64;
+        // Ilustración / grabado del tema
+        drawMemoryCardMotif(ctx, W, H, pad, theme);
+
+        const innerX = pad + 72;
         const maxTextW = W - innerX * 2;
-        let y = pad + 78;
+        let y = pad + (theme.motif === 'arch' ? 112 : 90);
 
         // Etiqueta de color arriba
         ctx.beginPath();
@@ -9507,7 +11168,7 @@
         ctx.fill();
 
         ctx.fillStyle = theme.muted;
-        ctx.font = '600 24px "DM Sans", sans-serif';
+        ctx.font = '600 23px "DM Sans", sans-serif';
         ctx.fillText(slot.label.toUpperCase(), innerX + 32, y);
 
         // Progreso a la derecha
@@ -9519,39 +11180,39 @@
 
         // Cita del libro
         if (note.quote_text) {
-          ctx.font = 'italic 500 40px "Cormorant Garamond", Georgia, serif';
+          ctx.font = fontPack.quote;
           const quoteLines = wrapCanvasLines(ctx, '“' + note.quote_text + '”', maxTextW - 34).slice(0, state.memoryCardRatio === '9:16' ? 12 : 7);
-          const quoteH = quoteLines.length * 54;
+          const quoteH = quoteLines.length * fontPack.quoteLH;
           ctx.fillStyle = slot.color;
-          ctx.fillRect(innerX, y - 34, 6, quoteH + 12);
+          ctx.fillRect(innerX, y - 34, 5, quoteH + 10);
           ctx.fillStyle = theme.ink;
           quoteLines.forEach((line) => {
             ctx.fillText(line, innerX + 28, y);
-            y += 54;
+            y += fontPack.quoteLH;
           });
           y += 24;
         }
 
         // Nota del lector
         if (note.note_text) {
-          ctx.font = '400 32px "Newsreader", Georgia, serif';
+          ctx.font = fontPack.note;
           ctx.fillStyle = theme.ink;
           const noteLines = wrapCanvasLines(ctx, note.note_text, maxTextW).slice(0, state.memoryCardRatio === '9:16' ? 10 : 6);
           noteLines.forEach((line) => {
             ctx.fillText(line, innerX, y);
-            y += 45;
+            y += fontPack.noteLH;
           });
-          y += 12;
+          y += 14;
         }
 
         // Firma de quien escribió la nota
-        ctx.font = '500 24px "DM Sans", sans-serif';
+        ctx.font = fontPack.ui;
         ctx.fillStyle = theme.accent;
         ctx.fillText('— ' + authorName + (note.created_at ? ' · ' + formatDate(note.created_at) : ''), innerX, y);
         y += 46;
 
         // Hilo de respuestas (si hay espacio)
-        const footerTop = H - pad - 140;
+        const footerTop = H - pad - 144;
         if (replies.length > 0 && y + 90 < footerTop) {
           ctx.strokeStyle = theme.border;
           ctx.lineWidth = 1.5;
@@ -9564,7 +11225,7 @@
           for (let i = 0; i < replies.length && i < 3; i++) {
             const rep = replies[i];
             const repAuthor = getAuthorDisplayName(rep.autor, lib);
-            ctx.font = '400 26px "Newsreader", Georgia, serif';
+            ctx.font = '400 25px "Newsreader", Georgia, serif';
             const rLines = wrapCanvasLines(ctx, rep.reply_text, maxTextW - 40).slice(0, 3);
             const boxH = 44 + rLines.length * 36 + 18;
             if (y + boxH > footerTop - 12) break;
@@ -9576,7 +11237,7 @@
             ctx.fillText(repAuthor, innerX + 20, y + 6);
 
             ctx.fillStyle = theme.ink;
-            ctx.font = '400 26px "Newsreader", Georgia, serif';
+            ctx.font = '400 25px "Newsreader", Georgia, serif';
             let ry = y + 40;
             rLines.forEach((rl) => {
               ctx.fillText(rl, innerX + 20, ry);
@@ -9595,7 +11256,7 @@
         ctx.stroke();
 
         ctx.fillStyle = theme.ink;
-        ctx.font = '600 32px "Cormorant Garamond", Georgia, serif';
+        ctx.font = fontPack.title;
         ctx.fillText(String(book.titulo || '').slice(0, 52), innerX, footerTop + 48);
 
         ctx.fillStyle = theme.muted;
@@ -10185,6 +11846,142 @@
         $('typography-popover').classList.add('hidden');
         openNotebookDrawer();
       });
+      function showJumpBackPill(prevCfi) {
+        if (!prevCfi) return;
+        state.lastJumpBackCfi = prevCfi;
+        if ($('btn-reader-jump-back')) $('btn-reader-jump-back').classList.remove('hidden');
+      }
+
+      if ($('btn-reader-jump-back')) {
+        $('btn-reader-jump-back').addEventListener('click', () => {
+          if (state.rendition && state.lastJumpBackCfi) {
+            const target = state.lastJumpBackCfi;
+            state.lastJumpBackCfi = '';
+            $('btn-reader-jump-back').classList.add('hidden');
+            state.rendition.display(target);
+          }
+        });
+      }
+
+      if ($('reader-progress-scrubber')) {
+        $('reader-progress-scrubber').addEventListener('input', (ev) => {
+          const val = Number(ev.target.value) || 0;
+          $('reader-progress-text').textContent = val.toFixed(2) + '%';
+        });
+        $('reader-progress-scrubber').addEventListener('change', (ev) => {
+          if (!state.epubBook || !state.rendition || !state.epubBook.locations || !state.epubBook.locations.length()) {
+            showToast('Espera un segundo mientras se calcula el índice de páginas.');
+            return;
+          }
+          const pct = Math.max(0, Math.min(100, Number(ev.target.value) || 0)) / 100;
+          const prevCfi = state.currentCfi;
+          const cfi = state.epubBook.locations.cfiFromPercentage(pct);
+          if (cfi) {
+            showJumpBackPill(prevCfi);
+            state.rendition.display(cfi);
+          }
+        });
+      }
+
+      if ($('btn-open-book-search')) {
+        $('btn-open-book-search').addEventListener('click', () => {
+          if ($('typography-popover')) $('typography-popover').classList.add('hidden');
+          $('book-search-dialog').showModal();
+          setTimeout(() => { if ($('book-search-input')) $('book-search-input').focus(); }, 60);
+        });
+      }
+
+      if ($('book-search-form')) {
+        $('book-search-form').addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const q = ($('book-search-input').value || '').trim();
+          const resBox = $('book-search-results');
+          if (!q || !state.epubBook || !state.epubBook.spine) return;
+          resBox.innerHTML = '<p style="margin:0;color:var(--ink-muted);font-style:italic;">Buscando en el libro...</p>';
+          try {
+            const items = state.epubBook.spine.spineItems || [];
+            const hits = [];
+            for (let i = 0; i < items.length && hits.length < 30; i++) {
+              const item = items[i];
+              try {
+                await item.load(state.epubBook.load.bind(state.epubBook));
+                const found = item.find(q);
+                if (Array.isArray(found) && found.length) {
+                  const tocMatch = state.tocItems.find((t) => t.href && item.href && t.href.split('#')[0] === item.href.split('#')[0]);
+                  found.forEach((f) => {
+                    if (hits.length < 30) {
+                      hits.push({ cfi: f.cfi, excerpt: f.excerpt || '', chapter: tocMatch ? tocMatch.label : ('Sección ' + (i + 1)) });
+                    }
+                  });
+                }
+                item.unload();
+              } catch (_) {}
+            }
+            if (hits.length === 0) {
+              resBox.innerHTML = '<p style="margin:0;color:var(--ink-muted);font-style:italic;">No se encontraron coincidencias para “' + escapeHtml(q) + '”.</p>';
+              return;
+            }
+            resBox.innerHTML = hits.map((h) =>
+              '<button type="button" class="book-search-hit" data-search-cfi="' + escapeHtml(h.cfi) + '">' +
+                '<div class="book-search-hit-chap">' + escapeHtml(h.chapter) + '</div>' +
+                '<div class="book-search-hit-excerpt">' + escapeHtml(h.excerpt) + '</div>' +
+              '</button>'
+            ).join('');
+            resBox.querySelectorAll('[data-search-cfi]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                showJumpBackPill(state.currentCfi);
+                $('book-search-dialog').close();
+                state.rendition.display(btn.dataset.searchCfi);
+              });
+            });
+          } catch (err) {
+            resBox.innerHTML = '<p style="margin:0;color:var(--ink-muted);">No se pudo completar la búsqueda en este EPUB.</p>';
+          }
+        });
+      }
+
+      if ($('btn-export-notebook')) {
+        $('btn-export-notebook').addEventListener('click', () => {
+          const notes = (state.bookData && state.bookData.notes) ? state.bookData.notes : [];
+          const replies = (state.bookData && state.bookData.replies) ? state.bookData.replies : [];
+          const book = (state.bookData && state.bookData.book) || state.selectedBook || { titulo: 'Libro', autor: '' };
+          const lib = state.bookData ? state.bookData.library : getActiveLibrary();
+          if (notes.length === 0) {
+            showToast('Aún no hay notas desbloqueadas para exportar.');
+            return;
+          }
+          const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+          let doc = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/><title>Cuaderno — ' + esc(book.titulo) + '</title>' +
+            '<style>body{font-family:Georgia,serif;max-width:740px;margin:40px auto;padding:0 20px;color:#2B2520;background:#FBF8F1;line-height:1.55;}' +
+            'h1{margin:0 0 4px;font-size:28px;} .sub{color:#6D6156;margin:0 0 28px;font-size:14px;border-bottom:1px solid #D7CBB8;padding-bottom:14px;}' +
+            '.note{border-left:4px solid #7A3232;padding:12px 16px;margin:18px 0;background:#F4EFE4;border-radius:6px;page-break-inside:avoid;}' +
+            '.meta{font-family:sans-serif;font-size:12px;color:#6D6156;margin-bottom:6px;}' +
+            'blockquote{margin:6px 0 8px;font-style:italic;font-size:16px;} .rep{margin:8px 0 0 12px;padding:8px 10px;background:#EBE3D3;border-radius:4px;font-size:14px;}</style></head><body>' +
+            '<h1>' + esc(book.titulo) + '</h1>' +
+            '<p class="sub">' + esc(book.autor || 'Autor desconocido') + ' · Cuaderno exportado desde In-Folio · ' + notes.length + ' notas</p>';
+          notes.forEach((n) => {
+            const slot = resolveNoteTag(n, lib);
+            const nReps = replies.filter((r) => r.note_id === n.note_id);
+            doc += '<div class="note" style="border-left-color:' + esc(slot.color) + ';">' +
+              '<div class="meta"><strong>' + esc(slot.label) + '</strong> · ' + esc(getAuthorDisplayName(n.autor, lib)) + ' · ' + Number(n.progress_pct || 0).toFixed(1) + '%' + (n.chapter_title ? ' · ' + esc(n.chapter_title) : '') + '</div>' +
+              (n.quote_text ? '<blockquote>“' + esc(n.quote_text) + '”</blockquote>' : '') +
+              (n.note_text ? '<p style="margin:6px 0;">' + esc(n.note_text) + '</p>' : '') +
+              nReps.map((r) => '<div class="rep"><strong>' + esc(getAuthorDisplayName(r.autor, lib)) + ':</strong> ' + esc(r.reply_text) + '</div>').join('') +
+            '</div>';
+          });
+          doc += '</body></html>';
+          const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const safe = String(book.titulo || 'libro').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+          a.href = url;
+          a.download = 'cuaderno-' + safe + '.html';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Cuaderno exportado. Ábrelo para guardar o imprimir como PDF.');
+        });
+      }
+
       $('btn-close-notebook').addEventListener('click', () => $('notebook-drawer').classList.add('hidden'));
       $('btn-toggle-typo').addEventListener('click', () => $('typography-popover').classList.toggle('hidden'));
 
@@ -10431,10 +12228,22 @@
       });
 
       $('notebook-list').addEventListener('click', (ev) => {
+        const rxBtn = ev.target.closest('[data-react-note][data-react-key]');
+        if (rxBtn) {
+          handleToggleNoteReaction(rxBtn.dataset.reactNote, rxBtn.dataset.reactKey);
+          return;
+        }
         const memBtn = ev.target.closest('[data-memory-note]');
         if (memBtn && state.bookData) {
           const note = state.bookData.notes.find((n) => n.note_id === memBtn.dataset.memoryNote);
           if (note) openMemoryCardDialog(note);
+        }
+      });
+
+      $('note-thread-body').addEventListener('click', (ev) => {
+        const rxBtn = ev.target.closest('[data-react-note][data-react-key]');
+        if (rxBtn) {
+          handleToggleNoteReaction(rxBtn.dataset.reactNote, rxBtn.dataset.reactKey);
         }
       });
 
@@ -10446,12 +12255,48 @@
         renderMemoryCardCanvas();
       });
 
+      $('memory-font-row').addEventListener('click', (ev) => {
+        const btn = ev.target.closest('[data-card-font]');
+        if (!btn) return;
+        state.memoryCardFont = btn.dataset.cardFont;
+        $('memory-font-row').querySelectorAll('.card-font-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderMemoryCardCanvas();
+      });
+
       $('memory-ratio-row').addEventListener('click', (ev) => {
         const btn = ev.target.closest('[data-card-ratio]');
         if (!btn) return;
         state.memoryCardRatio = btn.dataset.cardRatio;
         $('memory-ratio-row').querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
         renderMemoryCardCanvas();
+      });
+
+      $('btn-share-memory-card').addEventListener('click', async () => {
+        const canvas = $('memory-card-canvas');
+        const book = (state.bookData && state.bookData.book) || state.selectedBook || { titulo: 'In-Folio' };
+        const filename = 'recuerdo-in-folio-' + Date.now() + '.png';
+        try {
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+          if (blob && typeof File !== 'undefined' && navigator.share) {
+            const file = new File([blob], filename, { type: 'image/png' });
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: 'Recuerdo · ' + (book.titulo || 'In-Folio'),
+                text: 'Recuerdo de lectura en In-Folio'
+              });
+              return;
+            }
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+        // Fallback si el navegador no soporta compartir archivos
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Tu navegador no permite compartir directo; descargamos el PNG.');
       });
 
       $('btn-download-memory-card').addEventListener('click', () => {
@@ -10621,7 +12466,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.2.1';
+      const APP_VERSION = 'v3.7.0';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
@@ -11365,8 +13210,8 @@
           );
         };
         grid.innerHTML =
-          renderGroup('light', 'Modo claro (5)', defLight) +
-          renderGroup('dark', 'Modo oscuro (5)', defDark);
+          renderGroup('light', 'Modo claro', defLight) +
+          renderGroup('dark', 'Modo oscuro', defDark);
       }
 
       const AVATAR_HAIR_STYLES = [
@@ -11456,34 +13301,82 @@
 
       const ILLUS_HAIR = [
         { id: 'wavy_bangs', label: 'Ondulado flequillo' },
-        { id: 'goth_bob', label: 'Bob gótico' },
+        { id: 'short_messy', label: 'Corto despeinado' },
+        { id: 'goth_bob', label: 'Bob clásico' },
+        { id: 'side_part', label: 'Clásico de lado' },
         { id: 'wolf_cut', label: 'Wolf cut' },
+        { id: 'short_curls', label: 'Rizos cortos' },
+        { id: 'long_straight', label: 'Largo lacio' },
+        { id: 'curtain_mid', label: 'Cortina medio' },
+        { id: 'high_bun', label: 'Moño alto' },
         { id: 'twin_low', label: 'Coletas bajas' }
+      ];
+      const ILLUS_HAIR_COLORS = [
+        { id: 'jet', label: 'Azabache', dark: '#1E1924', mid: '#352E40' },
+        { id: 'espresso', label: 'Castaño', dark: '#3B261D', mid: '#5D3E30' },
+        { id: 'burgundy', label: 'Borgoña', dark: '#4A1F2B', mid: '#6E3243' },
+        { id: 'honey', label: 'Rubio miel', dark: '#B38548', mid: '#D4AA6B' },
+        { id: 'copper', label: 'Cobrizo', dark: '#8A4024', mid: '#B55B38' },
+        { id: 'silver', label: 'Plata', dark: '#6E7788', mid: '#98A2B5' }
       ];
       const ILLUS_EYES = [
         { id: 'intense', label: 'Almendrados' },
+        { id: 'calm_masc', label: 'Serenos' },
         { id: 'dreamy', label: 'Soñadores' },
+        { id: 'focused', label: 'Decididos' },
         { id: 'sharp', label: 'Felinos' },
-        { id: 'wink', label: 'Guiño' }
+        { id: 'bright', label: 'Brillantes' },
+        { id: 'wink', label: 'Guiño' },
+        { id: 'happy_closed', label: 'Sonriendo' }
+      ];
+      const ILLUS_MOUTHS = [
+        { id: 'soft', label: 'Suave' },
+        { id: 'smirk', label: 'De lado' },
+        { id: 'neutral', label: 'Neutral' },
+        { id: 'open_smile', label: 'Abierta' },
+        { id: 'cat', label: 'Gato :3' },
+        { id: 'stubble', label: 'Barba ligera' },
+        { id: 'short_beard', label: 'Barba corta' },
+        { id: 'goatee', label: 'Candado' }
       ];
       const ILLUS_OUTFITS = [
         { id: 'turtleneck', label: 'Cuello alto' },
+        { id: 'jacket_tee', label: 'Chaqueta' },
         { id: 'peterpan', label: 'Cuello Peter Pan' },
+        { id: 'hoodie', label: 'Sudadera' },
         { id: 'choker_v', label: 'Choker y V' },
-        { id: 'blazer', label: 'Solapa oscura' }
+        { id: 'blazer', label: 'Solapa y corbata' },
+        { id: 'cardigan', label: 'Cárdigan' },
+        { id: 'knit_sweater', label: 'Suéter tejido' }
+      ];
+      const ILLUS_ACC = [
+        { id: 'none', label: 'Ninguno' },
+        { id: 'round_glasses', label: 'Lentes redondos' },
+        { id: 'rect_glasses', label: 'Lentes rectos' },
+        { id: 'headphones', label: 'Audífonos' },
+        { id: 'beanie', label: 'Gorro tejido' },
+        { id: 'beret', label: 'Boina' },
+        { id: 'earrings', label: 'Aros' },
+        { id: 'moon_pendant', label: 'Collar lunar' }
       ];
       const ILLUS_BGS = [
         { id: 'theme', label: '✦ Según el tema' },
         { id: 'swirl', label: 'Espiral pop' },
         { id: 'moons', label: 'Noche lunar' },
         { id: 'rose_ink', label: 'Halo carmesí' },
-        { id: 'parchment', label: 'Papel museo' }
+        { id: 'parchment', label: 'Papel museo' },
+        { id: 'bookshelf', label: 'Estantería' },
+        { id: 'rain_window', label: 'Ventana lluviosa' },
+        { id: 'botanical_bg', label: 'Jardín botánico' }
       ];
       const ILLUS_ACCENTS = [
         { id: 'neon_pink', label: 'Rosa neón', iris: '#E63B5E', irisHi: '#FF9BB2', streak: '#F48FB1' },
         { id: 'crimson', label: 'Carmesí', iris: '#C82333', irisHi: '#FF7B89', streak: '#D9536F' },
         { id: 'indigo', label: 'Índigo', iris: '#5B6CE0', irisHi: '#A8B6FF', streak: '#8E9BFF' },
-        { id: 'amber', label: 'Ámbar', iris: '#C98A2E', irisHi: '#F7D08A', streak: '#D8A95B' }
+        { id: 'amber', label: 'Ámbar', iris: '#C98A2E', irisHi: '#F7D08A', streak: '#D8A95B' },
+        { id: 'emerald', label: 'Esmeralda', iris: '#2E8B63', irisHi: '#8AE2BA', streak: '#55B48A' },
+        { id: 'violet', label: 'Violeta', iris: '#7E57C2', irisHi: '#C8B0F5', streak: '#A482E0' },
+        { id: 'pearl', label: 'Perla', iris: '#8B97A8', irisHi: '#E3EBF5', streak: '#C5D0DF' }
       ];
       const ILLUS_SKINS = [
         { id: 'porcelain', label: 'Porcelana', base: '#FAF0EC', shade: '#EAD2CB', blush: '#F497A9' },
@@ -11495,28 +13388,25 @@
       function getSavedAvatarConfig(roleOverride) {
         const role = roleOverride || state.role || 'u1';
         const fallback = role === 'u2'
-          ? { style: 'illustrated', hair: 'layers', eyes: 'happy', mouth: 'soft', acc: 'pearls', outfit: 'turtleneck', backdrop: 'plain', palette: 'cream', illusHair: 'wavy_bangs', illusEyes: 'intense', illusOutfit: 'turtleneck', illusBg: 'theme', illusAccent: 'neon_pink', illusSkin: 'porcelain', illusBlush: true }
-          : { style: 'illustrated', hair: 'messy', eyes: 'serene', mouth: 'soft', acc: 'round_glasses', outfit: 'collar', backdrop: 'plain', palette: 'cream', illusHair: 'wolf_cut', illusEyes: 'sharp', illusOutfit: 'blazer', illusBg: 'theme', illusAccent: 'crimson', illusSkin: 'ivory', illusBlush: true };
+          ? { style: 'illustrated', illusHair: 'wavy_bangs', illusHairColor: 'jet', illusEyes: 'intense', illusMouth: 'soft', illusOutfit: 'turtleneck', illusAcc: 'none', illusBg: 'theme', illusAccent: 'neon_pink', illusSkin: 'porcelain', illusBlush: true, illusFreckles: false }
+          : { style: 'illustrated', illusHair: 'short_messy', illusHairColor: 'jet', illusEyes: 'calm_masc', illusMouth: 'soft', illusOutfit: 'jacket_tee', illusAcc: 'round_glasses', illusBg: 'theme', illusAccent: 'indigo', illusSkin: 'ivory', illusBlush: false, illusFreckles: false };
         try {
           const raw = localStorage.getItem(getAvatarStorageKey(role));
           if (!raw) return fallback;
           const p = JSON.parse(raw);
           return {
             style: 'illustrated',
-            hair: p.hair || fallback.hair,
-            eyes: p.eyes || p.expr || fallback.eyes,
-            mouth: p.mouth || fallback.mouth,
-            acc: p.acc || fallback.acc,
-            outfit: p.outfit || fallback.outfit,
-            backdrop: p.backdrop || 'plain',
-            palette: p.palette || fallback.palette,
             illusHair: p.illusHair || fallback.illusHair,
+            illusHairColor: p.illusHairColor || fallback.illusHairColor,
             illusEyes: p.illusEyes || fallback.illusEyes,
+            illusMouth: p.illusMouth || fallback.illusMouth,
             illusOutfit: p.illusOutfit || fallback.illusOutfit,
+            illusAcc: p.illusAcc || fallback.illusAcc,
             illusBg: p.illusBg || fallback.illusBg,
             illusAccent: p.illusAccent || fallback.illusAccent,
             illusSkin: p.illusSkin || fallback.illusSkin,
-            illusBlush: p.illusBlush !== false
+            illusBlush: typeof p.illusBlush === 'boolean' ? p.illusBlush : fallback.illusBlush,
+            illusFreckles: Boolean(p.illusFreckles)
           };
         } catch (_) {
           return fallback;
@@ -11527,11 +13417,12 @@
         const c = cfg || {};
         const acc = ILLUS_ACCENTS.find((a) => a.id === c.illusAccent) || ILLUS_ACCENTS[0];
         const skin = ILLUS_SKINS.find((s) => s.id === c.illusSkin) || ILLUS_SKINS[0];
+        const hCol = ILLUS_HAIR_COLORS.find((hc) => hc.id === c.illusHairColor) || ILLUS_HAIR_COLORS[0];
         const ink = '#19141C';
-        const hairDark = '#1E1924';
-        const hairMid = '#322B3B';
+        const hairDark = hCol.dark;
+        const hairMid = hCol.mid;
 
-        // 1. Fondo artístico (adaptable al tema activo + 4 fondos editoriales)
+        // 1. Fondo artístico (adaptable al tema activo + 7 fondos editoriales)
         let bgSvg = '';
         const bgId = c.illusBg || 'theme';
         if (bgId === 'theme') {
@@ -11540,7 +13431,6 @@
             `<rect width="120" height="120" fill="${activePal.bg}"/>` +
             `<circle cx="60" cy="56" r="44" fill="${activePal.accent}" opacity="0.22"/>` +
             `<path d="M-10 84 Q34 60 66 84 T132 76 L132 124 L-10 124 Z" fill="${activePal.gold}" opacity="0.24"/>` +
-            `<rect x="6" y="6" width="108" height="108" rx="10" fill="none" stroke="${activePal.gold}" stroke-width="1.3" opacity="0.55"/>` +
             `<circle cx="22" cy="22" r="2" fill="${activePal.gold}" opacity="0.8"/><circle cx="98" cy="26" r="1.5" fill="${activePal.ink}" opacity="0.35"/>`;
         } else if (bgId === 'swirl') {
           bgSvg =
@@ -11563,14 +13453,41 @@
             '<circle cx="60" cy="56" r="46" fill="#4A1E2D" opacity="0.82"/>' +
             '<circle cx="60" cy="56" r="34" fill="none" stroke="#D97C93" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.65"/>' +
             '<path d="M12 104 Q32 76 18 52 M108 104 Q88 76 102 52" fill="none" stroke="#C9647C" stroke-width="1.8" opacity="0.55"/>';
+        } else if (bgId === 'bookshelf') {
+          bgSvg =
+            '<rect width="120" height="120" fill="#2E241E"/>' +
+            '<rect x="6" y="14" width="12" height="32" rx="1.5" fill="#5A3D31" opacity="0.85"/>' +
+            '<rect x="20" y="18" width="10" height="28" rx="1.5" fill="#7D5C43" opacity="0.85"/>' +
+            '<rect x="92" y="14" width="11" height="32" rx="1.5" fill="#475A4E" opacity="0.85"/>' +
+            '<rect x="105" y="20" width="10" height="26" rx="1.5" fill="#6F393D" opacity="0.85"/>' +
+            '<rect x="0" y="46" width="120" height="4" fill="#1D1612"/>' +
+            '<rect x="8" y="60" width="11" height="30" rx="1.5" fill="#685242" opacity="0.75"/>' +
+            '<rect x="100" y="58" width="12" height="32" rx="1.5" fill="#8C6B47" opacity="0.75"/>' +
+            '<rect x="0" y="90" width="120" height="4" fill="#1D1612"/>' +
+            '<circle cx="60" cy="56" r="42" fill="#E8C98F" opacity="0.14"/>';
+        } else if (bgId === 'rain_window') {
+          bgSvg =
+            '<rect width="120" height="120" fill="#1F2B38"/>' +
+            '<rect x="10" y="10" width="100" height="100" rx="6" fill="#2D3F52" opacity="0.78"/>' +
+            '<line x1="60" y1="10" x2="60" y2="110" stroke="#18222D" stroke-width="3" opacity="0.65"/>' +
+            '<line x1="10" y1="60" x2="110" y2="60" stroke="#18222D" stroke-width="3" opacity="0.65"/>' +
+            '<path d="M22 20 L16 34 M34 26 L28 40 M96 18 L90 32 M104 38 L98 52 M24 72 L18 86 M98 76 L92 90" stroke="#9EC0DC" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>';
+        } else if (bgId === 'botanical_bg') {
+          bgSvg =
+            '<rect width="120" height="120" fill="#DCE6DE"/>' +
+            '<circle cx="60" cy="56" r="42" fill="#C4D8C8" opacity="0.75"/>' +
+            '<path d="M12 108 Q24 78 16 42 M108 108 Q96 78 104 42" fill="none" stroke="#5D8268" stroke-width="1.8" opacity="0.6"/>' +
+            '<ellipse cx="20" cy="56" rx="7" ry="3.5" transform="rotate(-35 20 56)" fill="#6C9478" opacity="0.55"/>' +
+            '<ellipse cx="100" cy="56" rx="7" ry="3.5" transform="rotate(35 100 56)" fill="#6C9478" opacity="0.55"/>' +
+            '<ellipse cx="18" cy="76" rx="8" ry="3.5" transform="rotate(-25 18 76)" fill="#557A60" opacity="0.5"/>' +
+            '<ellipse cx="102" cy="76" rx="8" ry="3.5" transform="rotate(25 102 76)" fill="#557A60" opacity="0.5"/>';
         } else {
           bgSvg =
             '<rect width="120" height="120" fill="#F2E8D5"/>' +
-            '<rect x="7" y="7" width="106" height="106" rx="10" fill="none" stroke="#342B22" stroke-width="1.2" opacity="0.35"/>' +
             '<circle cx="60" cy="56" r="40" fill="#E6D6BC" opacity="0.65"/>';
         }
 
-        // 2. Cabello trasero (4 base)
+        // 2. Cabello (10 estilos equilibrados hombre/mujer/unisex)
         const hId = c.illusHair || 'wavy_bangs';
         let backHair = '';
         let frontHair = '';
@@ -11585,6 +13502,13 @@
             `<path d="M27 52 C24 68 25 84 31 94 C33 82 33 66 34 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
             `<path d="M93 52 C96 68 95 84 89 94 C87 82 87 66 86 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
             `<path d="M30 62 C29 72 30 80 32 88 M90 62 C91 72 90 80 88 88" fill="none" stroke="${acc.streak}" stroke-width="2" stroke-linecap="round" opacity="0.85"/>`;
+        } else if (hId === 'short_messy') {
+          backHair =
+            `<path d="M27 56 C24 34 35 16 56 14 L62 11 L69 16 C86 18 95 34 93 56 C89 44 82 36 60 36 C38 36 31 44 27 56 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>` +
+            `<path d="M36 24 Q60 18 84 25" fill="none" stroke="${hairMid}" stroke-width="2.2" opacity="0.7" stroke-linecap="round"/>`;
+          frontHair =
+            `<path d="M29 52 C30 28 43 18 60 18 C77 18 90 28 91 52 L84 40 L76 48 L70 35 L61 48 L52 34 L43 47 L36 38 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
+            `<path d="M46 26 L53 38 M72 25 L66 37" stroke="${acc.streak}" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>`;
         } else if (hId === 'goth_bob') {
           backHair =
             `<path d="M22 50 C18 70 20 88 30 96 L90 96 C100 88 102 70 98 50 C94 21 80 12 60 12 C40 12 26 21 22 50 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>` +
@@ -11592,6 +13516,13 @@
           frontHair =
             `<path d="M26 50 C28 24 44 17 60 17 C76 17 92 24 94 50 L85 45 L82 33 L70 46 L60 32 L50 46 L38 33 L35 45 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
             `<path d="M27 50 L25 84 L34 89 L34 52 Z M93 50 L95 84 L86 89 L86 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>`;
+        } else if (hId === 'side_part') {
+          backHair =
+            `<path d="M28 56 C27 32 38 15 62 15 C84 15 93 31 92 56 C87 43 79 37 60 37 C41 37 33 43 28 56 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>`;
+          frontHair =
+            `<path d="M29 52 C30 27 45 18 64 18 C82 18 91 29 91 52 C86 38 75 33 56 32 C46 37 37 44 29 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
+            `<path d="M44 22 C58 21 72 24 82 32" fill="none" stroke="${hairMid}" stroke-width="2.2" opacity="0.75" stroke-linecap="round"/>` +
+            `<path d="M48 25 C56 26 65 29 73 34" fill="none" stroke="${acc.streak}" stroke-width="2" opacity="0.72" stroke-linecap="round"/>`;
         } else if (hId === 'wolf_cut') {
           backHair =
             `<path d="M24 46 C18 62 18 78 26 88 L20 100 L34 102 L86 102 L100 100 L94 88 C102 78 102 62 96 46 C92 20 78 12 60 12 C42 12 28 20 24 46 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>` +
@@ -11599,6 +13530,44 @@
           frontHair =
             `<path d="M26 48 C27 24 42 16 60 16 C78 16 93 24 94 48 L86 38 L80 51 L71 36 L62 50 L54 34 L44 50 L36 37 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
             `<path d="M40 24 Q60 19 80 24" fill="none" stroke="${acc.streak}" stroke-width="2" opacity="0.7" stroke-linecap="round"/>`;
+        } else if (hId === 'short_curls') {
+          backHair =
+            `<circle cx="34" cy="34" r="13" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
+            `<circle cx="48" cy="24" r="14" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
+            `<circle cx="64" cy="23" r="14" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
+            `<circle cx="80" cy="30" r="13" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
+            `<circle cx="88" cy="44" r="10" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
+            `<circle cx="31" cy="46" r="10" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>`;
+          frontHair =
+            `<circle cx="41" cy="34" r="8.5" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
+            `<circle cx="55" cy="30" r="9.5" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
+            `<circle cx="70" cy="31" r="9" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
+            `<circle cx="82" cy="39" r="7" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
+            `<path d="M51 28 Q56 24 61 28 M68 29 Q72 25 76 29" fill="none" stroke="${acc.streak}" stroke-width="2" stroke-linecap="round" opacity="0.78"/>`;
+        } else if (hId === 'long_straight') {
+          backHair =
+            `<path d="M21 48 C18 72 18 100 20 120 L100 120 C102 100 102 72 99 48 C95 20 80 11 60 11 C40 11 25 20 21 48 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>` +
+            `<path d="M25 60 L24 114 M95 60 L96 114" stroke="${acc.streak}" stroke-width="2.8" stroke-linecap="round" opacity="0.8"/>`;
+          frontHair =
+            `<path d="M27 54 C28 26 43 17 60 17 C77 17 92 26 93 54 C84 38 72 32 60 28 C48 32 36 38 27 54 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
+            `<path d="M28 54 L27 98 L34 94 L34 52 Z M92 54 L93 98 L86 94 L86 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
+            `<line x1="60" y1="18" x2="60" y2="29" stroke="${ink}" stroke-width="1.6"/>`;
+        } else if (hId === 'curtain_mid') {
+          backHair =
+            `<path d="M25 52 C22 68 24 80 30 88 L90 88 C96 80 98 68 95 52 C92 24 78 14 60 14 C42 14 28 24 25 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>`;
+          frontHair =
+            `<path d="M27 56 C27 28 43 17 60 24 C49 32 40 43 32 58 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
+            `<path d="M93 56 C93 28 77 17 60 24 C71 32 80 43 88 58 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
+            `<path d="M35 36 Q46 28 56 26 M85 36 Q74 28 64 26" fill="none" stroke="${acc.streak}" stroke-width="2.1" opacity="0.75" stroke-linecap="round"/>`;
+        } else if (hId === 'high_bun') {
+          backHair =
+            `<circle cx="60" cy="14" r="13" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>` +
+            `<path d="M49 21 Q60 17 71 21" fill="none" stroke="${acc.iris}" stroke-width="3" stroke-linecap="round"/>` +
+            `<ellipse cx="60" cy="48" rx="33" ry="32" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>`;
+          frontHair =
+            `<path d="M28 52 C29 26 44 18 60 18 C76 18 91 26 92 52 C83 37 72 31 60 29 C48 31 37 37 28 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
+            `<path d="M31 52 C27 65 28 77 32 85 M89 52 C93 65 92 77 88 85" fill="none" stroke="${hairDark}" stroke-width="4" stroke-linecap="round"/>` +
+            `<path d="M31 54 C28 66 29 76 32 83 M89 54 C92 66 91 76 88 83" fill="none" stroke="${acc.streak}" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>`;
         } else {
           backHair =
             `<path d="M18 64 C8 76 8 102 18 118 C28 110 30 92 28 72 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
@@ -11612,7 +13581,7 @@
             `<path d="M16 86 C15 98 17 106 20 112 M104 86 C105 98 103 106 100 112" stroke="${acc.streak}" stroke-width="2.4" stroke-linecap="round"/>`;
         }
 
-        // 3. Prenda y cuello (4 base)
+        // 3. Prenda (8 opciones equilibradas)
         const oId = c.illusOutfit || 'turtleneck';
         let outfitSvg = '';
         if (oId === 'turtleneck') {
@@ -11620,15 +13589,37 @@
             `<path d="M24 120 C26 101 38 94 49 93 L71 93 C82 94 94 101 96 120 Z" fill="#1C1922" stroke="${ink}" stroke-width="2.2"/>` +
             `<rect x="49" y="83" width="22" height="14" rx="4" fill="#1C1922" stroke="${ink}" stroke-width="2"/>` +
             `<path d="M53 86 L53 95 M60 86 L60 95 M67 86 L67 95" stroke="#363040" stroke-width="1.2" opacity="0.7"/>`;
+        } else if (oId === 'jacket_tee') {
+          outfitSvg =
+            `<path d="M22 120 C24 100 38 93 50 93 L70 93 C82 93 96 100 98 120 Z" fill="#2A313D" stroke="${ink}" stroke-width="2.2"/>` +
+            `<path d="M46 93 L46 120 L74 120 L74 93 Q60 101 46 93 Z" fill="#EAE5DC" stroke="${ink}" stroke-width="1.6"/>` +
+            `<path d="M46 93 L43 120 M74 93 L77 120" stroke="${ink}" stroke-width="2"/>` +
+            `<path d="M51 94 Q60 102 69 94" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
         } else if (oId === 'peterpan') {
           outfitSvg =
             `<path d="M24 120 C26 101 38 94 49 93 L71 93 C82 94 94 101 96 120 Z" fill="#231D2B" stroke="${ink}" stroke-width="2.2"/>` +
             `<path d="M51 92 C44 93 40 99 45 104 C50 106 56 103 60 98 C64 103 70 106 75 104 C80 99 76 93 69 92 Z" fill="#F8F3EE" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>`;
+        } else if (oId === 'hoodie') {
+          outfitSvg =
+            `<path d="M22 120 C24 100 36 93 49 93 L71 93 C84 93 96 100 98 120 Z" fill="#323842" stroke="${ink}" stroke-width="2.2"/>` +
+            `<path d="M41 94 C44 104 52 107 60 107 C68 107 76 104 79 94" fill="none" stroke="${ink}" stroke-width="2.2"/>` +
+            `<path d="M53 104 L51 119 M67 104 L69 119" stroke="#E8E2D8" stroke-width="2" stroke-linecap="round"/>`;
         } else if (oId === 'choker_v') {
           outfitSvg =
             `<path d="M24 120 C26 101 38 94 49 94 L60 110 L71 94 C82 94 94 101 96 120 Z" fill="#1E1824" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>` +
             `<rect x="51" y="86" width="18" height="4.5" rx="2" fill="#16121A" stroke="${ink}" stroke-width="1.4"/>` +
             `<circle cx="60" cy="91.5" r="2.8" fill="none" stroke="#E0D8E8" stroke-width="1.5"/>`;
+        } else if (oId === 'cardigan') {
+          outfitSvg =
+            `<path d="M23 120 C25 100 37 93 49 93 L71 93 C83 93 95 100 97 120 Z" fill="#5D493D" stroke="${ink}" stroke-width="2.2"/>` +
+            `<polygon points="49,93 71,93 60,116" fill="#F4EFE6" stroke="${ink}" stroke-width="1.6"/>` +
+            `<line x1="60" y1="114" x2="60" y2="120" stroke="${ink}" stroke-width="1.8"/>` +
+            `<circle cx="55" cy="112" r="1.6" fill="#D9C5A7"/><circle cx="65" cy="112" r="1.6" fill="#D9C5A7"/>`;
+        } else if (oId === 'knit_sweater') {
+          outfitSvg =
+            `<path d="M23 120 C25 100 37 93 49 93 L71 93 C83 93 95 100 97 120 Z" fill="#3B4D42" stroke="${ink}" stroke-width="2.2"/>` +
+            `<path d="M48 93 Q60 103 72 93" fill="none" stroke="${ink}" stroke-width="2.4"/>` +
+            `<path d="M38 106 L38 119 M50 104 L50 119 M70 104 L70 119 M82 106 L82 119" stroke="#28362E" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.7"/>`;
         } else {
           outfitSvg =
             `<path d="M22 120 C24 100 38 93 50 93 L70 93 C82 93 96 100 98 120 Z" fill="#22202B" stroke="${ink}" stroke-width="2.2"/>` +
@@ -11637,10 +13628,9 @@
             `<path d="M48 93 L55 112 M72 93 L65 112" stroke="${ink}" stroke-width="2"/>`;
         }
 
-        // 4. Ojos y expresión (4 base)
+        // 4. Ojos (8 estilos equilibrados)
         const eId = c.illusEyes || 'intense';
         let eyesSvg = '';
-        let mouthSvg = '';
         if (eId === 'intense') {
           eyesSvg =
             `<path d="M36 53 Q44 49 52 53" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
@@ -11655,7 +13645,17 @@
             `<path d="M36 59 Q45 52.5 53.5 58.5" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>` +
             `<path d="M66.5 58.5 Q75 52.5 84 59" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>` +
             `<path d="M37 58 L34.5 55.5 M83 58 L85.5 55.5" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
-          mouthSvg = `<path d="M55 77.5 Q60 79.6 65 77.5" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
+        } else if (eId === 'calm_masc') {
+          eyesSvg =
+            `<path d="M36 52.5 Q44 50.5 53 52.5" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>` +
+            `<path d="M67 52.5 Q76 50.5 84 52.5" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>` +
+            `<ellipse cx="45" cy="61.5" rx="6.6" ry="4.5" fill="#FFFFFF" stroke="${ink}" stroke-width="1.5"/>` +
+            `<ellipse cx="75" cy="61.5" rx="6.6" ry="4.5" fill="#FFFFFF" stroke="${ink}" stroke-width="1.5"/>` +
+            `<circle cx="45.5" cy="61.5" r="3.6" fill="${acc.iris}" stroke="${ink}" stroke-width="1"/>` +
+            `<circle cx="74.5" cy="61.5" r="3.6" fill="${acc.iris}" stroke="${ink}" stroke-width="1"/>` +
+            `<circle cx="45.5" cy="61.8" r="1.7" fill="${ink}"/><circle cx="74.5" cy="61.8" r="1.7" fill="${ink}"/>` +
+            `<circle cx="44" cy="60.1" r="1.2" fill="#FFFFFF"/><circle cx="73" cy="60.1" r="1.2" fill="#FFFFFF"/>` +
+            `<path d="M37.5 58.2 Q45 55.5 52.5 58.5 M67.5 58.5 Q75 55.5 82.5 58.2" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>`;
         } else if (eId === 'dreamy') {
           eyesSvg =
             `<path d="M37 52 Q45 50 52 52" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>` +
@@ -11666,7 +13666,15 @@
             `<circle cx="45.5" cy="62.8" r="1.6" fill="${ink}"/><circle cx="74.5" cy="62.8" r="1.6" fill="${ink}"/>` +
             `<circle cx="44" cy="61.2" r="1.1" fill="#FFFFFF"/><circle cx="73" cy="61.2" r="1.1" fill="#FFFFFF"/>` +
             `<path d="M36 59.5 L53 60 M67 60 L84 59.5" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>`;
-          mouthSvg = `<path d="M54.5 77 Q60 80.5 65.5 77" fill="none" stroke="${ink}" stroke-width="1.7" stroke-linecap="round"/>`;
+        } else if (eId === 'focused') {
+          eyesSvg =
+            `<path d="M36 51.5 L53.5 54.5 M84 51.5 L66.5 54.5" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>` +
+            `<path d="M37.5 60.5 Q45 56.5 52.5 60.5 Q45 64.5 37.5 60.5 Z" fill="#FFFFFF" stroke="${ink}" stroke-width="1.5"/>` +
+            `<path d="M82.5 60.5 Q75 56.5 67.5 60.5 Q75 64.5 82.5 60.5 Z" fill="#FFFFFF" stroke="${ink}" stroke-width="1.5"/>` +
+            `<circle cx="45.5" cy="60.5" r="3.4" fill="${acc.iris}"/><circle cx="74.5" cy="60.5" r="3.4" fill="${acc.iris}"/>` +
+            `<circle cx="45.5" cy="60.5" r="1.6" fill="${ink}"/><circle cx="74.5" cy="60.5" r="1.6" fill="${ink}"/>` +
+            `<circle cx="44.2" cy="59.4" r="1.1" fill="#FFFFFF"/><circle cx="73.2" cy="59.4" r="1.1" fill="#FFFFFF"/>` +
+            `<path d="M37 59.2 L53 59.8 M83 59.2 L67 59.8" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`;
         } else if (eId === 'sharp') {
           eyesSvg =
             `<path d="M37 52 L53 54.5 M83 52 L67 54.5" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>` +
@@ -11676,7 +13684,23 @@
             `<circle cx="45.5" cy="60.5" r="1.6" fill="${ink}"/><circle cx="74.5" cy="60.5" r="1.6" fill="${ink}"/>` +
             `<circle cx="44.2" cy="59.2" r="1.1" fill="#FFFFFF"/><circle cx="73.2" cy="59.2" r="1.1" fill="#FFFFFF"/>` +
             `<path d="M34 57.5 L38 59.5 Q45 54 53.5 60 M86 57.5 L82 59.5 Q75 54 66.5 60" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
-          mouthSvg = `<path d="M54 78 Q61 78.5 66 75.5" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
+        } else if (eId === 'bright') {
+          eyesSvg =
+            `<path d="M37 51 Q45 47.5 52 51" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
+            `<path d="M68 51 Q75 47.5 83 51" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
+            `<ellipse cx="45" cy="60.5" rx="7.5" ry="7" fill="#FFFFFF" stroke="${ink}" stroke-width="1.6"/>` +
+            `<ellipse cx="75" cy="60.5" rx="7.5" ry="7" fill="#FFFFFF" stroke="${ink}" stroke-width="1.6"/>` +
+            `<circle cx="45.5" cy="61" r="5" fill="${acc.iris}" stroke="${ink}" stroke-width="1.2"/>` +
+            `<circle cx="74.5" cy="61" r="5" fill="${acc.iris}" stroke="${ink}" stroke-width="1.2"/>` +
+            `<circle cx="45.5" cy="61.5" r="2.2" fill="${ink}"/><circle cx="74.5" cy="61.5" r="2.2" fill="${ink}"/>` +
+            `<circle cx="43.5" cy="58.6" r="1.8" fill="#FFFFFF"/><circle cx="72.5" cy="58.6" r="1.8" fill="#FFFFFF"/>` +
+            `<circle cx="47.5" cy="63.4" r="1.1" fill="${acc.irisHi}"/><circle cx="76.5" cy="63.4" r="1.1" fill="${acc.irisHi}"/>`;
+        } else if (eId === 'happy_closed') {
+          eyesSvg =
+            `<path d="M37 52 Q45 49 52 52" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
+            `<path d="M68 52 Q75 49 83 52" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
+            `<path d="M38 62 Q45 55.5 52 62" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>` +
+            `<path d="M68 62 Q75 55.5 82 62" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
         } else {
           eyesSvg =
             `<path d="M37 52 Q45 49 52 52" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
@@ -11686,12 +13710,88 @@
             `<circle cx="74" cy="61.5" r="4.6" fill="${acc.iris}" stroke="${ink}" stroke-width="1.2"/>` +
             `<circle cx="74" cy="62" r="2.1" fill="${ink}"/><circle cx="72" cy="59.4" r="1.5" fill="#FFFFFF"/>` +
             `<path d="M66.5 58.5 Q75 52.5 84 59" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
-          mouthSvg = `<path d="M54 76.5 Q60 82 66 76.5" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
         }
 
-        const blushSvg = c.illusBlush !== false
+        // 5. Boca y barba (8 opciones equilibradas)
+        const mId = c.illusMouth || 'soft';
+        let mouthSvg = '';
+        if (mId === 'smirk') {
+          mouthSvg = `<path d="M54 78 Q61 78.6 66 75.5" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
+        } else if (mId === 'neutral') {
+          mouthSvg = `<path d="M55 77.8 L65 77.8" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
+        } else if (mId === 'open_smile') {
+          mouthSvg =
+            `<path d="M53.5 76 Q60 83 66.5 76 Z" fill="#C96473" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/>` +
+            `<path d="M55.5 76.5 L64.5 76.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>`;
+        } else if (mId === 'cat') {
+          mouthSvg = `<path d="M53 77 Q56.5 80 60 77 Q63.5 80 67 77" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+        } else if (mId === 'stubble') {
+          mouthSvg =
+            `<path d="M36 69 C39 81 49 86 60 86 C71 86 81 81 84 69 C79 75 70 79 60 79 C50 79 41 75 36 69 Z" fill="${hairDark}" opacity="0.22"/>` +
+            `<path d="M54.5 77.5 Q60 79.8 65.5 77.5" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
+        } else if (mId === 'short_beard') {
+          mouthSvg =
+            `<path d="M34 65 C35 80 46 87 60 87 C74 87 85 80 86 65 C81 73 73 75 66 74 Q60 71 54 74 C47 75 39 73 34 65 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/>` +
+            `<path d="M55 77.8 Q60 79.8 65 77.8" fill="none" stroke="${skin.base}" stroke-width="1.7" stroke-linecap="round"/>`;
+        } else if (mId === 'goatee') {
+          mouthSvg =
+            `<path d="M51 74.5 Q60 71.5 69 74.5" fill="none" stroke="${hairDark}" stroke-width="2.4" stroke-linecap="round"/>` +
+            `<path d="M53 81 Q60 87 67 81 Q60 83 53 81 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.2"/>` +
+            `<path d="M55.5 77.5 Q60 79.5 64.5 77.5" fill="none" stroke="${ink}" stroke-width="1.7" stroke-linecap="round"/>`;
+        } else {
+          mouthSvg = `<path d="M54.5 77 Q60 80.2 65.5 77" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
+        }
+
+        const blushSvg = c.illusBlush
           ? `<ellipse cx="39" cy="69" rx="5.5" ry="2.8" fill="${skin.blush}" opacity="0.52"/><ellipse cx="81" cy="69" rx="5.5" ry="2.8" fill="${skin.blush}" opacity="0.52"/><circle cx="79" cy="70.5" r="1.15" fill="${ink}"/>`
           : '';
+        const frecklesSvg = c.illusFreckles
+          ? `<g fill="#8A5A44" opacity="0.62"><circle cx="40" cy="68" r="1"/><circle cx="43.5" cy="69.5" r="0.9"/><circle cx="38" cy="70.5" r="0.9"/><circle cx="80" cy="68" r="1"/><circle cx="76.5" cy="69.5" r="0.9"/><circle cx="82" cy="70.5" r="0.9"/></g>`
+          : '';
+
+        // 6. Accesorios (8 opciones equilibradas, en capas correctas)
+        const accId = c.illusAcc || 'none';
+        let accNeckSvg = '';
+        let accFaceSvg = '';
+        let accHeadSvg = '';
+        if (accId === 'round_glasses') {
+          accFaceSvg =
+            `<circle cx="45" cy="61" r="9.4" fill="rgba(255,255,255,0.12)" stroke="${ink}" stroke-width="2"/>` +
+            `<circle cx="75" cy="61" r="9.4" fill="rgba(255,255,255,0.12)" stroke="${ink}" stroke-width="2"/>` +
+            `<path d="M54.4 60.5 Q60 59 65.6 60.5" fill="none" stroke="${ink}" stroke-width="2"/>` +
+            `<line x1="33" y1="60" x2="35.6" y2="60.5" stroke="${ink}" stroke-width="1.8"/><line x1="84.4" y1="60.5" x2="87" y2="60" stroke="${ink}" stroke-width="1.8"/>`;
+        } else if (accId === 'rect_glasses') {
+          accFaceSvg =
+            `<rect x="35" y="54.5" width="20" height="12.5" rx="3" fill="rgba(255,255,255,0.12)" stroke="${ink}" stroke-width="2"/>` +
+            `<rect x="65" y="54.5" width="20" height="12.5" rx="3" fill="rgba(255,255,255,0.12)" stroke="${ink}" stroke-width="2"/>` +
+            `<line x1="55" y1="59.5" x2="65" y2="59.5" stroke="${ink}" stroke-width="2"/>` +
+            `<line x1="32.5" y1="59" x2="35" y2="59.5" stroke="${ink}" stroke-width="1.8"/><line x1="85" y1="59.5" x2="87.5" y2="59" stroke="${ink}" stroke-width="1.8"/>`;
+        } else if (accId === 'headphones') {
+          accHeadSvg =
+            `<path d="M25 60 C24 20 96 20 95 60" fill="none" stroke="#2B2834" stroke-width="4.5" stroke-linecap="round"/>` +
+            `<path d="M25 60 C24 20 96 20 95 60" fill="none" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>` +
+            `<rect x="20" y="52" width="10" height="21" rx="5" fill="#2B2834" stroke="${ink}" stroke-width="1.8"/>` +
+            `<rect x="90" y="52" width="10" height="21" rx="5" fill="#2B2834" stroke="${ink}" stroke-width="1.8"/>` +
+            `<line x1="23" y1="57" x2="23" y2="68" stroke="${acc.iris}" stroke-width="2" stroke-linecap="round"/>` +
+            `<line x1="97" y1="57" x2="97" y2="68" stroke="${acc.iris}" stroke-width="2" stroke-linecap="round"/>`;
+        } else if (accId === 'beanie') {
+          accHeadSvg =
+            `<path d="M27 38 C28 15 44 10 60 10 C76 10 92 15 93 38 Z" fill="#323842" stroke="${ink}" stroke-width="2.1"/>` +
+            `<rect x="25" y="33" width="70" height="10" rx="5" fill="#262B33" stroke="${ink}" stroke-width="2"/>` +
+            `<path d="M38 34 L38 42 M49 34 L49 42 M60 34 L60 42 M71 34 L71 42 M82 34 L82 42" stroke="#4D5563" stroke-width="1.4"/>`;
+        } else if (accId === 'beret') {
+          accHeadSvg =
+            `<path d="M24 38 C26 16 62 9 94 25 C84 34 44 37 24 38 Z" fill="#4B222A" stroke="${ink}" stroke-width="2.1" stroke-linejoin="round"/>` +
+            `<path d="M58 14 L60 8" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`;
+        } else if (accId === 'earrings') {
+          accFaceSvg =
+            `<circle cx="30" cy="70.5" r="4.2" fill="none" stroke="${acc.irisHi}" stroke-width="2"/><circle cx="30" cy="70.5" r="4.2" fill="none" stroke="${ink}" stroke-width="0.9"/>` +
+            `<circle cx="90" cy="70.5" r="4.2" fill="none" stroke="${acc.irisHi}" stroke-width="2"/><circle cx="90" cy="70.5" r="4.2" fill="none" stroke="${ink}" stroke-width="0.9"/>`;
+        } else if (accId === 'moon_pendant') {
+          accNeckSvg =
+            `<path d="M47 93 Q60 105 73 93" fill="none" stroke="#E4D6B8" stroke-width="1.6"/>` +
+            `<path d="M62 100 A4.5 4.5 0 1 0 62 108 A3.5 3.5 0 1 1 62 100 Z" fill="#F0D28B" stroke="${ink}" stroke-width="1.1"/>`;
+        }
 
         return (
           '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">' +
@@ -11700,14 +13800,18 @@
             `<rect x="52" y="79" width="16" height="19" rx="5" fill="${skin.base}" stroke="${ink}" stroke-width="1.8"/>` +
             `<path d="M52 84 Q60 90 68 84" fill="${skin.shade}"/>` +
             outfitSvg +
+            accNeckSvg +
             `<ellipse cx="31" cy="63" rx="4.2" ry="5.6" fill="${skin.base}" stroke="${ink}" stroke-width="1.8"/>` +
             `<ellipse cx="89" cy="63" rx="4.2" ry="5.6" fill="${skin.base}" stroke="${ink}" stroke-width="1.8"/>` +
             `<path d="M33 56 C33 36 45 28 60 28 C75 28 87 36 87 56 C87 74 75 86 60 86 C45 86 33 74 33 56 Z" fill="${skin.base}" stroke="${ink}" stroke-width="2.1"/>` +
             blushSvg +
+            frecklesSvg +
             `<path d="M59 68 L61 70.5" stroke="${ink}" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>` +
             eyesSvg +
             mouthSvg +
             frontHair +
+            accFaceSvg +
+            accHeadSvg +
           '</svg>'
         );
       }
@@ -11939,6 +14043,27 @@
             '</button>'
           ).join('');
         }
+        if ($('illus-hair-color-pills')) {
+          $('illus-hair-color-pills').innerHTML = ILLUS_HAIR_COLORS.map((hc) =>
+            '<button type="button" class="avatar-palette-btn' + ((draftAvatarCfg.illusHairColor || 'jet') === hc.id ? ' is-selected' : '') + '" data-illus-hair-color="' + hc.id + '">' +
+              '<span class="avatar-palette-chip" style="background:' + hc.dark + ';border-color:' + hc.mid + ';"></span>' +
+              '<span>' + escapeHtml(hc.label) + '</span>' +
+            '</button>'
+          ).join('');
+        }
+        if ($('illus-mouth-pills')) {
+          $('illus-mouth-pills').innerHTML = ILLUS_MOUTHS.map((m) =>
+            '<button type="button" class="avatar-trait-pill' + ((draftAvatarCfg.illusMouth || 'soft') === m.id ? ' is-selected' : '') + '" data-illus-mouth="' + m.id + '">' + escapeHtml(m.label) + '</button>'
+          ).join('');
+        }
+        if ($('illus-acc-grid')) {
+          $('illus-acc-grid').innerHTML = ILLUS_ACC.map((a) =>
+            '<button type="button" class="illus-option-card' + ((draftAvatarCfg.illusAcc || 'none') === a.id ? ' is-selected' : '') + '" data-illus-acc="' + a.id + '">' +
+              '<span class="illus-option-thumb">' + buildIllustratedAvatarSvg(Object.assign({}, draftAvatarCfg, { style: 'illustrated', illusAcc: a.id })) + '</span>' +
+              '<span class="illus-option-label">' + escapeHtml(a.label) + '</span>' +
+            '</button>'
+          ).join('');
+        }
         if ($('illus-accent-pills')) {
           $('illus-accent-pills').innerHTML = ILLUS_ACCENTS.map((a) =>
             '<button type="button" class="avatar-palette-btn' + ((draftAvatarCfg.illusAccent || 'neon_pink') === a.id ? ' is-selected' : '') + '" data-illus-accent="' + a.id + '">' +
@@ -11954,7 +14079,8 @@
               '<span>' + escapeHtml(s.label) + '</span>' +
             '</button>'
           ).join('') +
-          '<button type="button" class="avatar-trait-pill' + (draftAvatarCfg.illusBlush !== false ? ' is-selected' : '') + '" data-illus-blush="toggle">Rubor y lunar</button>';
+          '<button type="button" class="avatar-trait-pill' + (draftAvatarCfg.illusBlush ? ' is-selected' : '') + '" data-illus-blush="toggle">Rubor y lunar</button>' +
+          '<button type="button" class="avatar-trait-pill' + (draftAvatarCfg.illusFreckles ? ' is-selected' : '') + '" data-illus-freckles="toggle">Pecas</button>';
         }
         if ($('avatar-hair-grid')) {
           $('avatar-hair-grid').innerHTML = AVATAR_HAIR_STYLES.map((h) =>
@@ -12200,10 +14326,16 @@
           }
           const ihBtn = ev.target.closest('[data-illus-hair]');
           if (ihBtn) { draftAvatarCfg.style = 'illustrated'; draftAvatarCfg.illusHair = ihBtn.dataset.illusHair; renderAvatarStudio(); return; }
+          const ihcBtn = ev.target.closest('[data-illus-hair-color]');
+          if (ihcBtn) { draftAvatarCfg.style = 'illustrated'; draftAvatarCfg.illusHairColor = ihcBtn.dataset.illusHairColor; renderAvatarStudio(); return; }
           const ieBtn = ev.target.closest('[data-illus-eyes]');
           if (ieBtn) { draftAvatarCfg.style = 'illustrated'; draftAvatarCfg.illusEyes = ieBtn.dataset.illusEyes; renderAvatarStudio(); return; }
+          const imBtn = ev.target.closest('[data-illus-mouth]');
+          if (imBtn) { draftAvatarCfg.style = 'illustrated'; draftAvatarCfg.illusMouth = imBtn.dataset.illusMouth; renderAvatarStudio(); return; }
           const ioBtn = ev.target.closest('[data-illus-outfit]');
           if (ioBtn) { draftAvatarCfg.style = 'illustrated'; draftAvatarCfg.illusOutfit = ioBtn.dataset.illusOutfit; renderAvatarStudio(); return; }
+          const iaccBtn = ev.target.closest('[data-illus-acc]');
+          if (iaccBtn) { draftAvatarCfg.style = 'illustrated'; draftAvatarCfg.illusAcc = iaccBtn.dataset.illusAcc; renderAvatarStudio(); return; }
           const ibBtn = ev.target.closest('[data-illus-bg]');
           if (ibBtn) { draftAvatarCfg.style = 'illustrated'; draftAvatarCfg.illusBg = ibBtn.dataset.illusBg; renderAvatarStudio(); return; }
           const iaBtn = ev.target.closest('[data-illus-accent]');
@@ -12211,7 +14343,9 @@
           const isBtn = ev.target.closest('[data-illus-skin]');
           if (isBtn) { draftAvatarCfg.style = 'illustrated'; draftAvatarCfg.illusSkin = isBtn.dataset.illusSkin; renderAvatarStudio(); return; }
           const iblBtn = ev.target.closest('[data-illus-blush]');
-          if (iblBtn) { draftAvatarCfg.style = 'illustrated'; draftAvatarCfg.illusBlush = !(draftAvatarCfg.illusBlush !== false); renderAvatarStudio(); return; }
+          if (iblBtn) { draftAvatarCfg.style = 'illustrated'; draftAvatarCfg.illusBlush = !draftAvatarCfg.illusBlush; renderAvatarStudio(); return; }
+          const ifrBtn = ev.target.closest('[data-illus-freckles]');
+          if (ifrBtn) { draftAvatarCfg.style = 'illustrated'; draftAvatarCfg.illusFreckles = !draftAvatarCfg.illusFreckles; renderAvatarStudio(); return; }
           const tabBtn = ev.target.closest('[data-av-tab]');
           if (tabBtn) { setAvatarStudioTab(tabBtn.dataset.avTab); return; }
           const palBtn = ev.target.closest('[data-select-palette]');
@@ -12244,12 +14378,16 @@
             backdrop: pick(AVATAR_BACKDROPS),
             palette: pick(AVATAR_PALETTES),
             illusHair: pick(ILLUS_HAIR),
+            illusHairColor: pick(ILLUS_HAIR_COLORS),
             illusEyes: pick(ILLUS_EYES),
+            illusMouth: pick(ILLUS_MOUTHS),
             illusOutfit: pick(ILLUS_OUTFITS),
+            illusAcc: pick(ILLUS_ACC),
             illusBg: pick(ILLUS_BGS),
             illusAccent: pick(ILLUS_ACCENTS),
             illusSkin: pick(ILLUS_SKINS),
-            illusBlush: Math.random() > 0.25
+            illusBlush: Math.random() > 0.5,
+            illusFreckles: Math.random() > 0.72
           });
           renderAvatarStudio();
         });
@@ -12271,7 +14409,88 @@
           openAdminLibrariesDialog();
         });
       }
+      // ======================================================================
+      // FASE 3D: FONDO ARTÍSTICO OPCIONAL EN LA ESTANTERÍA
+      // ======================================================================
+      const ART_BG_ENABLED_KEY = 'in_folio_art_bg_v1';
+      const ART_BG_SLUG_KEY = 'in_folio_art_bg_slug_v1';
+
+      function getSavedArtBgEnabled() {
+        try { return localStorage.getItem(ART_BG_ENABLED_KEY) === 'on'; } catch (_) { return false; }
+      }
+
+      function getSavedArtBgArtwork() {
+        if (!Array.isArray(LOGIN_ARTWORKS) || !LOGIN_ARTWORKS.length) return null;
+        try {
+          const slug = localStorage.getItem(ART_BG_SLUG_KEY);
+          if (slug) {
+            const found = LOGIN_ARTWORKS.find((a) => a.slug === slug);
+            if (found) return found;
+          }
+        } catch (_) {}
+        return LOGIN_ARTWORKS[0];
+      }
+
+      function applyAppArtBackdrop(enabled, artworkObj) {
+        const isOn = Boolean(enabled);
+        document.documentElement.setAttribute('data-art-bg', isOn ? 'on' : 'off');
+        try { localStorage.setItem(ART_BG_ENABLED_KEY, isOn ? 'on' : 'off'); } catch (_) {}
+        const art = artworkObj || getSavedArtBgArtwork();
+        if (art) {
+          try { localStorage.setItem(ART_BG_SLUG_KEY, art.slug); } catch (_) {}
+        }
+        if ($('toggle-art-bg')) $('toggle-art-bg').checked = isOn;
+        if ($('btn-cycle-art-bg')) $('btn-cycle-art-bg').classList.toggle('hidden', !isOn);
+        if ($('art-bg-current-label')) {
+          $('art-bg-current-label').textContent = isOn && art
+            ? (art.title + ' · ' + art.artist)
+            : 'Desactivado · fondo limpio del tema';
+        }
+        const img = $('app-art-backdrop-img');
+        if (!img || !isOn || !art) return;
+        const localSrc = './artworks/' + art.slug;
+        if (img.dataset.slug === art.slug && img.classList.contains('is-loaded')) return;
+        img.dataset.slug = art.slug;
+        img.classList.remove('is-loaded');
+        const probe = new Image();
+        probe.onload = () => {
+          img.src = localSrc;
+          img.classList.add('is-loaded');
+        };
+        probe.onerror = () => {
+          const fb = new Image();
+          fb.onload = () => {
+            img.src = art.fallbackUrl;
+            img.classList.add('is-loaded');
+          };
+          fb.src = art.fallbackUrl;
+        };
+        probe.src = localSrc;
+      }
+
+      if ($('toggle-art-bg')) {
+        $('toggle-art-bg').addEventListener('change', (ev) => {
+          const on = Boolean(ev.target.checked);
+          let art = getSavedArtBgArtwork();
+          if (on && !localStorage.getItem(ART_BG_SLUG_KEY) && LOGIN_ARTWORKS.length) {
+            art = LOGIN_ARTWORKS[Math.floor(Math.random() * LOGIN_ARTWORKS.length)];
+          }
+          applyAppArtBackdrop(on, art);
+        });
+      }
+
+      if ($('btn-cycle-art-bg')) {
+        $('btn-cycle-art-bg').addEventListener('click', () => {
+          if (!LOGIN_ARTWORKS.length) return;
+          const cur = getSavedArtBgArtwork();
+          const idx = cur ? LOGIN_ARTWORKS.findIndex((a) => a.slug === cur.slug) : -1;
+          const next = LOGIN_ARTWORKS[(idx + 1) % LOGIN_ARTWORKS.length];
+          applyAppArtBackdrop(true, next);
+        });
+      }
+
       applyAppPalette(getSavedAppPaletteId());
+      applyAppArtBackdrop(getSavedArtBgEnabled());
       refreshAllAvatarBadges();
 
       // Detectar enlace de invitación (?invite=PIN) o restaurar sesión guardada
