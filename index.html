@@ -7565,6 +7565,58 @@
   opacity: 0 !important;
   transition: opacity 65ms ease;
 }
+
+/* === v3.12.7: FRANJAS DE TOQUE EN PAGINADO Y PÍLDORA DE EXPLORACIÓN === */
+.reader-edge-tap {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 15%;
+  min-width: 44px;
+  max-width: 72px;
+  z-index: 6;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+}
+#reader-view[data-flow="paginated"] .reader-edge-tap {
+  display: block;
+}
+.reader-edge-tap.is-prev { left: 0; }
+.reader-edge-tap.is-next { right: 0; }
+
+#btn-reader-jump-back.reader-jump-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px !important;
+  border-radius: 999px;
+}
+#btn-reader-jump-back .rjb-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#btn-reader-jump-back .rjb-pin {
+  background: var(--accent, #8b4a4a);
+  color: #fff;
+}
+#btn-reader-jump-back .rjb-sep {
+  width: 1px;
+  height: 16px;
+  background: currentColor;
+  opacity: 0.22;
+}
 </style>
 </head>
 <body>
@@ -7919,6 +7971,8 @@
         <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
       <div id="epub-viewer"></div>
+      <div id="tap-zone-prev" class="reader-edge-tap is-prev" aria-hidden="true"></div>
+      <div id="tap-zone-next" class="reader-edge-tap is-next" aria-hidden="true"></div>
       <button id="btn-next-page" type="button" class="reader-nav-btn reader-nav-next" aria-label="Página siguiente">
         <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
@@ -7952,7 +8006,7 @@
       </button>
       <span id="reader-sync-status">Listo</span>
     </footer>
-    <button id="btn-reader-jump-back" type="button" class="reader-jump-back-pill hidden">← Volver a donde estaba</button>
+    <div id="btn-reader-jump-back" class="reader-jump-back-pill hidden" role="region" aria-label="Modo exploración"><button id="btn-jump-back-return" type="button" class="rjb-btn rjb-return">← Volver</button><span class="rjb-sep" aria-hidden="true"></span><button id="btn-jump-back-pin" type="button" class="rjb-btn rjb-pin">Fijar aquí</button></div>
 
     <!-- Hoja de cortesía con dedicatoria al abrir un libro en 0% -->
     <div id="dedication-overlay" class="dedication-overlay hidden">
@@ -8739,6 +8793,8 @@
         calMonth: new Date().getMonth(),
         quotesFilter: 'all',
         lastJumpBackCfi: '',
+        lastJumpBackPct: 0,
+        isExploringPosition: false,
         promptedClosingBookIds: new Set(),
         announcedUnlockIds: new Set(),
         memoryCardRatio: '4:5',
@@ -9146,7 +9202,6 @@
           state.role = data.role;
           state.isAdmin = Boolean(data.is_admin);
           state.libraries = data.libraries || [];
-        setTimeout(() => { if (typeof hydrateAvatarsFromLibrary === 'function') hydrateAvatarsFromLibrary(getActiveLibrary()); }, 0);
           state.archivedLibraries = data.archived_libraries || [];
           if (data.repo_config) state.repoConfig = data.repo_config;
           state.offlineBookIds = await listOfflineBookIds();
@@ -9159,6 +9214,9 @@
           const deepLib = deepLibId ? state.libraries.find((l) => l.library_id === deepLibId) : null;
           const preferredLib = deepLib || state.libraries.find((l) => l.library_id === saved.activeLibraryId);
           state.activeLibraryId = preferredLib ? preferredLib.library_id : (state.libraries[0] ? state.libraries[0].library_id : '');
+        if (typeof hydrateAvatarsFromLibrary === 'function') {
+          (state.libraries || []).forEach((l) => hydrateAvatarsFromLibrary(l, true));
+        }
 
           const activeLibObj = state.libraries.find((l) => l.library_id === state.activeLibraryId);
           setLoginLoading(
@@ -9283,6 +9341,7 @@
           return;
         }
         state.activeLibraryId = nextLibId;
+        if (typeof hydrateAvatarsFromLibrary === 'function') hydrateAvatarsFromLibrary(getActiveLibrary(), true);
         state.books = [];
         state.hiddenBooks = [];
         state.stats = null;
@@ -11331,6 +11390,8 @@
       function closeReader() {
         clearTimeout(state.progressTimer);
         state.lastJumpBackCfi = '';
+        state.lastJumpBackPct = 0;
+        state.isExploringPosition = false;
         hideSelectionFab();
         $('typography-popover').classList.add('hidden');
         if (typeof syncJumpBackPillVisibility === 'function') syncJumpBackPillVisibility();
@@ -11538,9 +11599,9 @@
 
         if (location.start.cfi) {
           state.currentCfi = location.start.cfi;
-        if (state.selectedBook && state.selectedBook.book_id && state.currentCfi) {
-          try { localStorage.setItem('lc_last_cfi_' + state.selectedBook.book_id, state.currentCfi); } catch (_) {}
-        }
+          if (!state.isExploringPosition && state.selectedBook && state.selectedBook.book_id && state.currentCfi) {
+            try { localStorage.setItem('lc_last_cfi_' + state.selectedBook.book_id, state.currentCfi); } catch (_) {}
+          }
         }
         let pct = state.currentPct;
         if (state.epubBook.locations && state.epubBook.locations.length() > 0 && location.start.cfi) {
@@ -11575,7 +11636,11 @@
         }
 
         clearTimeout(state.progressTimer);
-        state.progressTimer = setTimeout(() => syncReaderProgress(pct), 2500);
+        if (state.isExploringPosition) {
+          if ($('reader-sync-status')) $('reader-sync-status').textContent = 'Explorando';
+        } else {
+          state.progressTimer = setTimeout(() => syncReaderProgress(pct), 2500);
+        }
       }
 
       async function syncReaderProgress(pct) {
@@ -14319,22 +14384,99 @@
         pill.classList.toggle('hidden', !hasTarget || selOpen || typoOpen || tocOpen || nbOpen);
       }
 
-      function showJumpBackPill(prevCfi) {
+      function showJumpBackPill(prevCfi, prevPct) {
         if (!prevCfi) return;
-        state.lastJumpBackCfi = prevCfi;
+        if (!state.isExploringPosition) {
+          state.lastJumpBackCfi = prevCfi;
+          state.lastJumpBackPct = typeof prevPct === 'number' ? prevPct : (Number(state.currentPct) || 0);
+          state.isExploringPosition = true;
+        }
+        const retBtn = $('btn-jump-back-return');
+        if (retBtn) {
+          const pctLabel = Math.round(Number(state.lastJumpBackPct) || 0);
+          retBtn.textContent = '← Volver (' + pctLabel + '%)';
+        }
+        if ($('reader-sync-status')) $('reader-sync-status').textContent = 'Explorando';
         syncJumpBackPillVisibility();
       }
 
-      if ($('btn-reader-jump-back')) {
-        $('btn-reader-jump-back').addEventListener('click', () => {
+      function exitExplorationMode() {
+        state.lastJumpBackCfi = '';
+        state.lastJumpBackPct = 0;
+        state.isExploringPosition = false;
+        if ($('btn-reader-jump-back')) $('btn-reader-jump-back').classList.add('hidden');
+      }
+
+      if ($('btn-jump-back-return')) {
+        $('btn-jump-back-return').addEventListener('click', () => {
           if (state.rendition && state.lastJumpBackCfi) {
             const target = state.lastJumpBackCfi;
-            state.lastJumpBackCfi = '';
-            $('btn-reader-jump-back').classList.add('hidden');
+            exitExplorationMode();
             state.rendition.display(target);
+            showToast('Volviste a tu punto de lectura.');
           }
         });
       }
+
+      if ($('btn-jump-back-pin')) {
+        $('btn-jump-back-pin').addEventListener('click', () => {
+          const herePct = Number(state.currentPct) || 0;
+          const hereCfi = state.currentCfi || '';
+          exitExplorationMode();
+          if (state.selectedBook && state.selectedBook.book_id && hereCfi) {
+            try { localStorage.setItem('lc_last_cfi_' + state.selectedBook.book_id, hereCfi); } catch (_) {}
+          }
+          if (herePct > state.lastSavedPct) {
+            syncReaderProgress(herePct);
+          } else if ($('reader-sync-status')) {
+            $('reader-sync-status').textContent = 'Fijado';
+          }
+          showToast('Lectura fijada en ' + Math.round(herePct) + '%.');
+        });
+      }
+
+      // Franjas invisibles laterales para pasar página en Paginado sin tocar el texto (cero subrayados accidentales)
+      function bindEdgeTapStrip(el, dir) {
+        if (!el) return;
+        let sx = 0, sy = 0, st = 0, touchHandledAt = 0;
+        el.addEventListener('touchstart', (ev) => {
+          if (!ev.touches || ev.touches.length !== 1) return;
+          sx = ev.touches[0].clientX;
+          sy = ev.touches[0].clientY;
+          st = Date.now();
+        }, { passive: true });
+        el.addEventListener('touchend', (ev) => {
+          if (!ev.changedTouches || ev.changedTouches.length !== 1) return;
+          const t = ev.changedTouches[0];
+          const dx = t.clientX - sx;
+          const dy = t.clientY - sy;
+          const dt = Date.now() - st;
+          if (!$('typography-popover').classList.contains('hidden')) {
+            $('typography-popover').classList.add('hidden');
+            touchHandledAt = Date.now();
+            return;
+          }
+          if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            touchHandledAt = Date.now();
+            turnPageSmooth(dx < 0 ? 1 : -1);
+            return;
+          }
+          if (Math.abs(dx) < 18 && Math.abs(dy) < 18 && dt < 450) {
+            touchHandledAt = Date.now();
+            turnPageSmooth(dir);
+          }
+        }, { passive: true });
+        el.addEventListener('click', () => {
+          if (Date.now() - touchHandledAt < 500) return;
+          if (!$('typography-popover').classList.contains('hidden')) {
+            $('typography-popover').classList.add('hidden');
+            return;
+          }
+          turnPageSmooth(dir);
+        });
+      }
+      bindEdgeTapStrip($('tap-zone-prev'), -1);
+      bindEdgeTapStrip($('tap-zone-next'), 1);
 
       if ($('reader-progress-scrubber')) {
         $('reader-progress-scrubber').addEventListener('input', (ev) => {
@@ -15027,7 +15169,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.12.6';
+      const APP_VERSION = 'v3.12.7';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
@@ -16272,9 +16414,9 @@
         { id: 'slate', label: 'Azul archivo', paper: '#DFE6EC', ink: '#1D2C3A' }
       ];
 
-      function getAvatarStorageKey(roleOverride) {
+      function getAvatarStorageKey(roleOverride, libIdOverride) {
         const role = roleOverride || state.role || 'u1';
-        const libId = state.activeLibraryId || 'global';
+        const libId = libIdOverride || state.activeLibraryId || 'global';
         return 'in_folio_avatar_v1_' + libId + '_' + role;
       }
 
@@ -16538,19 +16680,21 @@
         });
       }
 
-      function hydrateAvatarsFromLibrary(lib) {
-        if (!lib || !lib.avatars || typeof lib.avatars !== 'object') return;
+      function hydrateAvatarsFromLibrary(lib, skipRerender) {
+        if (!lib || !lib.avatars || typeof lib.avatars !== 'object') return false;
+        const targetLibId = lib.library_id || state.activeLibraryId || 'global';
         let changed = false;
         ['u1', 'u2'].forEach((roleKey) => {
           const remote = lib.avatars[roleKey];
           if (!remote || !remote.portraitId) return;
           if (!MUSEUM_PORTRAITS.some((m) => m.id === remote.portraitId)) return;
-          const storageKey = getAvatarStorageKey(roleKey);
+          const storageKey = getAvatarStorageKey(roleKey, targetLibId);
           let localObj = null;
           try { localObj = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch (_) {}
           const localTs = (localObj && localObj.updated_at) ? Date.parse(localObj.updated_at) || 0 : 0;
           const remoteTs = remote.updated_at ? Date.parse(remote.updated_at) || 0 : 1;
-          if (!localObj || roleKey !== (state.role || 'u1') || remoteTs >= localTs) {
+          const isDifferent = !localObj || localObj.portraitId !== remote.portraitId || localObj.finish !== (remote.finish || 'original') || localObj.frame !== (remote.frame || 'gold');
+          if (isDifferent && (!localObj || roleKey !== (state.role || 'u1') || remoteTs >= localTs)) {
             const merged = {
               style: 'museum',
               portraitId: remote.portraitId,
@@ -16564,9 +16708,13 @@
             changed = true;
           }
         });
-        if (changed) {
-          refreshAllAvatarBadges();
+        refreshAllAvatarBadges();
+        if (changed && !skipRerender) {
+          if (typeof renderBookshelf === 'function' && state.books && state.books.length) {
+            renderBookshelf();
+          }
         }
+        return changed;
       }
 
       if ($('btn-save-avatar-studio')) {
@@ -16582,10 +16730,22 @@
             updated_at: new Date().toISOString()
           };
           try {
-            localStorage.setItem(getAvatarStorageKey(state.role || 'u1'), JSON.stringify(savedPayload));
+            const roleKey = state.role || 'u1';
+            localStorage.setItem(getAvatarStorageKey(roleKey, state.activeLibraryId), JSON.stringify(savedPayload));
+            if (roleKey === 'u1' && Array.isArray(state.libraries)) {
+              state.libraries.forEach((l) => {
+                if (l && l.library_id) {
+                  localStorage.setItem(getAvatarStorageKey('u1', l.library_id), JSON.stringify(savedPayload));
+                  l.avatars = Object.assign({ u1: null, u2: null }, l.avatars || {}, { u1: savedPayload });
+                }
+              });
+            } else {
+              const curLib = getActiveLibrary();
+              if (curLib) curLib.avatars = Object.assign({ u1: null, u2: null }, curLib.avatars || {}, { [roleKey]: savedPayload });
+            }
           } catch (_) {}
           refreshAllAvatarBadges();
-          if (state.mainNav === 'history') renderBookshelf();
+          renderBookshelf();
           if ($('profile-avatar-dialog').open) $('profile-avatar-dialog').close();
           showToast('Retrato guardado y sincronizado.');
           if (state.pin && state.activeLibraryId) {
