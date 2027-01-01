@@ -4502,10 +4502,11 @@
         font-size: 0.78rem;
       }
       .gallery-shell {
+        --gallery-h: clamp(296px, min(48dvh, calc(100dvh - 305px)), 392px);
         width: fit-content;
         max-width: 100%;
-        margin: 0 auto;
-        height: clamp(348px, 53vh, 415px);
+        margin: 0 auto 1.25rem;
+        height: var(--gallery-h);
       }
       .gallery-rail {
         width: 30px;
@@ -4517,18 +4518,19 @@
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         flex: 1;
+        height: 100%;
       }
       .gallery-panel {
-        width: 56px;
-        flex: 0 0 56px;
-        height: clamp(348px, 53vh, 415px);
-        padding: 0.7rem 0.28rem 0.8rem;
+        width: 54px;
+        flex: 0 0 54px;
+        height: 100%;
+        padding: 0.65rem 0.25rem 0.75rem;
       }
       .gallery-panel.is-featured {
-        width: min(244px, calc(100vw - 108px));
-        flex: 0 0 min(244px, calc(100vw - 108px));
-        height: clamp(348px, 53vh, 415px);
-        padding: 0.8rem 0.65rem 0.85rem;
+        width: min(244px, calc(100vw - 104px), calc(var(--gallery-h) * 0.67));
+        flex: 0 0 min(244px, calc(100vw - 104px), calc(var(--gallery-h) * 0.67));
+        height: 100%;
+        padding: 0.75rem 0.6rem 0.8rem;
       }
       .gallery-panel-spine-title span {
         font-size: 0.82rem;
@@ -6511,19 +6513,185 @@
       pointer-events: none !important;
     }
 
-    /* Espacio extra en móvil para que Libros no se corte con la barra inferior */
+    /* Espacio extra en móvil para que Libros nunca se recorte con la barra inferior */
     @media (max-width: 720px) {
       .main-shell {
-        padding-bottom: calc(6.8rem + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: calc(7.4rem + env(safe-area-inset-bottom, 0px)) !important;
       }
-      .gallery-stage,
-      .accordion-bookshelf {
+      .gallery-shell {
         margin-bottom: 1.4rem !important;
       }
-      .gallery-card.is-expanded,
-      .accordion-card.is-open {
-        max-height: min(460px, calc(100dvh - 17.5rem)) !important;
+      .gallery-panel.is-featured .gallery-panel-bg {
+        object-fit: cover;
+        object-position: center center;
       }
+    }
+
+    /* ======================================================================
+       FASE 7A (v3.12.0): LECTOR INTEGRADO A LOS 10 TEMAS, TARJETA DE CIERRE
+                          MUSEO Y CURADURÍA CROMÁTICA DE FONDOS
+       ====================================================================== */
+    .reader-view {
+      --r-accent: var(--accent-burgundy);
+    }
+    .reader-view[data-theme="theme"] {
+      --r-bg: var(--surface-paper);
+      --r-chrome: var(--surface-card);
+      --r-ink: var(--ink-primary);
+      --r-muted: var(--ink-muted);
+      --r-border: var(--border-hairline);
+      --r-btn-bg: color-mix(in srgb, var(--surface-parchment) 78%, var(--surface-card));
+      --r-accent: var(--accent-burgundy);
+    }
+    .reader-view[data-theme="theme"] .progress-fill {
+      background: var(--accent-burgundy);
+    }
+    .typography-popover {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--r-chrome) 94%, transparent);
+      border: 1px solid color-mix(in srgb, var(--r-accent) 26%, var(--r-border));
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24), 0 0 0 1px color-mix(in srgb, var(--r-border) 60%, transparent);
+    }
+    .typography-popover .typo-section + .typo-section {
+      border-top: 1px solid color-mix(in srgb, var(--r-border) 75%, transparent);
+      padding-top: 0.72rem;
+    }
+    .theme-swatches {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.36rem;
+    }
+    .theme-swatch {
+      font-size: 0.73rem;
+      padding: 0.46rem 0.22rem;
+      transition: transform 130ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .theme-swatch[data-set-theme="theme"] {
+      background: var(--surface-paper);
+      color: var(--ink-primary);
+      border-color: color-mix(in srgb, var(--accent-burgundy) 45%, var(--border-hairline));
+    }
+    .theme-swatch.active {
+      border-color: var(--r-accent);
+      box-shadow: 0 0 0 1.5px var(--r-accent);
+    }
+    .seg-btn {
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .seg-btn:hover {
+      border-color: color-mix(in srgb, var(--r-accent) 45%, var(--r-border));
+    }
+    .seg-btn.active {
+      background: var(--r-accent);
+      color: #FBF8F1;
+      border-color: var(--r-accent);
+    }
+    .reader-scrubber-input {
+      accent-color: var(--r-accent);
+    }
+
+    /* Rediseño editorial museo de la Tarjeta de cierre (98%+) */
+    .closing-hero-banner {
+      position: relative;
+      display: flex;
+      gap: 0.95rem;
+      align-items: center;
+      padding: 1rem 1.05rem;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, var(--accent-gold, #C6A454) 42%, var(--border-hairline));
+      background:
+        radial-gradient(circle at 18% 35%, color-mix(in srgb, var(--accent-gold, #C6A454) 16%, transparent), transparent 62%),
+        color-mix(in srgb, var(--surface-parchment) 62%, var(--surface-card));
+      box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--surface-card) 85%, transparent),
+                  inset 0 0 0 5px color-mix(in srgb, var(--accent-gold, #C6A454) 24%, transparent);
+      margin-bottom: 0.95rem;
+    }
+    .closing-hero-eyebrow {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold, #C6A454);
+      margin: 0 0 0.25rem;
+    }
+    .closing-hero-cover {
+      width: 64px;
+      height: 96px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28), -2px 0 0 rgba(255, 255, 255, 0.16) inset;
+      border: 1px solid color-mix(in srgb, var(--accent-gold, #C6A454) 38%, var(--border-hairline));
+    }
+    .closing-reader-card {
+      position: relative;
+      background: color-mix(in srgb, var(--surface-parchment) 48%, var(--surface-card));
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-gold, #C6A454);
+      border-radius: 10px;
+      padding: 0.8rem 0.9rem;
+    }
+    .closing-stars-picker {
+      display: inline-flex;
+      gap: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .star-pick-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+    }
+    .star-pick-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-gold, #C6A454);
+    }
+
+    /* Curaduría cromática de fondos artísticos */
+    .art-bg-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+    .art-bg-filter-pills {
+      display: inline-flex;
+      gap: 0.3rem;
+      background: color-mix(in srgb, var(--ink-primary) 6%, transparent);
+      padding: 0.18rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+    }
+    .art-bg-filter-pill {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .art-bg-filter-pill.is-active {
+      background: var(--accent-burgundy);
+      color: #FBF8F1;
+    }
+    .art-bg-theme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+    .art-bg-theme-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid var(--border-strong);
     }
   </style>
 </head>
@@ -6779,6 +6947,7 @@
       <div class="typo-section">
         <span class="typo-label">Ambiente de lectura</span>
         <div class="theme-swatches">
+          <button type="button" class="theme-swatch" data-set-theme="theme" id="swatch-reader-theme">Del tema</button>
           <button type="button" class="theme-swatch" data-set-theme="cream">Papel</button>
           <button type="button" class="theme-swatch" data-set-theme="sepia">Sepia</button>
           <button type="button" class="theme-swatch" data-set-theme="dark">Noche</button>
@@ -7306,13 +7475,8 @@
         <div id="museum-portrait-story-card" class="museum-story-card hidden" aria-live="polite"></div>
 
         <div class="field" style="margin-bottom:0.7rem;">
-          <label>Retratos clásicos de museo (14 obras)</label>
+          <label>Retratos clásicos de museo (25 obras)</label>
           <div id="museum-portraits-grid" class="museum-portrait-grid"></div>
-        </div>
-
-        <div class="field" style="margin-bottom:0.7rem;">
-          <label>Camafeos y grabados en tinta</label>
-          <div id="museum-cameos-grid" class="museum-portrait-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"></div>
         </div>
 
         <div class="field" style="margin-bottom:0.65rem;">
@@ -7356,10 +7520,20 @@
               </label>
             </div>
           </div>
+          <div id="art-bg-match-row" class="art-bg-rotate-row hidden">
+            <div style="min-width:0;">
+              <div style="font-size:0.8rem;font-weight:600;color:var(--ink-primary);">Sincronizar obras con el tema</div>
+              <div style="font-size:0.71rem;color:var(--ink-muted);">Elige y rota solo pinturas afines a los colores del tema activo</div>
+            </div>
+            <label class="editorial-switch" aria-label="Sincronizar obras con el tema">
+              <input id="toggle-art-bg-match" type="checkbox" checked />
+              <span class="editorial-switch-slider"></span>
+            </label>
+          </div>
           <div id="art-bg-rotate-row" class="art-bg-rotate-row hidden">
             <div style="min-width:0;">
               <div style="font-size:0.8rem;font-weight:600;color:var(--ink-primary);">Rotar obras automáticamente</div>
-              <div style="font-size:0.71rem;color:var(--ink-muted);">Cambia a otra obra del catálogo al abrir o cada pocos minutos</div>
+              <div style="font-size:0.71rem;color:var(--ink-muted);">Cambia a otra obra afín al abrir o cada pocos minutos</div>
             </div>
             <label class="editorial-switch" aria-label="Rotar obras automáticamente">
               <input id="toggle-art-bg-rotate" type="checkbox" />
@@ -9190,6 +9364,7 @@
           '<div class="closing-hero-banner">' +
             '<div class="closing-hero-cover">' + renderCoverMarkup(book) + '</div>' +
             '<div class="closing-hero-meta">' +
+              '<p class="closing-hero-eyebrow">Colofón de lectura · 100%</p>' +
               '<p class="closing-hero-title">' + escapeHtml(decodeHtmlEntities(book.titulo || 'Libro terminado')) + '</p>' +
               '<p class="closing-hero-author">' + escapeHtml(book.autor || 'Autor desconocido') + '</p>' +
               '<div class="closing-hero-pills">' +
@@ -9296,7 +9471,7 @@
               rating: Number(myClosing.rating) || 5,
               quote_text: renderStarsText(myClosing.rating) + '  ·  Libro terminado',
               note_text: myClosing.note || '',
-              cover_url: book.cover_url || book.portada_url || '',
+              cover_url: book.cover_path || book.cover_url || book.portada_url || '',
               readers_names: readersNames,
               notes_count: notesCount,
               tag: 'Libro terminado',
@@ -10140,10 +10315,25 @@
         });
       }
 
+      function getActiveReaderPalette() {
+        if (state.typo.theme === 'theme' && typeof APP_PALETTES !== 'undefined' && typeof getSavedAppPaletteId === 'function') {
+          const pal = APP_PALETTES.find((p) => p.id === getSavedAppPaletteId()) || APP_PALETTES[0];
+          return { bg: pal.bg, ink: pal.ink, link: pal.accent || '#7A3232' };
+        }
+        return READER_THEMES[state.typo.theme] || READER_THEMES.cream;
+      }
+
       function applyReaderTheme() {
         syncTypoUI();
+        const themeSwatch = $('swatch-reader-theme');
+        if (themeSwatch && typeof APP_PALETTES !== 'undefined' && typeof getSavedAppPaletteId === 'function') {
+          const pal = APP_PALETTES.find((p) => p.id === getSavedAppPaletteId()) || APP_PALETTES[0];
+          themeSwatch.style.background = pal.bg;
+          themeSwatch.style.color = pal.ink;
+          themeSwatch.title = 'Usar el tema activo (' + pal.name + ')';
+        }
         if (!state.rendition) return;
-        const palette = READER_THEMES[state.typo.theme] || READER_THEMES.cream;
+        const palette = getActiveReaderPalette();
         const FONT_STACKS = {
           literata:     '"Literata", "Bookerly", Georgia, serif',
           newsreader:   '"Newsreader", Georgia, serif',
@@ -12030,75 +12220,168 @@
         }
 
         if (note.is_closing_card) {
+          const isTall = state.memoryCardRatio === '9:16';
           const cx = W / 2;
-          const coverW = state.memoryCardRatio === '9:16' ? 350 : 280;
+          const innerPad = pad + 26;
+          const goldColor = theme.dark ? '#E2C27D' : '#A97C2E';
+
+          const drawVectorStar = (sx, sy, outerR, innerR, filled) => {
+            ctx.save();
+            ctx.beginPath();
+            for (let i = 0; i < 10; i++) {
+              const r = i % 2 === 0 ? outerR : innerR;
+              const angle = (Math.PI / 5) * i - Math.PI / 2;
+              const px = sx + Math.cos(angle) * r;
+              const py = sy + Math.sin(angle) * r;
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            if (filled) {
+              ctx.fillStyle = goldColor;
+              ctx.fill();
+            } else {
+              ctx.strokeStyle = goldColor;
+              ctx.globalAlpha = 0.45;
+              ctx.lineWidth = 2.2;
+              ctx.stroke();
+            }
+            ctx.restore();
+          };
+
+          const wrapClamped = (txt, maxW, maxLines) => {
+            const all = wrapCanvasLines(ctx, txt, maxW).filter((l) => l !== '');
+            if (all.length <= maxLines) return all;
+            const out = all.slice(0, maxLines);
+            out[maxLines - 1] = out[maxLines - 1].replace(/[\s.,;:!?]+$/, '') + '…';
+            return out;
+          };
+
+          // Marco editorial doble interior (estilo ex-libris de museo)
+          ctx.save();
+          ctx.strokeStyle = goldColor;
+          ctx.globalAlpha = hasPngBg ? 0.52 : 0.4;
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(innerPad, innerPad, W - innerPad * 2, H - innerPad * 2);
+          ctx.globalAlpha = hasPngBg ? 0.24 : 0.18;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(innerPad + 12, innerPad + 12, W - (innerPad + 12) * 2, H - (innerPad + 12) * 2);
+          ctx.restore();
+
+          const coverW = isTall ? 360 : 276;
           const coverH = Math.round(coverW * 1.48);
           const coverX = Math.round(cx - coverW / 2);
-          const coverY = pad + (state.memoryCardRatio === '9:16' ? 150 : 68);
+          const headerY = innerPad + (isTall ? 92 : 66);
+          const coverY = headerY + (isTall ? 68 : 48);
 
+          // Encabezado editorial con filetes dorados laterales
           ctx.textAlign = 'center';
-          ctx.fillStyle = theme.muted;
-          ctx.font = '600 22px "DM Sans", sans-serif';
-          ctx.fillText('LIBRO TERMINADO  ·  IN-FOLIO', cx, coverY - 34);
+          ctx.fillStyle = goldColor;
+          ctx.font = '600 20px "DM Sans", sans-serif';
+          ctx.fillText('COLOFÓN DE LECTURA  ·  IN-FOLIO', cx, headerY);
+          ctx.save();
+          ctx.strokeStyle = goldColor;
+          ctx.globalAlpha = 0.48;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(innerPad + 70, headerY - 7);
+          ctx.lineTo(cx - 225, headerY - 7);
+          ctx.moveTo(cx + 225, headerY - 7);
+          ctx.lineTo(W - innerPad - 70, headerY - 7);
+          ctx.stroke();
+          ctx.restore();
 
           const drawClosingRest = (coverImg) => {
+            // Sombra arquitectónica suave y respaldo editorial tras la portada
             ctx.save();
-            ctx.shadowColor = 'rgba(0,0,0,0.28)';
-            ctx.shadowBlur = 36;
-            ctx.shadowOffsetY = 18;
+            ctx.shadowColor = 'rgba(0,0,0,0.34)';
+            ctx.shadowBlur = 44;
+            ctx.shadowOffsetY = 20;
             ctx.fillStyle = theme.panel;
             ctx.fillRect(coverX, coverY, coverW, coverH);
             ctx.restore();
 
             if (coverImg) {
               drawImageCover(ctx, coverImg, coverX, coverY, coverW, coverH);
+              // Sutil reflejo de lomo en el borde izquierdo de la portada
+              const spineGrad = ctx.createLinearGradient(coverX, 0, coverX + 22, 0);
+              spineGrad.addColorStop(0, 'rgba(0,0,0,0.28)');
+              spineGrad.addColorStop(0.35, 'rgba(255,255,255,0.12)');
+              spineGrad.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = spineGrad;
+              ctx.fillRect(coverX, coverY, 22, coverH);
             } else {
               ctx.fillStyle = theme.accent;
               ctx.fillRect(coverX, coverY, coverW, coverH);
+              ctx.strokeStyle = goldColor;
+              ctx.lineWidth = 1.5;
+              ctx.strokeRect(coverX + 16, coverY + 16, coverW - 32, coverH - 32);
               ctx.fillStyle = '#FBF8F1';
-              ctx.font = '600 28px "Cormorant Garamond", Georgia, serif';
-              ctx.fillText(decodeHtmlEntities(book.titulo || '').slice(0, 26), cx, coverY + coverH / 2);
+              ctx.font = '600 30px "Cormorant Garamond", Georgia, serif';
+              const fbLines = wrapClamped(decodeHtmlEntities(book.titulo || 'In-Folio'), coverW - 56, 3);
+              fbLines.forEach((l, i) => {
+                ctx.fillText(l, cx, coverY + coverH / 2 - ((fbLines.length - 1) * 18) + i * 38);
+              });
             }
-            ctx.strokeStyle = theme.border;
+            ctx.strokeStyle = goldColor;
+            ctx.globalAlpha = 0.55;
             ctx.lineWidth = 2;
             ctx.strokeRect(coverX, coverY, coverW, coverH);
+            ctx.globalAlpha = 1;
 
-            let cy = coverY + coverH + 62;
+            let cy = coverY + coverH + (isTall ? 78 : 58);
             ctx.fillStyle = theme.ink;
-            ctx.font = fontPack.title;
-            const titleLines = wrapCanvasText(ctx, decodeHtmlEntities(book.titulo || 'Libro terminado'), W - pad * 2 - 120, 2);
+            ctx.font = isTall ? '600 54px "Cormorant Garamond", Georgia, serif' : '600 46px "Cormorant Garamond", Georgia, serif';
+            const titleLines = wrapClamped(decodeHtmlEntities(book.titulo || 'Libro terminado'), W - innerPad * 2 - 110, 2);
             titleLines.forEach((line) => {
               ctx.fillText(line, cx, cy);
-              cy += 42;
+              cy += isTall ? 58 : 48;
             });
 
             ctx.fillStyle = theme.muted;
-            ctx.font = 'italic 400 27px "Newsreader", Georgia, serif';
+            ctx.font = 'italic 400 28px "Newsreader", Georgia, serif';
             ctx.fillText(book.autor || '', cx, cy + 4);
-            cy += 58;
+            cy += isTall ? 64 : 52;
 
-            ctx.fillStyle = theme.dark ? '#E4C684' : '#B5842D';
-            ctx.font = '400 44px Georgia, serif';
-            ctx.fillText(renderStarsText(note.rating || 5), cx, cy);
-            cy += 58;
+            // 5 estrellas vectoriales doradas perfectamente centradas
+            const ratingVal = Math.max(1, Math.min(5, Number(note.rating) || 5));
+            const starGap = 48;
+            const starsStartX = cx - (starGap * 2);
+            for (let s = 0; s < 5; s++) {
+              drawVectorStar(starsStartX + s * starGap, cy - 10, 17, 7.5, s < ratingVal);
+            }
+            cy += isTall ? 46 : 36;
+
+            // Ornamento separador
+            ctx.fillStyle = goldColor;
+            ctx.font = '400 20px Georgia, serif';
+            ctx.fillText('✦', cx, cy);
+            cy += isTall ? 52 : 42;
 
             if (note.note_text) {
               ctx.fillStyle = theme.ink;
-              ctx.font = fontPack.quote;
-              const qLines = wrapCanvasText(ctx, '“' + note.note_text + '”', W - pad * 2 - 150, 5);
+              ctx.font = isTall
+                ? 'italic 400 34px "Newsreader", Georgia, serif'
+                : 'italic 400 30px "Newsreader", Georgia, serif';
+              const qLines = wrapClamped('“' + note.note_text + '”', W - innerPad * 2 - 140, isTall ? 6 : 4);
+              const qLH = isTall ? 48 : 42;
               qLines.forEach((line) => {
                 ctx.fillText(line, cx, cy);
-                cy += fontPack.quoteLH;
+                cy += qLH;
               });
             }
 
-            const footY = H - pad - 86;
-            ctx.strokeStyle = theme.border;
-            ctx.lineWidth = 1.5;
+            // Colofón inferior limpio
+            const footY = H - innerPad - (isTall ? 72 : 56);
+            ctx.save();
+            ctx.strokeStyle = goldColor;
+            ctx.globalAlpha = 0.35;
+            ctx.lineWidth = 1.4;
             ctx.beginPath();
-            ctx.moveTo(pad + 120, footY - 46);
-            ctx.lineTo(W - pad - 120, footY - 46);
+            ctx.moveTo(innerPad + 110, footY - 46);
+            ctx.lineTo(W - innerPad - 110, footY - 46);
             ctx.stroke();
+            ctx.restore();
 
             const readersTxt = (Array.isArray(note.readers_names) && note.readers_names.length)
               ? ('Leído por ' + note.readers_names.join(' y '))
@@ -12106,8 +12389,18 @@
             const notesNum = Number(note.notes_count || 0);
             const statsTxt = readersTxt + '  ·  ' + notesNum + (notesNum === 1 ? ' nota compartida' : ' notas compartidas');
             ctx.fillStyle = theme.muted;
-            ctx.font = '500 23px "DM Sans", sans-serif';
-            ctx.fillText(statsTxt, cx, footY);
+            ctx.font = '500 22px "DM Sans", sans-serif';
+            ctx.fillText(statsTxt, cx, footY - 8);
+
+            const closedDate = note.created_at ? new Date(note.created_at) : new Date();
+            const dateLabel = isNaN(closedDate.getTime())
+              ? ''
+              : closedDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+            if (dateLabel) {
+              ctx.fillStyle = goldColor;
+              ctx.font = '600 18px "DM Sans", sans-serif';
+              ctx.fillText(dateLabel.toUpperCase(), cx, footY + 24);
+            }
             ctx.textAlign = 'left';
           };
 
@@ -13519,7 +13812,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.10.0';
+      const APP_VERSION = 'v3.12.0';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
@@ -13841,6 +14134,240 @@
           year: '1889',
           museum: 'Museo J. Paul Getty, Los Ángeles',
           story: 'Pintada en el jardín del asilo de Saint-Rémy, cada flor tiene un contorno y un gesto distinto, como un estudio botánico sereno influido por las estampas japonesas.'
+        },
+        {
+          slug: "leonardo-dama-armino.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Lady_with_an_Ermine_-_Leonardo_da_Vinci_%28adjusted_levels%29.jpg/960px-Lady_with_an_Ermine_-_Leonardo_da_Vinci_%28adjusted_levels%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "La dama del armiño",
+          artist: "Leonardo da Vinci",
+          year: "c. 1489",
+          museum: "Museo Czartoryski, Cracovia",
+          story: "Retrato de Cecilia Gallerani sosteniendo un armiño blanco, símbolo de pureza y emblema heráldico. Leonardo convierte un encargo cortesano en un estudio vivo de luz y serenidad."
+        },
+        {
+          slug: "waterhouse-circe.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Circe_Offering_the_Cup_to_Odysseus_%282457_x_4023px_ed.%29.jpg/960px-Circe_Offering_the_Cup_to_Odysseus_%282457_x_4023px_ed.%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Circe ofreciendo la copa",
+          artist: "John William Waterhouse",
+          year: "1891",
+          museum: "Gallery Oldham, Reino Unido",
+          story: "La hechicera griega alza una copa encantada frente a un espejo que revela a Ulises. Una obra hipnótica de tonos turquesa y oro inspirada en la Odisea."
+        },
+        {
+          slug: "waterhouse-hylas.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/John_William_Waterhouse_-_Hylas_and_the_Nymphs_%281896%2C_Manchester_Art_Gallery%29.jpg/960px-John_William_Waterhouse_-_Hylas_and_the_Nymphs_%281896%2C_Manchester_Art_Gallery%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Hilas y las ninfas",
+          artist: "John William Waterhouse",
+          year: "1896",
+          museum: "Manchester Art Gallery",
+          story: "En un estanque oscuro cubierto de nenúfares, las ninfas emergen en silencio para tentar al joven Hilas. Waterhouse domina el misterio y el encanto melancólico del mito clásico."
+        },
+        {
+          slug: "fuseli-pesadilla.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Johann_Heinrich_F%C3%BCssli_-_The_Nightmare_55.5.A-d1-2019-04-15.jpg/960px-Johann_Heinrich_F%C3%BCssli_-_The_Nightmare_55.5.A-d1-2019-04-15.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "La pesadilla",
+          artist: "Henry Fuseli",
+          year: "1781",
+          museum: "Detroit Institute of Arts",
+          story: "Icono absoluto del horror romántico: un íncubo observa sobre el pecho de una durmiente mientras una yegua espectral asoma entre cortinas rojas. Inspiró a la novela gótica durante siglos."
+        },
+        {
+          slug: "velazquez-meninas.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/960px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Las meninas",
+          artist: "Diego Velázquez",
+          year: "1656",
+          museum: "Museo Nacional del Prado, Madrid",
+          story: "Un juego prodigioso de espejos, miradas y luz: el propio Velázquez aparece pintando el cuadro dentro del cuadro, convirtiendo al espectador en parte de la escena real."
+        },
+        {
+          slug: "goya-saturno.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg/960px-Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Saturno devorando a su hijo",
+          artist: "Francisco de Goya",
+          year: "1819",
+          museum: "Museo Nacional del Prado, Madrid",
+          story: "De las Pinturas Negras que Goya pintó en los muros de su casa, esta visión brutal del tiempo que devora todo lo que crea sigue siendo una de las imágenes más potentes de la historia del arte."
+        },
+        {
+          slug: "bouguereau-dante.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/William_Bouguereau_-_Dante_and_Virgile_-_Google_Art_Project_2.jpg/960px-William_Bouguereau_-_Dante_and_Virgile_-_Google_Art_Project_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Dante y Virgilio",
+          artist: "William-Adolphe Bouguereau",
+          year: "1850",
+          museum: "Museo de Orsay, París",
+          story: "Inspirada en el canto XXX del Infierno de Dante, muestra la furia desatada de dos condenados mientras los poetas observan desde la penumbra con tensión escultórica."
+        },
+        {
+          slug: "bouguereau-ninfas.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/William-Adolphe_Bouguereau_%281825-1905%29_-_Nymphs_and_Satyr_%281873%29_HQ.jpg/960px-William-Adolphe_Bouguereau_%281825-1905%29_-_Nymphs_and_Satyr_%281873%29_HQ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Ninfas y sátiro",
+          artist: "William-Adolphe Bouguereau",
+          year: "1873",
+          museum: "Clark Art Institute, Massachusetts",
+          story: "Un momento de humor mitológico bajo la luz filtrada de un bosque: un grupo de ninfas traviesas arrastra a un sátiro reticente hacia las aguas frescas del estanque."
+        },
+        {
+          slug: "delacroix-libertad.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg/960px-La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "La libertad guiando al pueblo",
+          artist: "Eugène Delacroix",
+          year: "1830",
+          museum: "Museo del Louvre, París",
+          story: "Alegoría romántica de la revolución de 1830: entre el humo y la luz dorada, la figura de la Libertad avanza con ímpetu sobre las barricadas de París."
+        },
+        {
+          slug: "millais-ofelia.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/960px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Ofelia (Millais)",
+          artist: "John Everett Millais",
+          year: "1851",
+          museum: "Tate Britain, Londres",
+          story: "Joyón prerrafaelita pintado con obsesión botánica: cada flor del arroyo tiene un significado simbólico tomado de Hamlet, desde la inocencia hasta la despedida."
+        },
+        {
+          slug: "david-napoleon.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Paul_Delaroche_-_Napoleon_Crossing_the_Alps_-_Google_Art_Project_2.jpg/960px-Paul_Delaroche_-_Napoleon_Crossing_the_Alps_-_Google_Art_Project_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Napoleón cruzando los Alpes",
+          artist: "Jacques-Louis David",
+          year: "1801",
+          museum: "Castillo de Malmaison, Francia",
+          story: "Uno de los retratos heroicos más célebres jamás pintados: el viento, la capa carmesí y la nieve dramatizan la travesía del paso de San Bernardo como una leyenda viva."
+        },
+        {
+          slug: "hopper-nighthawks.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Nighthawks_by_Edward_Hopper_1942.jpg/960px-Nighthawks_by_Edward_Hopper_1942.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Noctámbulos (Nighthawks)",
+          artist: "Edward Hopper",
+          year: "1942",
+          museum: "Art Institute of Chicago",
+          story: "Un café iluminado en medio de una calle desierta y silenciosa: Hopper captura la soledad serena y cinematográfica de la madrugada urbana."
+        },
+        {
+          slug: "monet-impresion.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/960px-Monet_-_Impression%2C_Sunrise.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Impresión, sol naciente",
+          artist: "Claude Monet",
+          year: "1872",
+          museum: "Museo Marmottan Monet, París",
+          story: "La obra que dio nombre al Impresionismo: pinceladas sueltas de niebla azul y un sol naranja reflejado sobre el puerto de Le Havre al amanecer."
+        },
+        {
+          slug: "monet-paseo.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Claude_Monet_-_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son_-_Google_Art_Project.jpg/960px-Claude_Monet_-_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Mujer con sombrilla",
+          artist: "Claude Monet",
+          year: "1875",
+          museum: "National Gallery of Art, Washington D. C.",
+          story: "Camille y su hijo posan bajo una brisa de verano en una colina llena de nubes en movimiento. Un instante fugaz de aire libre y luz vibrante."
+        },
+        {
+          slug: "vangogh-girasoles.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Vincent_Willem_van_Gogh_127.jpg/960px-Vincent_Willem_van_Gogh_127.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Los girasoles",
+          artist: "Vincent van Gogh",
+          year: "1888",
+          museum: "National Gallery, Londres",
+          story: "Pintados para decorar el cuarto de Gauguin en Arlés, celebran la gama entera del amarillo como símbolo de gratitud, calidez y amistad."
+        },
+        {
+          slug: "vangogh-cipreses.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Vincent_van_Gogh_-_Road_with_Cypress_and_Star_-_c._12-15_May_1890.jpg/960px-Vincent_van_Gogh_-_Road_with_Cypress_and_Star_-_c._12-15_May_1890.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Camino con ciprés y estrella",
+          artist: "Vincent van Gogh",
+          year: "1890",
+          museum: "Museo Kröller-Müller, Otterlo",
+          story: "Un ciprés oscuro se eleva como una llama silenciosa hacia la luna creciente y el cielo ondulante de la Provenza."
+        },
+        {
+          slug: "whistler-nocturno.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Whistler-Nocturne_in_black_and_gold.jpg/960px-Whistler-Nocturne_in_black_and_gold.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Nocturno en negro y oro",
+          artist: "James McNeill Whistler",
+          year: "1875",
+          museum: "Detroit Institute of Arts",
+          story: "Lluvia de chispas doradas disolviéndose en la niebla nocturna sobre el Támesis: una sinfonía atmosférica casi abstracta."
+        },
+        {
+          slug: "degas-cafe-absenta.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Edgar_Degas_-_In_a_Caf%C3%A9_-_Google_Art_Project_2.jpg/960px-Edgar_Degas_-_In_a_Caf%C3%A9_-_Google_Art_Project_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "El ajenjo (Café)",
+          artist: "Edgar Degas",
+          year: "1876",
+          museum: "Museo de Orsay, París",
+          story: "En el silencio melancólico del Café de la Nouvelle-Athènes, dos figuras comparten mesa sin cruzarse la mirada, en un encuadre audaz de espíritu literario."
+        },
+        {
+          slug: "bruegel-cazadores.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg/960px-Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Los cazadores en la nieve",
+          artist: "Pieter Bruegel el Viejo",
+          year: "1565",
+          museum: "Kunsthistorisches Museum, Viena",
+          story: "Uno de los paisajes invernales más amados del arte europeo: el silencio blanco del valle, los árboles recortados y los patinadores a lo lejos invitan a perderse en los detalles."
+        },
+        {
+          slug: "bosch-jardin.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/The_Garden_of_earthly_delights.jpg/960px-The_Garden_of_earthly_delights.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "El jardín de las delicias",
+          artist: "El Bosco",
+          year: "c. 1500",
+          museum: "Museo Nacional del Prado, Madrid",
+          story: "Un universo fantástico e inagotable lleno de criaturas imposibles, frutos gigantes y arquitectura onírica que se descubre capa a capa."
+        },
+        {
+          slug: "constable-carreta.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/John_Constable_-_The_Hay_Wain_%281821%29_-_National_Gallery.jpg/960px-John_Constable_-_The_Hay_Wain_%281821%29_-_National_Gallery.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "La carreta de heno",
+          artist: "John Constable",
+          year: "1821",
+          museum: "National Gallery, Londres",
+          story: "Una escena bucólica del campo inglés junto al río Stour, famosa por la riqueza de sus cielos nubosos y la quietud de una tarde de verano."
+        },
+        {
+          slug: "vangogh-olivos.jpg",
+          fallbackUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Van_Gogh_The_Olive_Trees..jpg/960px-Van_Gogh_The_Olive_Trees..jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          title: "Los olivos",
+          artist: "Vincent van Gogh",
+          year: "1889",
+          museum: "Museo de Arte Moderno (MoMA), Nueva York",
+          story: "Pintada en Saint-Rémy con trazos rítmicos y ondulantes, convierte el plateado de las hojas y el azul del cielo en un paisaje vibrante y meditativo."
+        },
+        {
+          slug: 'monet-amapolas.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_Poppy_Field_-_adjusted.jpg?width=1080',
+          title: 'Amapolas (Les Coquelicots)',
+          artist: 'Claude Monet',
+          year: '1873',
+          museum: 'Museo de Orsay, París',
+          story: 'Un paseo de verano por las colinas de Argenteuil donde Camille y su hijo Jean avanzan entre amapolas encendidas, brisa suave y pinceladas impresionistas llenas de luz.'
+        },
+        {
+          slug: 'renoir-moulin-galette.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pierre-Auguste_Renoir,_Le_Moulin_de_la_Galette.jpg?width=1080',
+          title: 'Baile en el Moulin de la Galette',
+          artist: 'Pierre-Auguste Renoir',
+          year: '1876',
+          museum: 'Museo de Orsay, París',
+          story: 'Una tarde de domingo en Montmartre bañada en luz filtrada entre los árboles: vestidos luminosos, risas y reflejos rosados y malvas capturados con calidez inconfundible.'
+        },
+        {
+          slug: 'lautrec-moulin-rouge.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Henri_de_Toulouse-Lautrec,_At_the_Moulin_Rouge.jpg?width=1080',
+          title: 'En el Moulin Rouge',
+          artist: 'Henri de Toulouse-Lautrec',
+          year: '1892–1895',
+          museum: 'Instituto de Arte de Chicago',
+          story: 'Una velada nocturna en el célebre cabaret parisino: sombras profundas, luces de gas y acentos carmesí y esmeralda que envuelven la escena en un aura teatral e íntima.'
+        },
+        {
+          slug: 'turner-parlamento.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Turner-The_Burning_of_the_Houses_of_Lords_and_Commons.jpg?width=1080',
+          title: 'El incendio de las Casas del Parlamento',
+          artist: 'J. M. W. Turner',
+          year: '1835',
+          museum: 'Museo de Arte de Filadelfia',
+          story: 'Turner presenció el incendio de Westminster desde la orilla del Támesis y lo transformó en una sinfonía nocturna de oro incandescente, bruma violeta y reflejos en el agua.'
         }
       ];
 
@@ -13853,12 +14380,47 @@
         'vangogh-lirios.jpg',
         'vangogh-noche-estrellada.jpg',
         'hokusai-gran-ola.jpg',
-        'bocklin-isla-muertos.jpg'
+        'bocklin-isla-muertos.jpg',
+        'hopper-nighthawks.jpg',
+        'monet-impresion.jpg',
+        'monet-paseo.jpg',
+        'vangogh-girasoles.jpg',
+        'vangogh-cipreses.jpg',
+        'whistler-nocturno.jpg',
+        'degas-cafe-absenta.jpg',
+        'bruegel-cazadores.jpg',
+        'bosch-jardin.jpg',
+        'constable-carreta.jpg',
+        'vangogh-olivos.jpg',
+        'monet-amapolas.jpg',
+        'renoir-moulin-galette.jpg',
+        'lautrec-moulin-rouge.jpg',
+        'turner-parlamento.jpg'
       ];
-      function getBackdropArtworks() {
-        return BACKDROP_ARTWORK_SLUGS
+      const THEME_ARTWORK_MAP = {
+        'light-birch':     ['vangogh-girasoles.jpg', 'monet-amapolas.jpg', 'constable-carreta.jpg', 'vangogh-terraza-cafe.jpg', 'degas-cafe-absenta.jpg', 'bosch-jardin.jpg'],
+        'light-olive':     ['vangogh-olivos.jpg', 'constable-carreta.jpg', 'monet-nenufares.jpg', 'vangogh-lirios.jpg', 'monet-paseo.jpg'],
+        'light-linen':     ['monet-paseo.jpg', 'renoir-moulin-galette.jpg', 'monet-jardin-giverny.jpg', 'hokusai-gran-ola.jpg', 'vangogh-almendro-flor.jpg', 'bruegel-cazadores.jpg'],
+        'light-rose':      ['monet-amapolas.jpg', 'renoir-moulin-galette.jpg', 'monet-impresion.jpg', 'monet-jardin-giverny.jpg', 'bosch-jardin.jpg', 'vangogh-almendro-flor.jpg'],
+        'light-parchment': ['degas-cafe-absenta.jpg', 'vangogh-girasoles.jpg', 'constable-carreta.jpg', 'bruegel-cazadores.jpg', 'bosch-jardin.jpg'],
+        'dark-espresso':   ['hopper-nighthawks.jpg', 'turner-parlamento.jpg', 'vangogh-cafe-nocturno.jpg', 'vangogh-terraza-cafe.jpg', 'whistler-nocturno.jpg', 'bocklin-isla-muertos.jpg'],
+        'dark-slate':      ['vangogh-noche-estrellada.jpg', 'vangogh-cipreses.jpg', 'whistler-nocturno.jpg', 'hokusai-gran-ola.jpg', 'monet-impresion.jpg'],
+        'dark-forest':     ['bocklin-isla-muertos.jpg', 'vangogh-olivos.jpg', 'vangogh-cipreses.jpg', 'monet-nenufares.jpg', 'hopper-nighthawks.jpg'],
+        'dark-velvet':     ['lautrec-moulin-rouge.jpg', 'turner-parlamento.jpg', 'vangogh-cafe-nocturno.jpg', 'whistler-nocturno.jpg', 'vangogh-lirios.jpg', 'bocklin-isla-muertos.jpg'],
+        'dark-obsidian':   ['whistler-nocturno.jpg', 'turner-parlamento.jpg', 'hopper-nighthawks.jpg', 'vangogh-noche-estrellada.jpg', 'bocklin-isla-muertos.jpg', 'vangogh-terraza-cafe.jpg']
+      };
+
+      function getBackdropArtworks(paletteIdOverride) {
+        const all = BACKDROP_ARTWORK_SLUGS
           .map((slug) => LOGIN_ARTWORKS.find((a) => a.slug === slug))
           .filter(Boolean);
+        if (!paletteIdOverride) return all;
+        const slugs = THEME_ARTWORK_MAP[paletteIdOverride];
+        if (!Array.isArray(slugs) || !slugs.length) return all;
+        const curated = slugs
+          .map((slug) => LOGIN_ARTWORKS.find((a) => a.slug === slug))
+          .filter(Boolean);
+        return curated.length ? curated : all;
       }
 
       const LAST_ARTWORK_STORAGE_KEY = 'in_folio_last_artwork_slug_v1';
@@ -14363,6 +14925,12 @@
         if (typeof renderAvatarStudio === 'function' && $('profile-avatar-dialog') && $('profile-avatar-dialog').open) {
           renderAvatarStudio();
         }
+        if (typeof applyReaderTheme === 'function') {
+          applyReaderTheme();
+        }
+        if (typeof syncArtBackdropForPalette === 'function') {
+          syncArtBackdropForPalette(pal.id);
+        }
       }
 
       function toggleLightDarkWithDefaults() {
@@ -14595,16 +15163,18 @@
         { id: 'mp_cabanel',    label: 'Ángel caído',     slug: 'cabanel-angel-caido.jpg',     pos: '52% 22%' },
         { id: 'mp_mucha',      label: 'La luna',         slug: 'mucha-la-luna.jpg',           pos: '50% 22%' },
         { id: 'mp_leighton',   label: 'Espaldarazo',     slug: 'leighton-el-espaldarazo.jpg', pos: '46% 24%' },
-        { id: 'mp_klimt',      label: 'El beso',         slug: 'klimt-el-beso.jpg',           pos: '52% 20%' }
-      ];
-
-      const MUSEUM_CAMEOS = [
-        { id: 'mc_bust',    label: 'Busto clásico' },
-        { id: 'mc_reader',  label: 'Lectora perfil' },
-        { id: 'mc_gent',    label: 'Caballero' },
-        { id: 'mc_moon',    label: 'Luna y laurel' },
-        { id: 'mc_owl',     label: 'Búho ex-libris' },
-        { id: 'mc_quill',   label: 'Pluma y libro' }
+        { id: 'mp_klimt',      label: 'El beso',         slug: 'klimt-el-beso.jpg',           pos: '52% 20%' },
+        { id: 'mp_dama_armino', label: 'Dama del armiño', slug: 'leonardo-dama-armino.jpg', pos: '50% 22%' },
+        { id: 'mp_circe', label: 'Circe', slug: 'waterhouse-circe.jpg', pos: '50% 24%' },
+        { id: 'mp_hylas', label: 'Hilas', slug: 'waterhouse-hylas.jpg', pos: '48% 36%' },
+        { id: 'mp_pesadilla', label: 'La pesadilla', slug: 'fuseli-pesadilla.jpg', pos: '50% 34%' },
+        { id: 'mp_meninas', label: 'Las meninas', slug: 'velazquez-meninas.jpg', pos: '50% 42%' },
+        { id: 'mp_saturno', label: 'Saturno', slug: 'goya-saturno.jpg', pos: '50% 22%' },
+        { id: 'mp_dante', label: 'Dante y Virgilio', slug: 'bouguereau-dante.jpg', pos: '50% 28%' },
+        { id: 'mp_ninfas', label: 'Ninfas y sátiro', slug: 'bouguereau-ninfas.jpg', pos: '50% 32%' },
+        { id: 'mp_libertad', label: 'La libertad', slug: 'delacroix-libertad.jpg', pos: '50% 24%' },
+        { id: 'mp_ofelia_mil', label: 'Ofelia (Millais)', slug: 'millais-ofelia.jpg', pos: '52% 38%' },
+        { id: 'mp_napoleon', label: 'Napoleón', slug: 'david-napoleon.jpg', pos: '50% 24%' }
       ];
 
       const MUSEUM_FINISHES = [
@@ -14630,9 +15200,12 @@
           if (!raw) return fallback;
           const p = JSON.parse(raw);
           if (p && p.style === 'museum' && p.portraitId) {
+            const validPortrait = MUSEUM_PORTRAITS.some((m) => m.id === p.portraitId)
+              ? p.portraitId
+              : fallback.portraitId;
             return {
               style: 'museum',
-              portraitId: p.portraitId,
+              portraitId: validPortrait,
               finish: p.finish || 'original',
               frame: p.frame || 'gold'
             };
@@ -14641,72 +15214,11 @@
         return fallback;
       }
 
-      function buildCameoSvg(cameoId, frame) {
-        const activePal = APP_PALETTES.find((p) => p.id === getSavedAppPaletteId()) || APP_PALETTES[0];
-        const bg = activePal.bg || '#1C222D';
-        const ink = activePal.ink || '#EDE6D8';
-        const gold = activePal.gold || '#C6A454';
-        const accent = activePal.accent || '#8D5830';
-        let motif = '';
-        if (cameoId === 'mc_bust') {
-          motif =
-            `<ellipse cx="50" cy="40" rx="13" ry="16" fill="${ink}" opacity="0.9"/>` +
-            `<path d="M44 54 L56 54 L58 63 L42 63 Z" fill="${ink}" opacity="0.88"/>` +
-            `<path d="M26 84 C28 67 39 62 50 62 C61 62 72 67 74 84 Z" fill="${ink}" opacity="0.9"/>` +
-            `<path d="M35 30 Q50 18 65 30" fill="none" stroke="${gold}" stroke-width="1.6" opacity="0.8"/>`;
-        } else if (cameoId === 'mc_reader') {
-          motif =
-            `<circle cx="52" cy="36" r="11.5" fill="${ink}" opacity="0.9"/>` +
-            `<path d="M38 40 C38 25 56 22 63 32 C66 36 65 44 61 48 C59 42 54 39 48 41 Z" fill="${gold}" opacity="0.35"/>` +
-            `<path d="M30 84 C32 64 42 57 54 58 C64 59 71 67 72 84 Z" fill="${ink}" opacity="0.9"/>` +
-            `<path d="M25 69 L44 64 L47 78 L28 82 Z" fill="${gold}" opacity="0.72"/>`;
-        } else if (cameoId === 'mc_gent') {
-          motif =
-            `<ellipse cx="50" cy="41" rx="12" ry="14.5" fill="${ink}" opacity="0.9"/>` +
-            `<path d="M34 31 L66 31 M39 31 L41 18 L59 18 L61 31" fill="${ink}" stroke="${gold}" stroke-width="1.2"/>` +
-            `<path d="M26 85 C29 66 39 60 50 60 C61 60 71 66 74 85 Z" fill="${ink}" opacity="0.9"/>` +
-            `<path d="M44 60 L50 71 L56 60" fill="none" stroke="${gold}" stroke-width="1.5"/>`;
-        } else if (cameoId === 'mc_moon') {
-          motif =
-            `<path d="M58 26 A22 22 0 1 0 58 70 A17 17 0 1 1 58 26 Z" fill="${gold}" opacity="0.92"/>` +
-            `<circle cx="66" cy="36" r="2.2" fill="${ink}" opacity="0.85"/>` +
-            `<circle cx="72" cy="49" r="1.5" fill="${ink}" opacity="0.65"/>` +
-            `<path d="M26 73 Q50 84 74 73" fill="none" stroke="${ink}" stroke-width="1.4" opacity="0.65"/>`;
-        } else if (cameoId === 'mc_owl') {
-          motif =
-            `<ellipse cx="50" cy="54" rx="18" ry="22" fill="${ink}" opacity="0.88"/>` +
-            `<path d="M36 36 L41 27 L46 34 M64 36 L59 27 L54 34" fill="${ink}"/>` +
-            `<circle cx="43" cy="45" r="4.5" fill="${bg}" stroke="${gold}" stroke-width="1.4"/>` +
-            `<circle cx="57" cy="45" r="4.5" fill="${bg}" stroke="${gold}" stroke-width="1.4"/>` +
-            `<circle cx="43" cy="45" r="1.8" fill="${gold}"/><circle cx="57" cy="45" r="1.8" fill="${gold}"/>` +
-            `<polygon points="50,48 47,53 53,53" fill="${gold}"/>`;
-        } else {
-          motif =
-            `<path d="M24 68 Q37 62 50 68 Q63 62 76 68 L76 76 Q63 70 50 76 Q37 70 24 76 Z" fill="${ink}" opacity="0.88"/>` +
-            `<path d="M52 64 C55 44 63 31 74 22 C67 34 65 46 58 64 Z" fill="${gold}" opacity="0.9"/>` +
-            `<line x1="50" y1="68" x2="72" y2="24" stroke="${ink}" stroke-width="1.4"/>`;
-        }
-        const ring = frame === 'none' ? '' : `<circle cx="50" cy="50" r="45" fill="none" stroke="${frame === 'gold' ? gold : ink}" stroke-width="1.6" opacity="0.65"/>`;
-        return (
-          `<div class="museum-avatar frame-${frame || 'gold'}">` +
-            `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:100%;display:block;">` +
-              `<rect width="100" height="100" fill="${bg}"/>` +
-              `<circle cx="50" cy="50" r="42" fill="${accent}" opacity="0.14"/>` +
-              ring +
-              motif +
-            `</svg>` +
-          `</div>`
-        );
-      }
-
       function buildInkAvatarSvg(cfg) {
         const c = cfg || getSavedAvatarConfig();
         const pid = c.portraitId || 'mp_vermeer';
         const frame = c.frame || 'gold';
         const finish = c.finish || 'original';
-        if (pid.indexOf('mc_') === 0) {
-          return buildCameoSvg(pid, frame);
-        }
         const mp = MUSEUM_PORTRAITS.find((m) => m.id === pid) || MUSEUM_PORTRAITS[0];
         const artObj = (Array.isArray(LOGIN_ARTWORKS) ? LOGIN_ARTWORKS.find((a) => a.slug === mp.slug) : null) || {};
         const localSrc = './artworks/' + mp.slug;
@@ -14766,18 +15278,6 @@
             );
           }).join('');
         }
-        if ($('museum-cameos-grid')) {
-          $('museum-cameos-grid').innerHTML = MUSEUM_CAMEOS.map((mc) => {
-            const active = draftAvatarCfg.portraitId === mc.id ? ' is-selected' : '';
-            const preview = buildInkAvatarSvg(Object.assign({}, draftAvatarCfg, { portraitId: mc.id }));
-            return (
-              '<button type="button" class="museum-portrait-btn' + active + '" data-mp-id="' + mc.id + '">' +
-                '<span class="museum-portrait-thumb">' + preview + '</span>' +
-                '<span class="museum-portrait-label">' + escapeHtml(mc.label) + '</span>' +
-              '</button>'
-            );
-          }).join('');
-        }
         if ($('museum-finish-pills')) {
           $('museum-finish-pills').innerHTML = MUSEUM_FINISHES.map((f) =>
             '<button type="button" class="avatar-trait-pill' + ((draftAvatarCfg.finish || 'original') === f.id ? ' is-selected' : '') + '" data-mp-finish="' + f.id + '">' + escapeHtml(f.label) + '</button>'
@@ -14815,7 +15315,7 @@
 
       if ($('btn-avatar-randomize')) {
         $('btn-avatar-randomize').addEventListener('click', () => {
-          const pool = MUSEUM_PORTRAITS.concat(MUSEUM_CAMEOS);
+          const pool = MUSEUM_PORTRAITS;
           const pick = pool[Math.floor(Math.random() * pool.length)];
           draftAvatarCfg.portraitId = pick.id;
           draftAvatarCfg.finish = MUSEUM_FINISHES[Math.floor(Math.random() * MUSEUM_FINISHES.length)].id;
@@ -15077,24 +15577,43 @@
       const ART_BG_ENABLED_KEY = 'in_folio_art_bg_v1';
       const ART_BG_SLUG_KEY = 'in_folio_art_bg_slug_v1';
       const ART_BG_ROTATE_KEY = 'in_folio_art_bg_rotate_v1';
+      const ART_BG_MATCH_THEME_KEY = 'in_folio_art_bg_match_theme_v1';
       let artBgRotateTimer = null;
+      let artBgGalleryFilter = 'theme'; // 'theme' | 'all'
 
       function getSavedArtBgRotate() {
         try { return localStorage.getItem(ART_BG_ROTATE_KEY) === 'on'; } catch (_) { return false; }
       }
 
+      function getSavedArtBgMatchTheme() {
+        try {
+          const v = localStorage.getItem(ART_BG_MATCH_THEME_KEY);
+          return v === null ? true : (v === 'on');
+        } catch (_) { return true; }
+      }
+
+      function getActiveBackdropPool() {
+        return getSavedArtBgMatchTheme()
+          ? getBackdropArtworks(getSavedAppPaletteId())
+          : getBackdropArtworks();
+      }
+
       function syncArtBgRotationTimer(isOn) {
         if (artBgRotateTimer) { clearInterval(artBgRotateTimer); artBgRotateTimer = null; }
         const rotOn = Boolean(isOn && getSavedArtBgRotate());
+        if ($('art-bg-match-row')) $('art-bg-match-row').classList.toggle('hidden', !isOn);
+        if ($('toggle-art-bg-match')) $('toggle-art-bg-match').checked = getSavedArtBgMatchTheme();
         if ($('art-bg-rotate-row')) $('art-bg-rotate-row').classList.toggle('hidden', !isOn);
         if ($('toggle-art-bg-rotate')) $('toggle-art-bg-rotate').checked = getSavedArtBgRotate();
-        const bgPool = getBackdropArtworks();
+        const bgPool = getActiveBackdropPool();
         if (rotOn && bgPool.length > 1) {
           artBgRotateTimer = setInterval(() => {
             if (document.hidden || !getSavedArtBgEnabled() || !getSavedArtBgRotate()) return;
+            const livePool = getActiveBackdropPool();
+            if (livePool.length < 2) return;
             const cur = getSavedArtBgArtwork();
-            const idx = cur ? bgPool.findIndex((a) => a.slug === cur.slug) : -1;
-            const next = bgPool[(idx + 1) % bgPool.length];
+            const idx = cur ? livePool.findIndex((a) => a.slug === cur.slug) : -1;
+            const next = livePool[(idx + 1) % livePool.length];
             applyAppArtBackdrop(true, next);
           }, 240000);
         }
@@ -15105,16 +15624,36 @@
       }
 
       function getSavedArtBgArtwork() {
-        const bgPool = getBackdropArtworks();
-        if (!bgPool.length) return null;
+        const allPool = getBackdropArtworks();
+        const activePool = getActiveBackdropPool();
+        if (!allPool.length) return null;
         try {
           const slug = localStorage.getItem(ART_BG_SLUG_KEY);
           if (slug) {
-            const found = bgPool.find((a) => a.slug === slug);
-            if (found) return found;
+            if (getSavedArtBgMatchTheme()) {
+              const curatedHit = activePool.find((a) => a.slug === slug);
+              if (curatedHit) return curatedHit;
+            } else {
+              const found = allPool.find((a) => a.slug === slug);
+              if (found) return found;
+            }
           }
         } catch (_) {}
-        return bgPool[0];
+        return activePool[0] || allPool[0];
+      }
+
+      function syncArtBackdropForPalette(paletteId) {
+        const isOn = getSavedArtBgEnabled();
+        const curated = getBackdropArtworks(paletteId);
+        let cur = getSavedArtBgArtwork();
+        if (isOn && getSavedArtBgMatchTheme() && curated.length) {
+          const savedSlug = (() => { try { return localStorage.getItem(ART_BG_SLUG_KEY) || ''; } catch (_) { return ''; } })();
+          const inCurated = curated.find((a) => a.slug === savedSlug);
+          cur = inCurated || curated[0];
+          applyAppArtBackdrop(true, cur);
+          return;
+        }
+        renderArtBgGallery(isOn, cur);
       }
 
       function applyAppArtBackdrop(enabled, artworkObj) {
@@ -15159,7 +15698,7 @@
       if ($('toggle-art-bg')) {
         $('toggle-art-bg').addEventListener('change', (ev) => {
           const on = Boolean(ev.target.checked);
-          const bgPool = getBackdropArtworks();
+          const bgPool = getActiveBackdropPool();
           let art = getSavedArtBgArtwork();
           if (on && !localStorage.getItem(ART_BG_SLUG_KEY) && bgPool.length) {
             art = bgPool[Math.floor(Math.random() * bgPool.length)];
@@ -15168,9 +15707,26 @@
         });
       }
 
+      if ($('toggle-art-bg-match')) {
+        $('toggle-art-bg-match').addEventListener('change', (ev) => {
+          const matchOn = Boolean(ev.target.checked);
+          try { localStorage.setItem(ART_BG_MATCH_THEME_KEY, matchOn ? 'on' : 'off'); } catch (_) {}
+          artBgGalleryFilter = matchOn ? 'theme' : 'all';
+          if (getSavedArtBgEnabled()) {
+            const pool = getActiveBackdropPool();
+            const cur = getSavedArtBgArtwork();
+            const nextArt = (cur && pool.some((a) => a.slug === cur.slug)) ? cur : pool[0];
+            applyAppArtBackdrop(true, nextArt);
+          } else {
+            renderArtBgGallery(false, getSavedArtBgArtwork());
+          }
+          showToast(matchOn ? 'Obras sincronizadas con el tema activo.' : 'Mostrando las 24 obras del catálogo.');
+        });
+      }
+
       if ($('btn-cycle-art-bg')) {
         $('btn-cycle-art-bg').addEventListener('click', () => {
-          const bgPool = getBackdropArtworks();
+          const bgPool = getActiveBackdropPool();
           if (!bgPool.length) return;
           const cur = getSavedArtBgArtwork();
           const idx = cur ? bgPool.findIndex((a) => a.slug === cur.slug) : -1;
@@ -15181,52 +15737,68 @@
 
       function renderArtBgGallery(isOn, activeArt) {
         const slot = $('art-bg-gallery-slot');
-        const bgPool = getBackdropArtworks();
-        if (!slot || !bgPool.length) return;
-        let wrap = slot.querySelector('.art-bg-gallery-wrap');
-        if (!wrap) {
-          wrap = document.createElement('div');
-          wrap.className = 'art-bg-gallery-wrap';
-          const hint = document.createElement('p');
-          hint.className = 'art-bg-gallery-hint';
-          hint.textContent = 'Paisajes, flores y cafés (9 obras) · difuminado en Libros y nítido en Repisas:';
-          const grid = document.createElement('div');
-          grid.className = 'art-bg-gallery-grid';
-          bgPool.forEach((item) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'art-bg-thumb';
-            btn.dataset.slug = item.slug;
-            btn.title = item.title + ' — ' + item.artist;
-            const thumb = document.createElement('img');
-            thumb.className = 'art-bg-thumb-img';
-            thumb.loading = 'lazy';
-            thumb.alt = item.title;
-            thumb.src = './artworks/' + item.slug;
-            thumb.onerror = function() {
-              if (this.dataset.fbTried) return;
-              this.dataset.fbTried = '1';
-              this.src = item.fallbackUrl;
-            };
-            const cap = document.createElement('span');
-            cap.className = 'art-bg-thumb-cap';
-            cap.textContent = item.title;
-            btn.appendChild(thumb);
-            btn.appendChild(cap);
-            btn.addEventListener('click', () => {
-              applyAppArtBackdrop(true, item);
-            });
-            grid.appendChild(btn);
-          });
-          wrap.appendChild(hint);
-          wrap.appendChild(grid);
-          slot.appendChild(wrap);
-        }
-        wrap.classList.toggle('hidden', !isOn);
+        const allPool = getBackdropArtworks();
+        if (!slot || !allPool.length) return;
+        const palId = getSavedAppPaletteId();
+        const activePal = APP_PALETTES.find((p) => p.id === palId) || APP_PALETTES[0];
+        const curatedPool = getBackdropArtworks(palId);
+        const visiblePool = artBgGalleryFilter === 'theme' ? curatedPool : allPool;
         const curSlug = activeArt ? activeArt.slug : '';
-        wrap.querySelectorAll('.art-bg-thumb').forEach((btn) => {
-          btn.classList.toggle('is-active', Boolean(isOn && btn.dataset.slug === curSlug));
+
+        slot.innerHTML = '';
+        const wrap = document.createElement('div');
+        wrap.className = 'art-bg-gallery-wrap' + (isOn ? '' : ' hidden');
+
+        const bar = document.createElement('div');
+        bar.className = 'art-bg-filter-bar';
+        bar.innerHTML =
+          '<span class="art-bg-theme-badge">' +
+            '<span class="art-bg-theme-dot" style="background:' + activePal.accent + ';"></span>' +
+            '<span>' + escapeHtml(activePal.name) + ' · ' + curatedPool.length + ' afines</span>' +
+          '</span>' +
+          '<div class="art-bg-filter-pills">' +
+            '<button type="button" class="art-bg-filter-pill' + (artBgGalleryFilter === 'theme' ? ' is-active' : '') + '" data-art-filter="theme">Del tema (' + curatedPool.length + ')</button>' +
+            '<button type="button" class="art-bg-filter-pill' + (artBgGalleryFilter === 'all' ? ' is-active' : '') + '" data-art-filter="all">Todas (' + allPool.length + ')</button>' +
+          '</div>';
+        bar.querySelectorAll('[data-art-filter]').forEach((b) => {
+          b.addEventListener('click', () => {
+            artBgGalleryFilter = b.dataset.artFilter;
+            renderArtBgGallery(getSavedArtBgEnabled(), getSavedArtBgArtwork());
+          });
         });
+
+        const grid = document.createElement('div');
+        grid.className = 'art-bg-gallery-grid';
+        visiblePool.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'art-bg-thumb' + (isOn && item.slug === curSlug ? ' is-active' : '');
+          btn.dataset.slug = item.slug;
+          btn.title = item.title + ' — ' + item.artist;
+          const thumb = document.createElement('img');
+          thumb.className = 'art-bg-thumb-img';
+          thumb.loading = 'lazy';
+          thumb.alt = item.title;
+          thumb.src = './artworks/' + item.slug;
+          thumb.onerror = function() {
+            if (this.dataset.fbTried) return;
+            this.dataset.fbTried = '1';
+            this.src = item.fallbackUrl;
+          };
+          const cap = document.createElement('span');
+          cap.className = 'art-bg-thumb-cap';
+          cap.textContent = item.title;
+          btn.appendChild(thumb);
+          btn.appendChild(cap);
+          btn.addEventListener('click', () => {
+            applyAppArtBackdrop(true, item);
+          });
+          grid.appendChild(btn);
+        });
+
+        wrap.appendChild(bar);
+        wrap.appendChild(grid);
+        slot.appendChild(wrap);
       }
 
       document.documentElement.setAttribute('data-main-nav', state.mainNav || 'books');
@@ -15241,7 +15813,7 @@
       }
 
       const initArtOn = getSavedArtBgEnabled();
-      const initBgPool = getBackdropArtworks();
+      const initBgPool = getActiveBackdropPool();
       let initArtObj = getSavedArtBgArtwork();
       if (initArtOn && getSavedArtBgRotate() && initBgPool.length > 1) {
         const curIdx = initArtObj ? initBgPool.findIndex((a) => a.slug === initArtObj.slug) : -1;
