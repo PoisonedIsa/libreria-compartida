@@ -5310,7 +5310,11 @@
        ====================================================================== */
     .app-art-backdrop {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100lvh;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
@@ -5327,18 +5331,18 @@
       object-fit: cover;
       object-position: center 22%;
       opacity: 0;
-      transition: opacity 0.45s ease, filter 0.35s ease, transform 0.45s ease;
-      transform: scale(1.03);
+      transition: opacity 0.45s ease;
+      transform: scale(1.04);
     }
 
     html[data-art-bg="on"][data-main-nav="books"] .app-art-backdrop img {
-      filter: blur(11px) saturate(1.06);
-      transform: scale(1.08);
+      filter: blur(9px) saturate(1.05);
+      transform: scale(1.04);
     }
 
     html[data-art-bg="on"][data-main-nav="shelves"] .app-art-backdrop img {
       filter: none;
-      transform: scale(1.01);
+      transform: scale(1.04);
     }
 
     html[data-art-bg="on"][data-main-nav="shelves"] .app-art-veil {
@@ -5460,17 +5464,201 @@
     }
 
     html[data-art-bg="on"] .topbar {
-      background: color-mix(in srgb, var(--surface-paper) 76%, transparent) !important;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface-paper) 88%, transparent) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    html[data-art-bg="on"] .mobile-bottom-nav {
+      background: color-mix(in srgb, var(--surface-paper) 92%, transparent) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
 
     html[data-art-bg="on"] .continue-ribbon {
-      background: color-mix(in srgb, var(--surface-card) 58%, transparent) !important;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface-card) 82%, transparent) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       border-color: color-mix(in srgb, var(--ink-primary) 16%, transparent) !important;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Fase 6E/6F: Ajuste badge DEFAULT en tarjetas de temas + Ficha libro compacta + Retratos de museo */
+    .theme-swatch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.3rem;
+      min-width: 0;
+    }
+    .theme-swatch-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.24rem;
+      flex-shrink: 1;
+      min-width: 0;
+    }
+    .theme-swatch-dot {
+      width: 11px !important;
+      height: 11px !important;
+      flex-shrink: 0;
+    }
+    .theme-default-pill {
+      padding: 0.06rem 0.32rem !important;
+      font-size: 0.52rem !important;
+      letter-spacing: 0.04em !important;
+      flex-shrink: 0;
+      margin-left: auto;
+      max-width: 100%;
+    }
+
+    /* Ficha de libro más arriba y botones mejor integrados */
+    #book-detail-dialog .dialog-body {
+      padding-top: 0.75rem !important;
+    }
+    #book-detail-dialog .book-detail-grid {
+      display: grid !important;
+      grid-template-columns: 92px 1fr !important;
+      gap: 0.9rem !important;
+      align-items: start !important;
+      margin-bottom: 0.85rem !important;
+    }
+    #book-detail-dialog .detail-cover-box {
+      width: 92px !important;
+      margin: 0 !important;
+    }
+    #book-detail-dialog .dialog-foot {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.55rem !important;
+      padding: 0.7rem 1rem 0.85rem !important;
+      background: var(--surface-paper) !important;
+    }
+    .detail-foot-secondary {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem !important;
+      width: 100%;
+      padding: 0.22rem;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--ink-primary) 4%, transparent);
+      border: 1px solid var(--border-subtle);
+    }
+    .detail-foot-secondary .btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0.38rem 0.3rem !important;
+      font-size: 0.72rem !important;
+      border: none !important;
+      background: transparent !important;
+      border-radius: 7px;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .detail-foot-secondary .btn:hover {
+      background: color-mix(in srgb, var(--ink-primary) 8%, transparent) !important;
+    }
+    .detail-foot-primary {
+      display: grid !important;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 0.5rem !important;
+      width: 100%;
+    }
+    .detail-foot-primary .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Retratos sobrios de museo (avatares) */
+    .museum-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-elevated);
+      box-sizing: border-box;
+    }
+    .museum-avatar.frame-gold {
+      border: 1.8px solid color-mix(in srgb, var(--accent-gold, #C6A454) 78%, transparent);
+    }
+    .museum-avatar.frame-ink {
+      border: 1.5px solid color-mix(in srgb, var(--ink-primary) 42%, transparent);
+    }
+    .museum-avatar.frame-none {
+      border: none;
+    }
+    .museum-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .museum-avatar.finish-sepia img {
+      filter: sepia(0.58) contrast(1.06) brightness(0.96);
+    }
+    .museum-avatar.finish-etching img {
+      filter: grayscale(1) contrast(1.22) brightness(0.96);
+    }
+    .museum-avatar.finish-nocturne img {
+      filter: saturate(0.75) contrast(1.12) brightness(0.88);
+    }
+    .museum-portrait-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.48rem;
+      margin-bottom: 0.85rem;
+    }
+    .museum-portrait-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.35rem 0.25rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-card);
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .museum-portrait-btn.is-selected {
+      border-color: var(--accent-main);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-main) 26%, transparent);
+    }
+    .museum-portrait-thumb {
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+    .museum-portrait-label {
+      font-size: 0.64rem;
+      color: var(--ink-secondary);
+      text-align: center;
+      line-height: 1.15;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .art-bg-rotate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.55rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: color-mix(in srgb, var(--ink-primary) 3%, transparent);
+    }
+    .art-bg-rotate-row.hidden {
+      display: none !important;
     }
 
     .art-bg-toggle-card {
@@ -6519,7 +6707,7 @@
       </div>
       <div class="dialog-body">
         <form id="book-search-form" class="book-search-form">
-          <input id="book-search-input" type="search" class="input" placeholder="Escribe una palabra o frase..." style="flex:1;" required />
+          <input id="reader-search-input" type="search" class="input" placeholder="Escribe una palabra o frase..." style="flex:1;" required />
           <button id="btn-run-book-search" type="submit" class="btn btn-primary btn-sm">Buscar</button>
         </form>
         <div id="book-search-results" class="book-search-results">
@@ -6855,12 +7043,12 @@
   <dialog id="profile-avatar-dialog" class="editorial-dialog">
     <div class="dialog-shell">
       <div class="dialog-head">
-        <h2>Tu perfil, avatar y temas</h2>
+        <h2>Tu perfil y retrato</h2>
         <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="profile-avatar-dialog">Cerrar</button>
       </div>
       <div class="dialog-body">
         <div class="avatar-studio-preview-row">
-          <div id="avatar-studio-stage" class="avatar-studio-stage" aria-label="Vista previa de tu avatar"></div>
+          <div id="avatar-studio-stage" class="avatar-studio-stage" aria-label="Vista previa de tu retrato"></div>
           <div style="min-width:0;flex:1;">
             <h3 id="profile-reader-name" style="font-family:var(--font-display);font-size:1.45rem;margin:0 0 0.15rem;">Lector</h3>
             <p id="profile-library-sub" style="margin:0 0 0.55rem;font-size:0.82rem;color:var(--ink-secondary);">Biblioteca activa</p>
@@ -6871,59 +7059,29 @@
           </div>
         </div>
 
-        <div id="avatar-studio-tabs" class="avatar-studio-tabs" role="tablist">
-          <button type="button" class="avatar-tab-btn is-active" data-av-tab="hair">Cabello</button>
-          <button type="button" class="avatar-tab-btn" data-av-tab="eyes">Rostro</button>
-          <button type="button" class="avatar-tab-btn" data-av-tab="outfit">Prenda</button>
-          <button type="button" class="avatar-tab-btn" data-av-tab="acc">Accesorios</button>
-          <button type="button" class="avatar-tab-btn" data-av-tab="bg">Fondo</button>
+        <div class="field" style="margin-bottom:0.7rem;">
+          <label>Retratos clásicos de museo</label>
+          <div id="museum-portraits-grid" class="museum-portrait-grid"></div>
         </div>
 
-        <div id="av-panel-hair" data-av-panel="hair">
-          <div id="illus-hair-grid" class="illus-grid-4"></div>
-          <div class="field" style="margin-bottom:0.65rem;">
-            <label>Color de cabello</label>
-            <div id="illus-hair-color-pills" class="illus-color-row"></div>
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label>Color de iris y mechas</label>
-            <div id="illus-accent-pills" class="illus-color-row"></div>
-          </div>
+        <div class="field" style="margin-bottom:0.7rem;">
+          <label>Camafeos y grabados en tinta</label>
+          <div id="museum-cameos-grid" class="museum-portrait-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"></div>
         </div>
 
-        <div id="av-panel-eyes" data-av-panel="eyes" class="hidden">
-          <div id="illus-eyes-grid" class="illus-grid-4"></div>
-          <div class="field" style="margin-bottom:0.65rem;">
-            <label>Expresión y barba</label>
-            <div id="illus-mouth-pills" class="illus-color-row"></div>
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label>Tono de piel y detalles</label>
-            <div id="illus-skin-pills" class="illus-color-row"></div>
-          </div>
+        <div class="field" style="margin-bottom:0.65rem;">
+          <label>Acabado del retrato</label>
+          <div id="museum-finish-pills" class="illus-color-row"></div>
         </div>
 
-        <div id="av-panel-outfit" data-av-panel="outfit" class="hidden">
-          <div id="illus-outfit-grid" class="illus-grid-4" style="margin-bottom:0;"></div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Marco de medallón</label>
+          <div id="museum-frame-pills" class="illus-color-row"></div>
         </div>
-
-        <div id="av-panel-acc" data-av-panel="acc" class="hidden">
-          <div id="illus-acc-grid" class="illus-grid-4" style="margin-bottom:0;"></div>
-        </div>
-
-        <div id="av-panel-bg" data-av-panel="bg" class="hidden">
-          <p style="margin:0 0 0.55rem;font-size:0.78rem;color:var(--ink-muted);">
-            <strong>Según el tema</strong> adapta automáticamente los colores del fondo al tema claro u oscuro que tengas activo.
-          </p>
-          <div id="illus-bg-grid" class="illus-grid-4" style="margin-bottom:0;"></div>
-        </div>
-
-
-
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-top:0.95rem;padding-top:0.75rem;border-top:1px solid var(--border-hairline);">
-          <span class="profile-version-note">In-Folio · Web <span id="app-version-badge">v3.8.0</span></span>
-          <button id="btn-save-avatar" type="button" class="btn btn-primary btn-sm">Guardar cambios</button>
-        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="profile-avatar-dialog">Cancelar</button>
+        <button id="btn-save-avatar-studio" type="button" class="btn btn-primary btn-sm">Guardar retrato</button>
       </div>
     </div>
   </dialog>
@@ -6951,6 +7109,16 @@
                 <span class="editorial-switch-slider"></span>
               </label>
             </div>
+          </div>
+          <div id="art-bg-rotate-row" class="art-bg-rotate-row hidden">
+            <div style="min-width:0;">
+              <div style="font-size:0.8rem;font-weight:600;color:var(--ink-primary);">Rotar obras automáticamente</div>
+              <div style="font-size:0.71rem;color:var(--ink-muted);">Cambia a otra obra del catálogo al abrir o cada pocos minutos</div>
+            </div>
+            <label class="editorial-switch" aria-label="Rotar obras automáticamente">
+              <input id="toggle-art-bg-rotate" type="checkbox" />
+              <span class="editorial-switch-slider"></span>
+            </label>
           </div>
           <div id="art-bg-gallery-slot"></div>
           <p style="margin:0.85rem 0 0.65rem;font-size:0.82rem;color:var(--ink-secondary);">Elige tu tema favorito para <strong>modo claro</strong> y otro para <strong>modo oscuro</strong>. Quedan guardados en este navegador:</p>
@@ -7135,16 +7303,16 @@
 
       // Base fija de 10 colores editoriales (9 categorías + c10 "Otros")
       const DEFAULT_TAGS = [
-        { id: 'c1',  label: 'Me recuerda a ti',      color: '#D47C6E', bg: '#F5E3DE', border: '#C88A7D' },
-        { id: 'c2',  label: 'Cita favorita',         color: '#C6A454', bg: '#F4ECD4', border: '#C2A86B' },
-        { id: 'c3',  label: 'Teoría / Pista',        color: '#6B9479', bg: '#E3EBE5', border: '#86A18E' },
-        { id: 'c4',  label: 'Actitud / Personaje',   color: '#6B8CA8', bg: '#E1EAF1', border: '#8BA6BC' },
-        { id: 'c5',  label: 'Precaución / Alerta',   color: '#B0545A', bg: '#F3DFE1', border: '#BD7075' },
-        { id: 'c6',  label: 'Emoción / Sentimiento', color: '#9A7EA6', bg: '#ECE4F0', border: '#AE96B8' },
-        { id: 'c7',  label: 'Detalle clave / Mundo', color: '#C2835B', bg: '#F3E7DC', border: '#C79675' },
-        { id: 'c8',  label: 'Pregunta / Duda',       color: '#5B9294', bg: '#DFECEC', border: '#7AA9AB' },
-        { id: 'c9',  label: 'Humor / Momento épico', color: '#8E9B56', bg: '#EBEEE0', border: '#A1AC72' },
-        { id: 'c10', label: 'Otros',                 color: '#8C847B', bg: '#EAE6E1', border: '#A8A097' }
+        { id: 'c1',  label: 'Recuerdo',  color: '#D47C6E', bg: '#F5E3DE', border: '#C88A7D' },
+        { id: 'c2',  label: 'Cita',      color: '#C6A454', bg: '#F4ECD4', border: '#C2A86B' },
+        { id: 'c3',  label: 'Teoría',    color: '#6B9479', bg: '#E3EBE5', border: '#86A18E' },
+        { id: 'c4',  label: 'Personaje', color: '#6B8CA8', bg: '#E1EAF1', border: '#8BA6BC' },
+        { id: 'c5',  label: 'Alerta',    color: '#B0545A', bg: '#F3DFE1', border: '#BD7075' },
+        { id: 'c6',  label: 'Emoción',   color: '#9A7EA6', bg: '#ECE4F0', border: '#AE96B8' },
+        { id: 'c7',  label: 'Mundo',     color: '#C2835B', bg: '#F3E7DC', border: '#C79675' },
+        { id: 'c8',  label: 'Duda',      color: '#5B9294', bg: '#DFECEC', border: '#7AA9AB' },
+        { id: 'c9',  label: 'Humor',     color: '#8E9B56', bg: '#EBEEE0', border: '#A1AC72' },
+        { id: 'c10', label: 'Otros',     color: '#8C847B', bg: '#EAE6E1', border: '#A8A097' }
       ];
 
       const MAX_IMAGE_DATA_CHARS = 45000;
@@ -8429,8 +8597,14 @@
           const res = await apiGet({ action: 'get_activity_hub', pin: state.pin, library_id: state.activeLibraryId });
           if (res && res.ok) {
             state.activityHub = res;
+            state.activityHubError = '';
             writeLocalCache(cacheKey, res);
-          } else if (!state.activityHub) {
+          } else {
+            state.activityHubError = (res && res.error) ? String(res.error) : 'No se pudo cargar actividad desde Apps Script.';
+            if (state.activityHubError.indexOf('no reconocida') !== -1 || state.activityHubError.indexOf('BAD_ACTION') !== -1) {
+              showToast('Actualiza y publica la nueva versión de Code.gs en Apps Script para activar rachas y citas.');
+            }
+            if (!state.activityHub) {
             state.activityHub = {
               ok: true,
               days: { u1: [], u2: [], shared: [] },
@@ -8438,8 +8612,10 @@
               summary: { books_finished_u1: 0, books_finished_u2: 0, books_finished_both: 0, total_notes: 0, total_replies: 0, total_days_u1: 0, total_days_u2: 0, total_days_shared: 0 },
               quotes: []
             };
+            }
           }
-        } catch (_) {
+        } catch (err) {
+          state.activityHubError = (err && err.message) ? err.message : 'Error de conexión al cargar rachas.';
           if (!state.activityHub) {
             state.activityHub = {
               ok: true,
@@ -9298,7 +9474,7 @@
 
         const isOffline = state.offlineBookIds.has(book.book_id);
         let footHtml = '<div class="detail-foot-secondary">';
-        footHtml += '<button id="btn-toggle-offline" type="button" class="btn btn-ghost btn-sm">' + (isOffline ? 'Quitar copia offline' : 'Guardar offline') + '</button>';
+        footHtml += '<button id="btn-toggle-offline" type="button" class="btn btn-ghost btn-sm">' + (isOffline ? 'Quitar offline' : 'Offline') + '</button>';
         footHtml += '<button id="btn-open-book-colors-detail" type="button" class="btn btn-ghost btn-sm">Colores</button>';
         if (state.isAdmin) {
           footHtml += '<button id="btn-open-edit-book" type="button" class="btn btn-ghost btn-sm">Editar</button>';
@@ -10637,6 +10813,9 @@
       }
 
       function openNotebookDrawer() {
+        state.notebookTagFilter = 'all';
+        state.notebookAuthorFilter = 'all';
+        state.notebookPhotoOnly = false;
         renderNotebookTagFilters();
         renderNotebookList();
         $('notebook-drawer').classList.remove('hidden');
@@ -12305,14 +12484,14 @@
         $('btn-open-book-search').addEventListener('click', () => {
           if ($('typography-popover')) $('typography-popover').classList.add('hidden');
           $('book-search-dialog').showModal();
-          setTimeout(() => { if ($('book-search-input')) $('book-search-input').focus(); }, 60);
+          setTimeout(() => { if ($('reader-search-input')) $('reader-search-input').focus(); }, 60);
         });
       }
 
       if ($('book-search-form')) {
         $('book-search-form').addEventListener('submit', async (ev) => {
           ev.preventDefault();
-          const q = ($('book-search-input').value || '').trim();
+          const q = ($('reader-search-input').value || '').trim();
           const resBox = $('book-search-results');
           if (!q || !state.epubBook || !state.epubBook.spine) return;
           const normStr = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -12951,7 +13130,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.8.0';
+      const APP_VERSION = 'v3.9.0';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
@@ -13951,612 +14130,141 @@
         { id: 'cinnamon', label: 'Canela', base: '#A77656', shade: '#8A5C3F', blush: '#B85D66' }
       ];
 
+      const MUSEUM_PORTRAITS = [
+        { id: 'mp_vermeer',    label: 'La perla',      slug: 'vermeer-joven-perla.jpg',     pos: '50% 24%' },
+        { id: 'mp_fragonard',  label: 'La lectora',    slug: 'fragonard-la-lectora.jpg',    pos: '52% 24%' },
+        { id: 'mp_friedrich',  label: 'Caminante',     slug: 'friedrich-caminante-nubes.jpg', pos: '50% 22%' },
+        { id: 'mp_caravaggio', label: 'Narciso',       slug: 'caravaggio-narciso.jpg',      pos: '50% 25%' },
+        { id: 'mp_sargent',    label: 'Madame X',      slug: 'sargent-madame-x.jpg',        pos: '50% 18%' },
+        { id: 'mp_ofelia',     label: 'Ofelia',        slug: 'waterhouse-ofelia.jpg',       pos: '52% 28%' },
+        { id: 'mp_rosa',       label: 'La rosa',       slug: 'waterhouse-alma-rosa.jpg',    pos: '48% 24%' },
+        { id: 'mp_cabanel',    label: 'Ángel caído',   slug: 'cabanel-angel-caido.jpg',     pos: '52% 22%' },
+        { id: 'mp_mucha',      label: 'La luna',       slug: 'mucha-la-luna.jpg',           pos: '50% 22%' },
+        { id: 'mp_leighton',   label: 'Espaldarazo',   slug: 'leighton-el-espaldarazo.jpg', pos: '46% 24%' },
+        { id: 'mp_klimt',      label: 'El beso',       slug: 'klimt-el-beso.jpg',           pos: '52% 20%' },
+        { id: 'mp_vangogh',    label: 'Estrellada',    slug: 'vangogh-noche-estrellada.jpg', pos: '55% 40%' }
+      ];
+
+      const MUSEUM_CAMEOS = [
+        { id: 'mc_bust',    label: 'Busto clásico' },
+        { id: 'mc_reader',  label: 'Lectora perfil' },
+        { id: 'mc_gent',    label: 'Caballero' },
+        { id: 'mc_moon',    label: 'Luna y laurel' },
+        { id: 'mc_owl',     label: 'Búho ex-libris' },
+        { id: 'mc_quill',   label: 'Pluma y libro' }
+      ];
+
+      const MUSEUM_FINISHES = [
+        { id: 'original', label: 'Original' },
+        { id: 'sepia',    label: 'Sepia archivo' },
+        { id: 'etching',  label: 'Grabado tinta' },
+        { id: 'nocturne', label: 'Nocturno' }
+      ];
+
+      const MUSEUM_FRAMES = [
+        { id: 'gold', label: 'Dorado' },
+        { id: 'ink',  label: 'Tinta fina' },
+        { id: 'none', label: 'Sin marco' }
+      ];
+
       function getSavedAvatarConfig(roleOverride) {
         const role = roleOverride || state.role || 'u1';
         const fallback = role === 'u2'
-          ? { style: 'illustrated', illusHair: 'wavy_bangs', illusHairColor: 'jet', illusEyes: 'intense', illusMouth: 'soft', illusOutfit: 'turtleneck', illusAcc: 'none', illusBg: 'theme', illusAccent: 'neon_pink', illusSkin: 'porcelain', illusBlush: true, illusFreckles: false }
-          : { style: 'illustrated', illusHair: 'short_messy', illusHairColor: 'jet', illusEyes: 'calm_masc', illusMouth: 'soft', illusOutfit: 'jacket_tee', illusAcc: 'round_glasses', illusBg: 'theme', illusAccent: 'indigo', illusSkin: 'ivory', illusBlush: false, illusFreckles: false };
+          ? { style: 'museum', portraitId: 'mp_vermeer', finish: 'original', frame: 'gold' }
+          : { style: 'museum', portraitId: 'mp_friedrich', finish: 'original', frame: 'gold' };
         try {
           const raw = localStorage.getItem(getAvatarStorageKey(role));
           if (!raw) return fallback;
           const p = JSON.parse(raw);
-          return {
-            style: 'illustrated',
-            illusHair: p.illusHair || fallback.illusHair,
-            illusHairColor: p.illusHairColor || fallback.illusHairColor,
-            illusEyes: p.illusEyes || fallback.illusEyes,
-            illusMouth: p.illusMouth || fallback.illusMouth,
-            illusOutfit: p.illusOutfit || fallback.illusOutfit,
-            illusAcc: p.illusAcc || fallback.illusAcc,
-            illusBg: p.illusBg || fallback.illusBg,
-            illusAccent: p.illusAccent || fallback.illusAccent,
-            illusSkin: p.illusSkin || fallback.illusSkin,
-            illusBlush: typeof p.illusBlush === 'boolean' ? p.illusBlush : fallback.illusBlush,
-            illusFreckles: Boolean(p.illusFreckles)
-          };
-        } catch (_) {
-          return fallback;
-        }
+          if (p && p.style === 'museum' && p.portraitId) {
+            return {
+              style: 'museum',
+              portraitId: p.portraitId,
+              finish: p.finish || 'original',
+              frame: p.frame || 'gold'
+            };
+          }
+        } catch (_) {}
+        return fallback;
       }
 
-      function buildIllustratedAvatarSvg(cfg) {
-        const c = cfg || {};
-        const acc = ILLUS_ACCENTS.find((a) => a.id === c.illusAccent) || ILLUS_ACCENTS[0];
-        const skin = ILLUS_SKINS.find((s) => s.id === c.illusSkin) || ILLUS_SKINS[0];
-        const hCol = ILLUS_HAIR_COLORS.find((hc) => hc.id === c.illusHairColor) || ILLUS_HAIR_COLORS[0];
-        const ink = '#19141C';
-        const hairDark = hCol.dark;
-        const hairMid = hCol.mid;
-
-        // 1. Fondo artístico (adaptable al tema activo + 7 fondos editoriales)
-        let bgSvg = '';
-        const bgId = c.illusBg || 'theme';
-        if (bgId === 'theme') {
-          const activePal = APP_PALETTES.find((p) => p.id === getSavedAppPaletteId()) || APP_PALETTES[0];
-          bgSvg =
-            `<rect width="120" height="120" fill="${activePal.bg}"/>` +
-            `<circle cx="60" cy="56" r="44" fill="${activePal.accent}" opacity="0.22"/>` +
-            `<path d="M-10 84 Q34 60 66 84 T132 76 L132 124 L-10 124 Z" fill="${activePal.gold}" opacity="0.24"/>` +
-            `<circle cx="22" cy="22" r="2" fill="${activePal.gold}" opacity="0.8"/><circle cx="98" cy="26" r="1.5" fill="${activePal.ink}" opacity="0.35"/>`;
-        } else if (bgId === 'swirl') {
-          bgSvg =
-            '<rect width="120" height="120" fill="#2A225C"/>' +
-            '<path d="M-10 30 Q25 5 55 34 T130 24 L130 58 Q90 36 55 62 T-10 58 Z" fill="#F078B0" opacity="0.88"/>' +
-            '<path d="M-10 74 Q32 48 64 76 T132 68 L132 104 Q88 82 54 106 T-10 100 Z" fill="#E35998" opacity="0.82"/>' +
-            '<path d="M-10 16 Q40 42 78 14 T135 34" fill="none" stroke="#FBC2DF" stroke-width="2.5" opacity="0.7"/>' +
-            '<path d="M-10 88 Q38 64 74 92 T135 80" fill="none" stroke="#7E6EE0" stroke-width="3" opacity="0.75"/>';
-        } else if (bgId === 'moons') {
-          bgSvg =
-            '<rect width="120" height="120" fill="#17192E"/>' +
-            '<circle cx="60" cy="54" r="44" fill="#262A4C" opacity="0.85"/>' +
-            '<path d="M96 14 A10 10 0 1 0 106 28 A8 8 0 1 1 96 14 Z" fill="#F4DFA8"/>' +
-            '<path d="M20 22 L22 27 L27 29 L22 31 L20 36 L18 31 L13 29 L18 27 Z" fill="#F4DFA8" opacity="0.9"/>' +
-            '<circle cx="28" cy="15" r="1.6" fill="#F4DFA8"/><circle cx="102" cy="48" r="1.4" fill="#D5D9FF"/>' +
-            '<circle cx="16" cy="54" r="1.3" fill="#D5D9FF"/>';
-        } else if (bgId === 'rose_ink') {
-          bgSvg =
-            '<rect width="120" height="120" fill="#25131B"/>' +
-            '<circle cx="60" cy="56" r="46" fill="#4A1E2D" opacity="0.82"/>' +
-            '<circle cx="60" cy="56" r="34" fill="none" stroke="#D97C93" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.65"/>' +
-            '<path d="M12 104 Q32 76 18 52 M108 104 Q88 76 102 52" fill="none" stroke="#C9647C" stroke-width="1.8" opacity="0.55"/>';
-        } else if (bgId === 'bookshelf') {
-          bgSvg =
-            '<rect width="120" height="120" fill="#2E241E"/>' +
-            '<rect x="6" y="14" width="12" height="32" rx="1.5" fill="#5A3D31" opacity="0.85"/>' +
-            '<rect x="20" y="18" width="10" height="28" rx="1.5" fill="#7D5C43" opacity="0.85"/>' +
-            '<rect x="92" y="14" width="11" height="32" rx="1.5" fill="#475A4E" opacity="0.85"/>' +
-            '<rect x="105" y="20" width="10" height="26" rx="1.5" fill="#6F393D" opacity="0.85"/>' +
-            '<rect x="0" y="46" width="120" height="4" fill="#1D1612"/>' +
-            '<rect x="8" y="60" width="11" height="30" rx="1.5" fill="#685242" opacity="0.75"/>' +
-            '<rect x="100" y="58" width="12" height="32" rx="1.5" fill="#8C6B47" opacity="0.75"/>' +
-            '<rect x="0" y="90" width="120" height="4" fill="#1D1612"/>' +
-            '<circle cx="60" cy="56" r="42" fill="#E8C98F" opacity="0.14"/>';
-        } else if (bgId === 'rain_window') {
-          bgSvg =
-            '<rect width="120" height="120" fill="#1F2B38"/>' +
-            '<rect x="10" y="10" width="100" height="100" rx="6" fill="#2D3F52" opacity="0.78"/>' +
-            '<line x1="60" y1="10" x2="60" y2="110" stroke="#18222D" stroke-width="3" opacity="0.65"/>' +
-            '<line x1="10" y1="60" x2="110" y2="60" stroke="#18222D" stroke-width="3" opacity="0.65"/>' +
-            '<path d="M22 20 L16 34 M34 26 L28 40 M96 18 L90 32 M104 38 L98 52 M24 72 L18 86 M98 76 L92 90" stroke="#9EC0DC" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>';
-        } else if (bgId === 'botanical_bg') {
-          bgSvg =
-            '<rect width="120" height="120" fill="#DCE6DE"/>' +
-            '<circle cx="60" cy="56" r="42" fill="#C4D8C8" opacity="0.75"/>' +
-            '<path d="M12 108 Q24 78 16 42 M108 108 Q96 78 104 42" fill="none" stroke="#5D8268" stroke-width="1.8" opacity="0.6"/>' +
-            '<ellipse cx="20" cy="56" rx="7" ry="3.5" transform="rotate(-35 20 56)" fill="#6C9478" opacity="0.55"/>' +
-            '<ellipse cx="100" cy="56" rx="7" ry="3.5" transform="rotate(35 100 56)" fill="#6C9478" opacity="0.55"/>' +
-            '<ellipse cx="18" cy="76" rx="8" ry="3.5" transform="rotate(-25 18 76)" fill="#557A60" opacity="0.5"/>' +
-            '<ellipse cx="102" cy="76" rx="8" ry="3.5" transform="rotate(25 102 76)" fill="#557A60" opacity="0.5"/>';
+      function buildCameoSvg(cameoId, frame) {
+        const activePal = APP_PALETTES.find((p) => p.id === getSavedAppPaletteId()) || APP_PALETTES[0];
+        const bg = activePal.bg || '#1C222D';
+        const ink = activePal.ink || '#EDE6D8';
+        const gold = activePal.gold || '#C6A454';
+        const accent = activePal.accent || '#8D5830';
+        let motif = '';
+        if (cameoId === 'mc_bust') {
+          motif =
+            `<ellipse cx="50" cy="40" rx="13" ry="16" fill="${ink}" opacity="0.9"/>` +
+            `<path d="M44 54 L56 54 L58 63 L42 63 Z" fill="${ink}" opacity="0.88"/>` +
+            `<path d="M26 84 C28 67 39 62 50 62 C61 62 72 67 74 84 Z" fill="${ink}" opacity="0.9"/>` +
+            `<path d="M35 30 Q50 18 65 30" fill="none" stroke="${gold}" stroke-width="1.6" opacity="0.8"/>`;
+        } else if (cameoId === 'mc_reader') {
+          motif =
+            `<circle cx="52" cy="36" r="11.5" fill="${ink}" opacity="0.9"/>` +
+            `<path d="M38 40 C38 25 56 22 63 32 C66 36 65 44 61 48 C59 42 54 39 48 41 Z" fill="${gold}" opacity="0.35"/>` +
+            `<path d="M30 84 C32 64 42 57 54 58 C64 59 71 67 72 84 Z" fill="${ink}" opacity="0.9"/>` +
+            `<path d="M25 69 L44 64 L47 78 L28 82 Z" fill="${gold}" opacity="0.72"/>`;
+        } else if (cameoId === 'mc_gent') {
+          motif =
+            `<ellipse cx="50" cy="41" rx="12" ry="14.5" fill="${ink}" opacity="0.9"/>` +
+            `<path d="M34 31 L66 31 M39 31 L41 18 L59 18 L61 31" fill="${ink}" stroke="${gold}" stroke-width="1.2"/>` +
+            `<path d="M26 85 C29 66 39 60 50 60 C61 60 71 66 74 85 Z" fill="${ink}" opacity="0.9"/>` +
+            `<path d="M44 60 L50 71 L56 60" fill="none" stroke="${gold}" stroke-width="1.5"/>`;
+        } else if (cameoId === 'mc_moon') {
+          motif =
+            `<path d="M58 26 A22 22 0 1 0 58 70 A17 17 0 1 1 58 26 Z" fill="${gold}" opacity="0.92"/>` +
+            `<circle cx="66" cy="36" r="2.2" fill="${ink}" opacity="0.85"/>` +
+            `<circle cx="72" cy="49" r="1.5" fill="${ink}" opacity="0.65"/>` +
+            `<path d="M26 73 Q50 84 74 73" fill="none" stroke="${ink}" stroke-width="1.4" opacity="0.65"/>`;
+        } else if (cameoId === 'mc_owl') {
+          motif =
+            `<ellipse cx="50" cy="54" rx="18" ry="22" fill="${ink}" opacity="0.88"/>` +
+            `<path d="M36 36 L41 27 L46 34 M64 36 L59 27 L54 34" fill="${ink}"/>` +
+            `<circle cx="43" cy="45" r="4.5" fill="${bg}" stroke="${gold}" stroke-width="1.4"/>` +
+            `<circle cx="57" cy="45" r="4.5" fill="${bg}" stroke="${gold}" stroke-width="1.4"/>` +
+            `<circle cx="43" cy="45" r="1.8" fill="${gold}"/><circle cx="57" cy="45" r="1.8" fill="${gold}"/>` +
+            `<polygon points="50,48 47,53 53,53" fill="${gold}"/>`;
         } else {
-          bgSvg =
-            '<rect width="120" height="120" fill="#F2E8D5"/>' +
-            '<circle cx="60" cy="56" r="40" fill="#E6D6BC" opacity="0.65"/>';
+          motif =
+            `<path d="M24 68 Q37 62 50 68 Q63 62 76 68 L76 76 Q63 70 50 76 Q37 70 24 76 Z" fill="${ink}" opacity="0.88"/>` +
+            `<path d="M52 64 C55 44 63 31 74 22 C67 34 65 46 58 64 Z" fill="${gold}" opacity="0.9"/>` +
+            `<line x1="50" y1="68" x2="72" y2="24" stroke="${ink}" stroke-width="1.4"/>`;
         }
-
-        // 2. Cabello (10 estilos equilibrados hombre/mujer/unisex)
-        const hId = c.illusHair || 'wavy_bangs';
-        let backHair = '';
-        let frontHair = '';
-        if (hId === 'wavy_bangs') {
-          backHair =
-            `<path d="M22 50 C14 70 16 98 24 120 L96 120 C104 98 106 70 98 50 C93 20 80 11 60 11 C40 11 27 20 22 50 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>` +
-            `<path d="M22 68 C18 82 22 98 28 112" fill="none" stroke="${acc.streak}" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>` +
-            `<path d="M98 68 C102 82 98 98 92 112" fill="none" stroke="${acc.streak}" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>` +
-            `<path d="M32 22 C44 16 76 16 88 22" fill="none" stroke="${hairMid}" stroke-width="2.2" opacity="0.7"/>`;
-          frontHair =
-            `<path d="M26 52 C27 28 42 18 60 18 C78 18 93 28 94 52 C88 38 82 32 76 30 L79 49 L68 35 L64 52 L57 34 L50 51 L45 34 L36 48 L39 31 C33 34 29 41 26 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
-            `<path d="M27 52 C24 68 25 84 31 94 C33 82 33 66 34 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
-            `<path d="M93 52 C96 68 95 84 89 94 C87 82 87 66 86 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
-            `<path d="M30 62 C29 72 30 80 32 88 M90 62 C91 72 90 80 88 88" fill="none" stroke="${acc.streak}" stroke-width="2" stroke-linecap="round" opacity="0.85"/>`;
-        } else if (hId === 'short_messy') {
-          backHair =
-            `<path d="M27 56 C24 34 35 16 56 14 L62 11 L69 16 C86 18 95 34 93 56 C89 44 82 36 60 36 C38 36 31 44 27 56 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>` +
-            `<path d="M36 24 Q60 18 84 25" fill="none" stroke="${hairMid}" stroke-width="2.2" opacity="0.7" stroke-linecap="round"/>`;
-          frontHair =
-            `<path d="M29 52 C30 28 43 18 60 18 C77 18 90 28 91 52 L84 40 L76 48 L70 35 L61 48 L52 34 L43 47 L36 38 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
-            `<path d="M46 26 L53 38 M72 25 L66 37" stroke="${acc.streak}" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>`;
-        } else if (hId === 'goth_bob') {
-          backHair =
-            `<path d="M22 50 C18 70 20 88 30 96 L90 96 C100 88 102 70 98 50 C94 21 80 12 60 12 C40 12 26 21 22 50 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>` +
-            `<path d="M24 72 L30 92 M96 72 L90 92" fill="none" stroke="${acc.streak}" stroke-width="3" stroke-linecap="round" opacity="0.85"/>`;
-          frontHair =
-            `<path d="M26 50 C28 24 44 17 60 17 C76 17 92 24 94 50 L85 45 L82 33 L70 46 L60 32 L50 46 L38 33 L35 45 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
-            `<path d="M27 50 L25 84 L34 89 L34 52 Z M93 50 L95 84 L86 89 L86 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>`;
-        } else if (hId === 'side_part') {
-          backHair =
-            `<path d="M28 56 C27 32 38 15 62 15 C84 15 93 31 92 56 C87 43 79 37 60 37 C41 37 33 43 28 56 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>`;
-          frontHair =
-            `<path d="M29 52 C30 27 45 18 64 18 C82 18 91 29 91 52 C86 38 75 33 56 32 C46 37 37 44 29 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
-            `<path d="M44 22 C58 21 72 24 82 32" fill="none" stroke="${hairMid}" stroke-width="2.2" opacity="0.75" stroke-linecap="round"/>` +
-            `<path d="M48 25 C56 26 65 29 73 34" fill="none" stroke="${acc.streak}" stroke-width="2" opacity="0.72" stroke-linecap="round"/>`;
-        } else if (hId === 'wolf_cut') {
-          backHair =
-            `<path d="M24 46 C18 62 18 78 26 88 L20 100 L34 102 L86 102 L100 100 L94 88 C102 78 102 62 96 46 C92 20 78 12 60 12 C42 12 28 20 24 46 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>` +
-            `<path d="M24 92 L32 98 M96 92 L88 98" stroke="${acc.streak}" stroke-width="2.8" stroke-linecap="round"/>`;
-          frontHair =
-            `<path d="M26 48 C27 24 42 16 60 16 C78 16 93 24 94 48 L86 38 L80 51 L71 36 L62 50 L54 34 L44 50 L36 37 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
-            `<path d="M40 24 Q60 19 80 24" fill="none" stroke="${acc.streak}" stroke-width="2" opacity="0.7" stroke-linecap="round"/>`;
-        } else if (hId === 'short_curls') {
-          backHair =
-            `<circle cx="34" cy="34" r="13" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
-            `<circle cx="48" cy="24" r="14" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
-            `<circle cx="64" cy="23" r="14" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
-            `<circle cx="80" cy="30" r="13" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
-            `<circle cx="88" cy="44" r="10" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
-            `<circle cx="31" cy="46" r="10" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>`;
-          frontHair =
-            `<circle cx="41" cy="34" r="8.5" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
-            `<circle cx="55" cy="30" r="9.5" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
-            `<circle cx="70" cy="31" r="9" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
-            `<circle cx="82" cy="39" r="7" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
-            `<path d="M51 28 Q56 24 61 28 M68 29 Q72 25 76 29" fill="none" stroke="${acc.streak}" stroke-width="2" stroke-linecap="round" opacity="0.78"/>`;
-        } else if (hId === 'long_straight') {
-          backHair =
-            `<path d="M21 48 C18 72 18 100 20 120 L100 120 C102 100 102 72 99 48 C95 20 80 11 60 11 C40 11 25 20 21 48 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>` +
-            `<path d="M25 60 L24 114 M95 60 L96 114" stroke="${acc.streak}" stroke-width="2.8" stroke-linecap="round" opacity="0.8"/>`;
-          frontHair =
-            `<path d="M27 54 C28 26 43 17 60 17 C77 17 92 26 93 54 C84 38 72 32 60 28 C48 32 36 38 27 54 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
-            `<path d="M28 54 L27 98 L34 94 L34 52 Z M92 54 L93 98 L86 94 L86 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.8"/>` +
-            `<line x1="60" y1="18" x2="60" y2="29" stroke="${ink}" stroke-width="1.6"/>`;
-        } else if (hId === 'curtain_mid') {
-          backHair =
-            `<path d="M25 52 C22 68 24 80 30 88 L90 88 C96 80 98 68 95 52 C92 24 78 14 60 14 C42 14 28 24 25 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>`;
-          frontHair =
-            `<path d="M27 56 C27 28 43 17 60 24 C49 32 40 43 32 58 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
-            `<path d="M93 56 C93 28 77 17 60 24 C71 32 80 43 88 58 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` +
-            `<path d="M35 36 Q46 28 56 26 M85 36 Q74 28 64 26" fill="none" stroke="${acc.streak}" stroke-width="2.1" opacity="0.75" stroke-linecap="round"/>`;
-        } else if (hId === 'high_bun') {
-          backHair =
-            `<circle cx="60" cy="14" r="13" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>` +
-            `<path d="M49 21 Q60 17 71 21" fill="none" stroke="${acc.iris}" stroke-width="3" stroke-linecap="round"/>` +
-            `<ellipse cx="60" cy="48" rx="33" ry="32" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>`;
-          frontHair =
-            `<path d="M28 52 C29 26 44 18 60 18 C76 18 91 26 92 52 C83 37 72 31 60 29 C48 31 37 37 28 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
-            `<path d="M31 52 C27 65 28 77 32 85 M89 52 C93 65 92 77 88 85" fill="none" stroke="${hairDark}" stroke-width="4" stroke-linecap="round"/>` +
-            `<path d="M31 54 C28 66 29 76 32 83 M89 54 C92 66 91 76 88 83" fill="none" stroke="${acc.streak}" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>`;
-        } else {
-          backHair =
-            `<path d="M18 64 C8 76 8 102 18 118 C28 110 30 92 28 72 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
-            `<path d="M102 64 C112 76 112 102 102 118 C92 110 90 92 92 72 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
-            `<circle cx="24" cy="70" r="4.2" fill="${acc.iris}" stroke="${ink}" stroke-width="1.6"/>` +
-            `<circle cx="96" cy="70" r="4.2" fill="${acc.iris}" stroke="${ink}" stroke-width="1.6"/>` +
-            `<ellipse cx="60" cy="48" rx="34" ry="34" fill="${hairDark}" stroke="${ink}" stroke-width="2.2"/>`;
-          frontHair =
-            `<path d="M27 52 C28 24 44 16 60 16 C76 16 92 24 93 52 C84 37 72 31 60 28 C48 31 36 37 27 52 Z" fill="${hairDark}" stroke="${ink}" stroke-width="2"/>` +
-            `<path d="M56 28 L52 47 M64 28 L68 47" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>` +
-            `<path d="M16 86 C15 98 17 106 20 112 M104 86 C105 98 103 106 100 112" stroke="${acc.streak}" stroke-width="2.4" stroke-linecap="round"/>`;
-        }
-
-        // 3. Prenda (8 opciones equilibradas)
-        const oId = c.illusOutfit || 'turtleneck';
-        let outfitSvg = '';
-        if (oId === 'turtleneck') {
-          outfitSvg =
-            `<path d="M24 120 C26 101 38 94 49 93 L71 93 C82 94 94 101 96 120 Z" fill="#1C1922" stroke="${ink}" stroke-width="2.2"/>` +
-            `<rect x="49" y="83" width="22" height="14" rx="4" fill="#1C1922" stroke="${ink}" stroke-width="2"/>` +
-            `<path d="M53 86 L53 95 M60 86 L60 95 M67 86 L67 95" stroke="#363040" stroke-width="1.2" opacity="0.7"/>`;
-        } else if (oId === 'jacket_tee') {
-          outfitSvg =
-            `<path d="M22 120 C24 100 38 93 50 93 L70 93 C82 93 96 100 98 120 Z" fill="#2A313D" stroke="${ink}" stroke-width="2.2"/>` +
-            `<path d="M46 93 L46 120 L74 120 L74 93 Q60 101 46 93 Z" fill="#EAE5DC" stroke="${ink}" stroke-width="1.6"/>` +
-            `<path d="M46 93 L43 120 M74 93 L77 120" stroke="${ink}" stroke-width="2"/>` +
-            `<path d="M51 94 Q60 102 69 94" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
-        } else if (oId === 'peterpan') {
-          outfitSvg =
-            `<path d="M24 120 C26 101 38 94 49 93 L71 93 C82 94 94 101 96 120 Z" fill="#231D2B" stroke="${ink}" stroke-width="2.2"/>` +
-            `<path d="M51 92 C44 93 40 99 45 104 C50 106 56 103 60 98 C64 103 70 106 75 104 C80 99 76 93 69 92 Z" fill="#F8F3EE" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>`;
-        } else if (oId === 'hoodie') {
-          outfitSvg =
-            `<path d="M22 120 C24 100 36 93 49 93 L71 93 C84 93 96 100 98 120 Z" fill="#323842" stroke="${ink}" stroke-width="2.2"/>` +
-            `<path d="M41 94 C44 104 52 107 60 107 C68 107 76 104 79 94" fill="none" stroke="${ink}" stroke-width="2.2"/>` +
-            `<path d="M53 104 L51 119 M67 104 L69 119" stroke="#E8E2D8" stroke-width="2" stroke-linecap="round"/>`;
-        } else if (oId === 'choker_v') {
-          outfitSvg =
-            `<path d="M24 120 C26 101 38 94 49 94 L60 110 L71 94 C82 94 94 101 96 120 Z" fill="#1E1824" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>` +
-            `<rect x="51" y="86" width="18" height="4.5" rx="2" fill="#16121A" stroke="${ink}" stroke-width="1.4"/>` +
-            `<circle cx="60" cy="91.5" r="2.8" fill="none" stroke="#E0D8E8" stroke-width="1.5"/>`;
-        } else if (oId === 'cardigan') {
-          outfitSvg =
-            `<path d="M23 120 C25 100 37 93 49 93 L71 93 C83 93 95 100 97 120 Z" fill="#5D493D" stroke="${ink}" stroke-width="2.2"/>` +
-            `<polygon points="49,93 71,93 60,116" fill="#F4EFE6" stroke="${ink}" stroke-width="1.6"/>` +
-            `<line x1="60" y1="114" x2="60" y2="120" stroke="${ink}" stroke-width="1.8"/>` +
-            `<circle cx="55" cy="112" r="1.6" fill="#D9C5A7"/><circle cx="65" cy="112" r="1.6" fill="#D9C5A7"/>`;
-        } else if (oId === 'knit_sweater') {
-          outfitSvg =
-            `<path d="M23 120 C25 100 37 93 49 93 L71 93 C83 93 95 100 97 120 Z" fill="#3B4D42" stroke="${ink}" stroke-width="2.2"/>` +
-            `<path d="M48 93 Q60 103 72 93" fill="none" stroke="${ink}" stroke-width="2.4"/>` +
-            `<path d="M38 106 L38 119 M50 104 L50 119 M70 104 L70 119 M82 106 L82 119" stroke="#28362E" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.7"/>`;
-        } else {
-          outfitSvg =
-            `<path d="M22 120 C24 100 38 93 50 93 L70 93 C82 93 96 100 98 120 Z" fill="#22202B" stroke="${ink}" stroke-width="2.2"/>` +
-            `<polygon points="51,93 69,93 60,115" fill="#F6F1EA" stroke="${ink}" stroke-width="1.6"/>` +
-            `<polygon points="58,95 62,95 63,111 60,115 57,111" fill="${acc.iris}" stroke="${ink}" stroke-width="1.3"/>` +
-            `<path d="M48 93 L55 112 M72 93 L65 112" stroke="${ink}" stroke-width="2"/>`;
-        }
-
-        // 4. Ojos (8 estilos equilibrados)
-        const eId = c.illusEyes || 'intense';
-        let eyesSvg = '';
-        if (eId === 'intense') {
-          eyesSvg =
-            `<path d="M36 53 Q44 49 52 53" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
-            `<path d="M68 53 Q76 49 84 53" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
-            `<ellipse cx="45" cy="61" rx="7.2" ry="6.2" fill="#FFFFFF" stroke="${ink}" stroke-width="1.6"/>` +
-            `<ellipse cx="75" cy="61" rx="7.2" ry="6.2" fill="#FFFFFF" stroke="${ink}" stroke-width="1.6"/>` +
-            `<circle cx="46" cy="61.5" r="4.6" fill="${acc.iris}" stroke="${ink}" stroke-width="1.2"/>` +
-            `<circle cx="74" cy="61.5" r="4.6" fill="${acc.iris}" stroke="${ink}" stroke-width="1.2"/>` +
-            `<circle cx="46" cy="62" r="2.1" fill="${ink}"/><circle cx="74" cy="62" r="2.1" fill="${ink}"/>` +
-            `<circle cx="44" cy="59.4" r="1.5" fill="#FFFFFF"/><circle cx="72" cy="59.4" r="1.5" fill="#FFFFFF"/>` +
-            `<circle cx="47.8" cy="63.6" r="0.9" fill="${acc.irisHi}"/><circle cx="75.8" cy="63.6" r="0.9" fill="${acc.irisHi}"/>` +
-            `<path d="M36 59 Q45 52.5 53.5 58.5" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>` +
-            `<path d="M66.5 58.5 Q75 52.5 84 59" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>` +
-            `<path d="M37 58 L34.5 55.5 M83 58 L85.5 55.5" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
-        } else if (eId === 'calm_masc') {
-          eyesSvg =
-            `<path d="M36 52.5 Q44 50.5 53 52.5" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>` +
-            `<path d="M67 52.5 Q76 50.5 84 52.5" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>` +
-            `<ellipse cx="45" cy="61.5" rx="6.6" ry="4.5" fill="#FFFFFF" stroke="${ink}" stroke-width="1.5"/>` +
-            `<ellipse cx="75" cy="61.5" rx="6.6" ry="4.5" fill="#FFFFFF" stroke="${ink}" stroke-width="1.5"/>` +
-            `<circle cx="45.5" cy="61.5" r="3.6" fill="${acc.iris}" stroke="${ink}" stroke-width="1"/>` +
-            `<circle cx="74.5" cy="61.5" r="3.6" fill="${acc.iris}" stroke="${ink}" stroke-width="1"/>` +
-            `<circle cx="45.5" cy="61.8" r="1.7" fill="${ink}"/><circle cx="74.5" cy="61.8" r="1.7" fill="${ink}"/>` +
-            `<circle cx="44" cy="60.1" r="1.2" fill="#FFFFFF"/><circle cx="73" cy="60.1" r="1.2" fill="#FFFFFF"/>` +
-            `<path d="M37.5 58.2 Q45 55.5 52.5 58.5 M67.5 58.5 Q75 55.5 82.5 58.2" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>`;
-        } else if (eId === 'dreamy') {
-          eyesSvg =
-            `<path d="M37 52 Q45 50 52 52" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>` +
-            `<path d="M68 52 Q75 50 83 52" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>` +
-            `<ellipse cx="45" cy="62" rx="7" ry="4.4" fill="#FFFFFF" stroke="${ink}" stroke-width="1.5"/>` +
-            `<ellipse cx="75" cy="62" rx="7" ry="4.4" fill="#FFFFFF" stroke="${ink}" stroke-width="1.5"/>` +
-            `<circle cx="45.5" cy="62.5" r="3.6" fill="${acc.iris}"/><circle cx="74.5" cy="62.5" r="3.6" fill="${acc.iris}"/>` +
-            `<circle cx="45.5" cy="62.8" r="1.6" fill="${ink}"/><circle cx="74.5" cy="62.8" r="1.6" fill="${ink}"/>` +
-            `<circle cx="44" cy="61.2" r="1.1" fill="#FFFFFF"/><circle cx="73" cy="61.2" r="1.1" fill="#FFFFFF"/>` +
-            `<path d="M36 59.5 L53 60 M67 60 L84 59.5" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>`;
-        } else if (eId === 'focused') {
-          eyesSvg =
-            `<path d="M36 51.5 L53.5 54.5 M84 51.5 L66.5 54.5" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>` +
-            `<path d="M37.5 60.5 Q45 56.5 52.5 60.5 Q45 64.5 37.5 60.5 Z" fill="#FFFFFF" stroke="${ink}" stroke-width="1.5"/>` +
-            `<path d="M82.5 60.5 Q75 56.5 67.5 60.5 Q75 64.5 82.5 60.5 Z" fill="#FFFFFF" stroke="${ink}" stroke-width="1.5"/>` +
-            `<circle cx="45.5" cy="60.5" r="3.4" fill="${acc.iris}"/><circle cx="74.5" cy="60.5" r="3.4" fill="${acc.iris}"/>` +
-            `<circle cx="45.5" cy="60.5" r="1.6" fill="${ink}"/><circle cx="74.5" cy="60.5" r="1.6" fill="${ink}"/>` +
-            `<circle cx="44.2" cy="59.4" r="1.1" fill="#FFFFFF"/><circle cx="73.2" cy="59.4" r="1.1" fill="#FFFFFF"/>` +
-            `<path d="M37 59.2 L53 59.8 M83 59.2 L67 59.8" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`;
-        } else if (eId === 'sharp') {
-          eyesSvg =
-            `<path d="M37 52 L53 54.5 M83 52 L67 54.5" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>` +
-            `<path d="M37 60 Q45 55 53 61 Q45 65.5 37 60 Z" fill="#FFFFFF" stroke="${ink}" stroke-width="1.6"/>` +
-            `<path d="M83 60 Q75 55 67 61 Q75 65.5 83 60 Z" fill="#FFFFFF" stroke="${ink}" stroke-width="1.6"/>` +
-            `<circle cx="45.5" cy="60.5" r="3.6" fill="${acc.iris}"/><circle cx="74.5" cy="60.5" r="3.6" fill="${acc.iris}"/>` +
-            `<circle cx="45.5" cy="60.5" r="1.6" fill="${ink}"/><circle cx="74.5" cy="60.5" r="1.6" fill="${ink}"/>` +
-            `<circle cx="44.2" cy="59.2" r="1.1" fill="#FFFFFF"/><circle cx="73.2" cy="59.2" r="1.1" fill="#FFFFFF"/>` +
-            `<path d="M34 57.5 L38 59.5 Q45 54 53.5 60 M86 57.5 L82 59.5 Q75 54 66.5 60" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
-        } else if (eId === 'bright') {
-          eyesSvg =
-            `<path d="M37 51 Q45 47.5 52 51" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
-            `<path d="M68 51 Q75 47.5 83 51" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
-            `<ellipse cx="45" cy="60.5" rx="7.5" ry="7" fill="#FFFFFF" stroke="${ink}" stroke-width="1.6"/>` +
-            `<ellipse cx="75" cy="60.5" rx="7.5" ry="7" fill="#FFFFFF" stroke="${ink}" stroke-width="1.6"/>` +
-            `<circle cx="45.5" cy="61" r="5" fill="${acc.iris}" stroke="${ink}" stroke-width="1.2"/>` +
-            `<circle cx="74.5" cy="61" r="5" fill="${acc.iris}" stroke="${ink}" stroke-width="1.2"/>` +
-            `<circle cx="45.5" cy="61.5" r="2.2" fill="${ink}"/><circle cx="74.5" cy="61.5" r="2.2" fill="${ink}"/>` +
-            `<circle cx="43.5" cy="58.6" r="1.8" fill="#FFFFFF"/><circle cx="72.5" cy="58.6" r="1.8" fill="#FFFFFF"/>` +
-            `<circle cx="47.5" cy="63.4" r="1.1" fill="${acc.irisHi}"/><circle cx="76.5" cy="63.4" r="1.1" fill="${acc.irisHi}"/>`;
-        } else if (eId === 'happy_closed') {
-          eyesSvg =
-            `<path d="M37 52 Q45 49 52 52" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
-            `<path d="M68 52 Q75 49 83 52" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
-            `<path d="M38 62 Q45 55.5 52 62" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>` +
-            `<path d="M68 62 Q75 55.5 82 62" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
-        } else {
-          eyesSvg =
-            `<path d="M37 52 Q45 49 52 52" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
-            `<path d="M68 53 Q76 49 84 53" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` +
-            `<path d="M38 61 Q45 55 52 61" fill="none" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>` +
-            `<ellipse cx="75" cy="61" rx="7.2" ry="6.2" fill="#FFFFFF" stroke="${ink}" stroke-width="1.6"/>` +
-            `<circle cx="74" cy="61.5" r="4.6" fill="${acc.iris}" stroke="${ink}" stroke-width="1.2"/>` +
-            `<circle cx="74" cy="62" r="2.1" fill="${ink}"/><circle cx="72" cy="59.4" r="1.5" fill="#FFFFFF"/>` +
-            `<path d="M66.5 58.5 Q75 52.5 84 59" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
-        }
-
-        // 5. Boca y barba (8 opciones equilibradas)
-        const mId = c.illusMouth || 'soft';
-        let mouthSvg = '';
-        if (mId === 'smirk') {
-          mouthSvg = `<path d="M54 78 Q61 78.6 66 75.5" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
-        } else if (mId === 'neutral') {
-          mouthSvg = `<path d="M55 77.8 L65 77.8" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
-        } else if (mId === 'open_smile') {
-          mouthSvg =
-            `<path d="M53.5 76 Q60 83 66.5 76 Z" fill="#C96473" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/>` +
-            `<path d="M55.5 76.5 L64.5 76.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>`;
-        } else if (mId === 'cat') {
-          mouthSvg = `<path d="M53 77 Q56.5 80 60 77 Q63.5 80 67 77" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
-        } else if (mId === 'stubble') {
-          mouthSvg =
-            `<path d="M36 69 C39 81 49 86 60 86 C71 86 81 81 84 69 C79 75 70 79 60 79 C50 79 41 75 36 69 Z" fill="${hairDark}" opacity="0.22"/>` +
-            `<path d="M54.5 77.5 Q60 79.8 65.5 77.5" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
-        } else if (mId === 'short_beard') {
-          mouthSvg =
-            `<path d="M34 65 C35 80 46 87 60 87 C74 87 85 80 86 65 C81 73 73 75 66 74 Q60 71 54 74 C47 75 39 73 34 65 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/>` +
-            `<path d="M55 77.8 Q60 79.8 65 77.8" fill="none" stroke="${skin.base}" stroke-width="1.7" stroke-linecap="round"/>`;
-        } else if (mId === 'goatee') {
-          mouthSvg =
-            `<path d="M51 74.5 Q60 71.5 69 74.5" fill="none" stroke="${hairDark}" stroke-width="2.4" stroke-linecap="round"/>` +
-            `<path d="M53 81 Q60 87 67 81 Q60 83 53 81 Z" fill="${hairDark}" stroke="${ink}" stroke-width="1.2"/>` +
-            `<path d="M55.5 77.5 Q60 79.5 64.5 77.5" fill="none" stroke="${ink}" stroke-width="1.7" stroke-linecap="round"/>`;
-        } else {
-          mouthSvg = `<path d="M54.5 77 Q60 80.2 65.5 77" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
-        }
-
-        const blushSvg = c.illusBlush
-          ? `<ellipse cx="39" cy="69" rx="5.5" ry="2.8" fill="${skin.blush}" opacity="0.52"/><ellipse cx="81" cy="69" rx="5.5" ry="2.8" fill="${skin.blush}" opacity="0.52"/><circle cx="79" cy="70.5" r="1.15" fill="${ink}"/>`
-          : '';
-        const frecklesSvg = c.illusFreckles
-          ? `<g fill="#8A5A44" opacity="0.62"><circle cx="40" cy="68" r="1"/><circle cx="43.5" cy="69.5" r="0.9"/><circle cx="38" cy="70.5" r="0.9"/><circle cx="80" cy="68" r="1"/><circle cx="76.5" cy="69.5" r="0.9"/><circle cx="82" cy="70.5" r="0.9"/></g>`
-          : '';
-
-        // 6. Accesorios (8 opciones equilibradas, en capas correctas)
-        const accId = c.illusAcc || 'none';
-        let accNeckSvg = '';
-        let accFaceSvg = '';
-        let accHeadSvg = '';
-        if (accId === 'round_glasses') {
-          accFaceSvg =
-            `<circle cx="45" cy="61" r="9.4" fill="rgba(255,255,255,0.12)" stroke="${ink}" stroke-width="2"/>` +
-            `<circle cx="75" cy="61" r="9.4" fill="rgba(255,255,255,0.12)" stroke="${ink}" stroke-width="2"/>` +
-            `<path d="M54.4 60.5 Q60 59 65.6 60.5" fill="none" stroke="${ink}" stroke-width="2"/>` +
-            `<line x1="33" y1="60" x2="35.6" y2="60.5" stroke="${ink}" stroke-width="1.8"/><line x1="84.4" y1="60.5" x2="87" y2="60" stroke="${ink}" stroke-width="1.8"/>`;
-        } else if (accId === 'rect_glasses') {
-          accFaceSvg =
-            `<rect x="35" y="54.5" width="20" height="12.5" rx="3" fill="rgba(255,255,255,0.12)" stroke="${ink}" stroke-width="2"/>` +
-            `<rect x="65" y="54.5" width="20" height="12.5" rx="3" fill="rgba(255,255,255,0.12)" stroke="${ink}" stroke-width="2"/>` +
-            `<line x1="55" y1="59.5" x2="65" y2="59.5" stroke="${ink}" stroke-width="2"/>` +
-            `<line x1="32.5" y1="59" x2="35" y2="59.5" stroke="${ink}" stroke-width="1.8"/><line x1="85" y1="59.5" x2="87.5" y2="59" stroke="${ink}" stroke-width="1.8"/>`;
-        } else if (accId === 'headphones') {
-          accHeadSvg =
-            `<path d="M25 60 C24 20 96 20 95 60" fill="none" stroke="#2B2834" stroke-width="4.5" stroke-linecap="round"/>` +
-            `<path d="M25 60 C24 20 96 20 95 60" fill="none" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>` +
-            `<rect x="20" y="52" width="10" height="21" rx="5" fill="#2B2834" stroke="${ink}" stroke-width="1.8"/>` +
-            `<rect x="90" y="52" width="10" height="21" rx="5" fill="#2B2834" stroke="${ink}" stroke-width="1.8"/>` +
-            `<line x1="23" y1="57" x2="23" y2="68" stroke="${acc.iris}" stroke-width="2" stroke-linecap="round"/>` +
-            `<line x1="97" y1="57" x2="97" y2="68" stroke="${acc.iris}" stroke-width="2" stroke-linecap="round"/>`;
-        } else if (accId === 'beanie') {
-          accHeadSvg =
-            `<path d="M27 38 C28 15 44 10 60 10 C76 10 92 15 93 38 Z" fill="#323842" stroke="${ink}" stroke-width="2.1"/>` +
-            `<rect x="25" y="33" width="70" height="10" rx="5" fill="#262B33" stroke="${ink}" stroke-width="2"/>` +
-            `<path d="M38 34 L38 42 M49 34 L49 42 M60 34 L60 42 M71 34 L71 42 M82 34 L82 42" stroke="#4D5563" stroke-width="1.4"/>`;
-        } else if (accId === 'beret') {
-          accHeadSvg =
-            `<path d="M24 38 C26 16 62 9 94 25 C84 34 44 37 24 38 Z" fill="#4B222A" stroke="${ink}" stroke-width="2.1" stroke-linejoin="round"/>` +
-            `<path d="M58 14 L60 8" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`;
-        } else if (accId === 'earrings') {
-          accFaceSvg =
-            `<circle cx="30" cy="70.5" r="4.2" fill="none" stroke="${acc.irisHi}" stroke-width="2"/><circle cx="30" cy="70.5" r="4.2" fill="none" stroke="${ink}" stroke-width="0.9"/>` +
-            `<circle cx="90" cy="70.5" r="4.2" fill="none" stroke="${acc.irisHi}" stroke-width="2"/><circle cx="90" cy="70.5" r="4.2" fill="none" stroke="${ink}" stroke-width="0.9"/>`;
-        } else if (accId === 'moon_pendant') {
-          accNeckSvg =
-            `<path d="M47 93 Q60 105 73 93" fill="none" stroke="#E4D6B8" stroke-width="1.6"/>` +
-            `<path d="M62 100 A4.5 4.5 0 1 0 62 108 A3.5 3.5 0 1 1 62 100 Z" fill="#F0D28B" stroke="${ink}" stroke-width="1.1"/>`;
-        }
-
+        const ring = frame === 'none' ? '' : `<circle cx="50" cy="50" r="45" fill="none" stroke="${frame === 'gold' ? gold : ink}" stroke-width="1.6" opacity="0.65"/>`;
         return (
-          '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">' +
-            bgSvg +
-            backHair +
-            `<rect x="52" y="79" width="16" height="19" rx="5" fill="${skin.base}" stroke="${ink}" stroke-width="1.8"/>` +
-            `<path d="M52 84 Q60 90 68 84" fill="${skin.shade}"/>` +
-            outfitSvg +
-            accNeckSvg +
-            `<ellipse cx="31" cy="63" rx="4.2" ry="5.6" fill="${skin.base}" stroke="${ink}" stroke-width="1.8"/>` +
-            `<ellipse cx="89" cy="63" rx="4.2" ry="5.6" fill="${skin.base}" stroke="${ink}" stroke-width="1.8"/>` +
-            `<path d="M33 56 C33 36 45 28 60 28 C75 28 87 36 87 56 C87 74 75 86 60 86 C45 86 33 74 33 56 Z" fill="${skin.base}" stroke="${ink}" stroke-width="2.1"/>` +
-            blushSvg +
-            frecklesSvg +
-            `<path d="M59 68 L61 70.5" stroke="${ink}" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>` +
-            eyesSvg +
-            mouthSvg +
-            frontHair +
-            accFaceSvg +
-            accHeadSvg +
-          '</svg>'
+          `<div class="museum-avatar frame-${frame || 'gold'}">` +
+            `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:100%;display:block;">` +
+              `<rect width="100" height="100" fill="${bg}"/>` +
+              `<circle cx="50" cy="50" r="42" fill="${accent}" opacity="0.14"/>` +
+              ring +
+              motif +
+            `</svg>` +
+          `</div>`
         );
       }
 
       function buildInkAvatarSvg(cfg) {
-        return buildIllustratedAvatarSvg(cfg || {});
-        const pal = AVATAR_PALETTES.find((p) => p.id === c.palette) || AVATAR_PALETTES[0];
-        const ink = pal.ink;
-        const paper = pal.paper;
-
-        let backHair = '';
-        let frontHair = '';
-        const h = c.hair || 'layers';
-        if (h === 'layers') {
-          backHair = `<path d="M21 48 C17 70 19 88 26 95 L74 95 C81 88 83 70 79 48 C76 23 66 15 50 15 C34 15 24 23 21 48 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M28 42 C34 28 44 26 50 32 C56 26 66 28 72 42 C67 34 57 32 50 36 C43 32 33 34 28 42 Z" fill="${ink}"/>`;
-        } else if (h === 'ponytail') {
-          backHair = `<path d="M68 28 C83 28 89 47 84 70 C78 61 76 48 70 42 Z" fill="${ink}"/><ellipse cx="50" cy="40" rx="25" ry="23" fill="${ink}"/>`;
-          frontHair = `<path d="M28 42 C33 27 67 27 72 42 L68 43 C60 36 40 36 32 43 Z" fill="${ink}"/>`;
-        } else if (h === 'curls') {
-          backHair = `<circle cx="23" cy="46" r="13" fill="${ink}"/><circle cx="77" cy="46" r="13" fill="${ink}"/><circle cx="22" cy="64" r="12" fill="${ink}"/><circle cx="78" cy="64" r="12" fill="${ink}"/><circle cx="32" cy="27" r="14" fill="${ink}"/><circle cx="68" cy="27" r="14" fill="${ink}"/><circle cx="50" cy="21" r="15" fill="${ink}"/>`;
-          frontHair = `<path d="M28 40 C36 28 64 28 72 40 C64 33 56 36 50 32 C44 36 36 33 28 40 Z" fill="${ink}"/>`;
-        } else if (h === 'pixie') {
-          backHair = `<path d="M25 48 C24 26 35 17 50 17 C65 17 76 26 75 48 C72 38 66 32 50 32 C34 32 28 38 25 48 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M27 42 C36 25 60 24 73 39 C61 32 42 32 27 42 Z" fill="${ink}"/>`;
-        } else if (h === 'messy') {
-          backHair = `<path d="M24 46 C22 28 32 18 46 17 L50 13 L56 18 C70 19 78 29 76 46 C71 36 63 30 50 30 C37 30 29 36 24 46 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M27 40 L35 28 L42 35 L52 25 L59 34 L70 29 L73 41 C62 34 38 34 27 40 Z" fill="${ink}"/>`;
-        } else if (h === 'bob') {
-          backHair = `<path d="M22 46 C22 23 34 16 50 16 C66 16 78 23 78 46 L79 76 L21 76 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M28 42 C34 29 66 29 72 42 L70 43 C58 35 42 35 30 43 Z" fill="${ink}"/>`;
-        } else if (h === 'classic') {
-          backHair = `<path d="M25 47 C24 25 36 17 52 17 C67 17 76 27 75 47 C70 35 62 31 50 31 C38 31 30 35 25 47 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M28 40 C36 24 62 23 72 37 C60 31 44 30 28 40 Z" fill="${ink}"/>`;
-        } else if (h === 'bun') {
-          backHair = `<circle cx="50" cy="14" r="12" fill="${ink}"/><ellipse cx="50" cy="40" rx="25" ry="22" fill="${ink}"/>`;
-          frontHair = `<path d="M28 41 C35 28 65 28 72 41 C62 34 38 34 28 41 Z" fill="${ink}"/>`;
-        } else if (h === 'braids') {
-          backHair = `<ellipse cx="50" cy="39" rx="26" ry="23" fill="${ink}"/><circle cx="25" cy="64" r="6.5" fill="${ink}"/><circle cx="24" cy="75" r="6" fill="${ink}"/><circle cx="25" cy="86" r="5" fill="${ink}"/><circle cx="75" cy="64" r="6.5" fill="${ink}"/><circle cx="76" cy="75" r="6" fill="${ink}"/><circle cx="75" cy="86" r="5" fill="${ink}"/>`;
-          frontHair = `<path d="M28 42 C35 27 45 27 50 35 C55 27 65 27 72 42 C63 34 55 34 50 38 C45 34 37 34 28 42 Z" fill="${ink}"/>`;
-        } else if (h === 'parted') {
-          backHair = `<path d="M24 48 C22 25 34 17 50 17 C66 17 78 25 76 48 C71 38 64 33 50 33 C36 33 29 38 24 48 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M26 44 C31 28 44 25 49 36 C41 34 33 38 26 44 Z" fill="${ink}"/><path d="M74 44 C69 28 56 25 51 36 C59 34 67 38 74 44 Z" fill="${ink}"/>`;
-        } else if (h === 'halfup') {
-          backHair = `<circle cx="50" cy="17" r="10" fill="${ink}"/><path d="M22 46 C19 68 20 86 27 94 L73 94 C80 86 81 68 78 46 C75 24 65 18 50 18 C35 18 25 24 22 46 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M28 41 C35 29 65 29 72 41 C62 34 38 34 28 41 Z" fill="${ink}"/>`;
-        } else if (h === 'shortcurls') {
-          backHair = `<circle cx="30" cy="30" r="10" fill="${ink}"/><circle cx="42" cy="23" r="11" fill="${ink}"/><circle cx="58" cy="23" r="11" fill="${ink}"/><circle cx="70" cy="30" r="10" fill="${ink}"/><circle cx="26" cy="41" r="8" fill="${ink}"/><circle cx="74" cy="41" r="8" fill="${ink}"/>`;
-          frontHair = `<circle cx="37" cy="31" r="7" fill="${ink}"/><circle cx="50" cy="28" r="7.5" fill="${ink}"/><circle cx="63" cy="31" r="7" fill="${ink}"/>`;
-        } else if (h === 'longwave') {
-          backHair = `<path d="M20 46 C15 62 23 76 18 96 L82 96 C77 76 85 62 80 46 C77 22 66 15 50 15 C34 15 23 22 20 46 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M27 42 C35 26 52 24 73 41 C60 32 42 33 27 42 Z" fill="${ink}"/>`;
-        } else if (h === 'buzz') {
-          backHair = `<path d="M28 44 C28 28 37 22 50 22 C63 22 72 28 72 44 C66 36 34 36 28 44 Z" fill="${ink}"/>`;
-          frontHair = '';
-        } else if (h === 'afro') {
-          backHair = `<circle cx="50" cy="40" r="32" fill="${ink}"/><circle cx="24" cy="48" r="14" fill="${ink}"/><circle cx="76" cy="48" r="14" fill="${ink}"/>`;
-          frontHair = `<path d="M29 41 C36 30 64 30 71 41 C62 34 38 34 29 41 Z" fill="${ink}"/>`;
-        } else if (h === 'curtain') {
-          backHair = `<path d="M23 48 C22 24 34 16 50 16 C66 16 78 24 77 48 C73 66 74 78 69 84 L31 84 C26 78 27 66 23 48 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M26 52 C26 30 40 24 49 34 C41 37 33 44 26 52 Z" fill="${ink}"/><path d="M74 52 C74 30 60 24 51 34 C59 37 67 44 74 52 Z" fill="${ink}"/>`;
-        } else if (h === 'longstraight') {
-          backHair = `<path d="M20 44 C20 20 33 14 50 14 C67 14 80 20 80 44 L82 100 L18 100 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M28 41 C34 29 66 29 72 41 C61 34 39 34 28 41 Z" fill="${ink}"/>`;
-        } else if (h === 'spacebuns') {
-          backHair = `<circle cx="24" cy="21" r="11" fill="${ink}"/><circle cx="76" cy="21" r="11" fill="${ink}"/><ellipse cx="50" cy="40" rx="25" ry="22" fill="${ink}"/>`;
-          frontHair = `<path d="M28 42 C35 28 65 28 72 42 C62 34 38 34 28 42 Z" fill="${ink}"/>`;
-        } else if (h === 'pompadour') {
-          backHair = `<path d="M25 46 C23 22 36 10 56 12 C72 14 78 27 75 46 C69 34 60 30 50 30 C39 30 30 35 25 46 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M28 38 C34 22 58 18 71 32 C58 27 42 29 28 38 Z" fill="${ink}"/>`;
-        } else if (h === 'mullet') {
-          backHair = `<path d="M23 46 C22 25 34 17 50 17 C66 17 78 25 77 46 L81 84 L19 84 Z" fill="${ink}"/>`;
-          frontHair = `<path d="M27 40 L34 29 L43 35 L52 27 L61 34 L72 30 L73 41 C61 34 39 34 27 40 Z" fill="${ink}"/>`;
+        const c = cfg || getSavedAvatarConfig();
+        const pid = c.portraitId || 'mp_vermeer';
+        const frame = c.frame || 'gold';
+        const finish = c.finish || 'original';
+        if (pid.indexOf('mc_') === 0) {
+          return buildCameoSvg(pid, frame);
         }
-
-        let eyes = '';
-        const e = c.eyes || 'serene';
-        if (e === 'serene') {
-          eyes = `<circle cx="40" cy="52" r="2.3" fill="${ink}"/><circle cx="60" cy="52" r="2.3" fill="${ink}"/><path d="M35 46 Q40 44 45 46" stroke="${ink}" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M55 46 Q60 44 65 46" stroke="${ink}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
-        } else if (e === 'happy') {
-          eyes = `<path d="M36 52 Q40 48 44 52" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M56 52 Q60 48 64 52" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M35 45 Q40 43 45 45" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M55 45 Q60 43 65 45" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-        } else if (e === 'curious') {
-          eyes = `<circle cx="40" cy="52" r="2.7" fill="${ink}"/><circle cx="60" cy="52" r="2.7" fill="${ink}"/><path d="M35 44 Q40 41 45 44" stroke="${ink}" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M55 47 Q60 45 65 46" stroke="${ink}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
-        } else if (e === 'focused') {
-          eyes = `<circle cx="40" cy="52" r="2.2" fill="${ink}"/><circle cx="60" cy="52" r="2.2" fill="${ink}"/><line x1="35" y1="46" x2="45" y2="47.5" stroke="${ink}" stroke-width="1.9" stroke-linecap="round"/><line x1="65" y1="46" x2="55" y2="47.5" stroke="${ink}" stroke-width="1.9" stroke-linecap="round"/>`;
-        } else if (e === 'dreamy') {
-          eyes = `<path d="M36 52 Q40 55 44 52" stroke="${ink}" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M56 52 Q60 55 64 52" stroke="${ink}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
-        } else if (e === 'wink') {
-          eyes = `<circle cx="40" cy="52" r="2.3" fill="${ink}"/><path d="M56 52 Q60 48.5 64 52" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M35 46 Q40 44 45 46" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M55 45 Q60 43 65 45" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-        } else if (e === 'lashes') {
-          eyes = `<circle cx="40" cy="52" r="2.4" fill="${ink}"/><circle cx="60" cy="52" r="2.4" fill="${ink}"/><path d="M34 49 L37 51 M66 49 L63 51" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/><path d="M35 45 Q40 43 45 45" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M55 45 Q60 43 65 45" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-        }
-
-        let mouth = '';
-        const m = c.mouth || 'soft';
-        if (m === 'soft') {
-          mouth = `<path d="M45 65 Q50 68.5 55 65" stroke="${ink}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
-        } else if (m === 'grin') {
-          mouth = `<path d="M42 63 Q50 71 58 63 Z" fill="${ink}"/>`;
-        } else if (m === 'calm') {
-          mouth = `<line x1="45" y1="65.5" x2="55" y2="65.5" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
-        } else if (m === 'oh') {
-          mouth = `<circle cx="50" cy="66" r="2.5" stroke="${ink}" stroke-width="1.8" fill="none"/>`;
-        } else if (m === 'mustache') {
-          mouth = `<path d="M42 63 Q46 60 50 63 Q54 60 58 63" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M46 67 Q50 69 54 67" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-        } else if (m === 'beard') {
-          mouth = `<path d="M31 58 C32 72 41 78 50 78 C59 78 68 72 69 58 C65 65 59 68 50 68 C41 68 35 65 31 58 Z" fill="${ink}" opacity="0.92"/><path d="M45 65 Q50 68 55 65" stroke="${paper}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-        } else if (m === 'goatee') {
-          mouth = `<path d="M43 63 Q50 60 57 63" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M44 70 Q50 77 56 70 Z" fill="${ink}"/><path d="M46 66 Q50 68 54 66" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-        }
-
-        let outfit = `<path d="M22 100 C24 83 35 78 50 78 C65 78 76 83 78 100 Z" fill="${ink}"/>`;
-        const o = c.outfit || 'tee';
-        if (o === 'turtleneck') {
-          outfit = `<path d="M22 100 C24 83 35 78 50 78 C65 78 76 83 78 100 Z" fill="${ink}"/><rect x="40" y="75" width="20" height="10" rx="3" fill="${ink}"/><line x1="43" y1="80" x2="57" y2="80" stroke="${paper}" stroke-width="1.2" opacity="0.5"/>`;
-        } else if (o === 'collar') {
-          outfit = `<path d="M22 100 C24 83 35 78 50 78 C65 78 76 83 78 100 Z" fill="${ink}"/><path d="M42 78 L50 88 L58 78" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>`;
-        } else if (o === 'vneck') {
-          outfit = `<path d="M22 100 C24 83 35 78 50 78 C65 78 76 83 78 100 Z" fill="${ink}"/><path d="M41 79 L50 93 L59 79 Z" fill="${paper}"/>`;
-        } else if (o === 'scarf') {
-          outfit = `<path d="M22 100 C24 83 35 78 50 78 C65 78 76 83 78 100 Z" fill="${ink}"/><rect x="33" y="76" width="34" height="11" rx="5" fill="${paper}" stroke="${ink}" stroke-width="2"/><path d="M56 85 L62 100 L52 100 L50 86 Z" fill="${paper}" stroke="${ink}" stroke-width="1.8"/>`;
-        } else if (o === 'coat') {
-          outfit = `<path d="M20 100 C22 82 34 77 50 77 C66 77 78 82 80 100 Z" fill="${ink}"/><path d="M36 78 L46 100 L50 88 L54 100 L64 78" stroke="${paper}" stroke-width="1.6" fill="none"/>`;
-        }
-
-        let acc = '';
-        const a = c.acc || 'none';
-        if (a === 'round_glasses') {
-          acc = `<circle cx="40" cy="52" r="7.5" stroke="${ink}" stroke-width="1.8" fill="none"/><circle cx="60" cy="52" r="7.5" stroke="${ink}" stroke-width="1.8" fill="none"/><line x1="47.5" y1="52" x2="52.5" y2="52" stroke="${ink}" stroke-width="1.8"/>`;
-        } else if (a === 'square_glasses') {
-          acc = `<rect x="32" y="46" width="15" height="11" rx="2.5" stroke="${ink}" stroke-width="1.8" fill="none"/><rect x="53" y="46" width="15" height="11" rx="2.5" stroke="${ink}" stroke-width="1.8" fill="none"/><line x1="47" y1="51" x2="53" y2="51" stroke="${ink}" stroke-width="1.8"/>`;
-        } else if (a === 'cateye') {
-          acc = `<path d="M30 47 L46 49 L45 56 Q38 58 32 54 Z" stroke="${ink}" stroke-width="1.8" fill="none"/><path d="M70 47 L54 49 L55 56 Q62 58 68 54 Z" stroke="${ink}" stroke-width="1.8" fill="none"/><line x1="46" y1="50" x2="54" y2="50" stroke="${ink}" stroke-width="1.8"/>`;
-        } else if (a === 'pearls') {
-          acc = `<circle cx="27.5" cy="60" r="2.7" fill="${paper}" stroke="${ink}" stroke-width="1.4"/><circle cx="72.5" cy="60" r="2.7" fill="${paper}" stroke="${ink}" stroke-width="1.4"/>`;
-        } else if (a === 'hoops') {
-          acc = `<circle cx="26.5" cy="62" r="4" fill="none" stroke="${ink}" stroke-width="1.6"/><circle cx="73.5" cy="62" r="4" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
-        } else if (a === 'freckles') {
-          acc = `<circle cx="35" cy="58" r="1" fill="${ink}"/><circle cx="38.5" cy="60" r="1" fill="${ink}"/><circle cx="34" cy="61" r="0.9" fill="${ink}"/><circle cx="65" cy="58" r="1" fill="${ink}"/><circle cx="61.5" cy="60" r="1" fill="${ink}"/><circle cx="66" cy="61" r="0.9" fill="${ink}"/>`;
-        } else if (a === 'beret') {
-          acc = `<path d="M24 34 C26 17 56 12 77 27 C69 32 38 34 24 34 Z" fill="${ink}" stroke="${paper}" stroke-width="1.2"/><line x1="50" y1="15" x2="52" y2="10" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
-        } else if (a === 'headphones') {
-          acc = `<path d="M24 52 C24 22 76 22 76 52" stroke="${ink}" stroke-width="3" fill="none"/><rect x="19" y="47" width="8" height="16" rx="4" fill="${ink}" stroke="${paper}" stroke-width="1.2"/><rect x="73" y="47" width="8" height="16" rx="4" fill="${ink}" stroke="${paper}" stroke-width="1.2"/>`;
-        } else if (a === 'bow') {
-          acc = `<path d="M50 22 L38 15 L40 27 Z M50 22 L62 15 L60 27 Z" fill="${paper}" stroke="${ink}" stroke-width="1.6"/><circle cx="50" cy="22" r="3" fill="${ink}"/>`;
-        } else if (a === 'crown') {
-          acc = `<path d="M36 25 L39 14 L45 20 L50 12 L55 20 L61 14 L64 25 Z" fill="${paper}" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>`;
-        } else if (a === 'stars') {
-          acc = `<path d="M27 59 L28.2 62 L31 62.5 L28.5 64 L29 67 L27 65.2 L25 67 L25.5 64 L23 62.5 L25.8 62 Z" fill="${paper}" stroke="${ink}" stroke-width="1"/><path d="M73 59 L74.2 62 L77 62.5 L74.5 64 L75 67 L73 65.2 L71 67 L71.5 64 L69 62.5 L71.8 62 Z" fill="${paper}" stroke="${ink}" stroke-width="1"/>`;
-        }
-
-        let backdropSvg = '';
-        const bg = c.backdrop || 'plain';
-        if (bg === 'arch') {
-          backdropSvg = `<path d="M12 100 L12 42 C12 18 28 8 50 8 C72 8 88 18 88 42 L88 100" fill="none" stroke="${ink}" stroke-width="1.4" opacity="0.28"/>`;
-        } else if (bg === 'stars') {
-          backdropSvg = `<path d="M16 18 L17.5 22 L21 23 L17.5 24 L16 28 L14.5 24 L11 23 L14.5 22 Z" fill="${ink}" opacity="0.32"/><path d="M84 22 L85.2 25 L88 26 L85.2 27 L84 30 L82.8 27 L80 26 L82.8 25 Z" fill="${ink}" opacity="0.32"/><circle cx="15" cy="68" r="1.5" fill="${ink}" opacity="0.3"/><circle cx="85" cy="64" r="1.5" fill="${ink}" opacity="0.3"/>`;
-        } else if (bg === 'dots') {
-          backdropSvg = `<circle cx="14" cy="16" r="1.6" fill="${ink}" opacity="0.22"/><circle cx="24" cy="12" r="1.2" fill="${ink}" opacity="0.22"/><circle cx="86" cy="16" r="1.6" fill="${ink}" opacity="0.22"/><circle cx="76" cy="12" r="1.2" fill="${ink}" opacity="0.22"/><circle cx="12" cy="78" r="1.4" fill="${ink}" opacity="0.22"/><circle cx="88" cy="78" r="1.4" fill="${ink}" opacity="0.22"/>`;
-        } else if (bg === 'halo') {
-          backdropSvg = `<circle cx="50" cy="48" r="38" fill="none" stroke="${ink}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.32"/>`;
-        } else if (bg === 'frame') {
-          backdropSvg = `<rect x="5" y="5" width="90" height="90" rx="8" fill="none" stroke="${ink}" stroke-width="1.2" opacity="0.28"/><rect x="9" y="9" width="82" height="82" rx="5" fill="none" stroke="${ink}" stroke-width="0.8" opacity="0.22"/>`;
-        }
-
+        const mp = MUSEUM_PORTRAITS.find((m) => m.id === pid) || MUSEUM_PORTRAITS[0];
+        const artObj = (Array.isArray(LOGIN_ARTWORKS) ? LOGIN_ARTWORKS.find((a) => a.slug === mp.slug) : null) || {};
+        const localSrc = './artworks/' + mp.slug;
+        const fbUrl = artObj.fallbackUrl || '';
+        const onErr = fbUrl
+          ? ` onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fbUrl}';}"`
+          : '';
         return (
-          `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">` +
-            `<rect width="100" height="100" fill="${paper}"/>` +
-            backdropSvg +
-            backHair +
-            outfit +
-            `<rect x="43" y="70" width="14" height="12" rx="4" fill="${paper}" stroke="${ink}" stroke-width="1.8"/>` +
-            `<ellipse cx="50" cy="52" rx="21" ry="24" fill="${paper}" stroke="${ink}" stroke-width="2"/>` +
-            frontHair +
-            `<path d="M50 53 L48.5 59 L51.5 59" stroke="${ink}" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-            eyes +
-            mouth +
-            acc +
-          `</svg>`
+          `<div class="museum-avatar frame-${frame} finish-${finish}">` +
+            `<img src="${localSrc}" alt="${escapeHtml(mp.label)}" style="object-position:${mp.pos};"${onErr} />` +
+          `</div>`
         );
       }
 
@@ -14566,139 +14274,93 @@
         if ($('mbnav-avatar-slot')) $('mbnav-avatar-slot').innerHTML = mySvg;
       }
 
-      let draftAvatarCfg = { hair: 'messy', eyes: 'serene', mouth: 'soft', acc: 'none', outfit: 'tee', palette: 'cream' };
+      let draftAvatarCfg = { style: 'museum', portraitId: 'mp_vermeer', finish: 'original', frame: 'gold' };
 
-      function syncAvatarModeUI() {
-        // Estudio dedicado 100% a avatares ilustrados (Fase 3C)
-      }
+      function syncAvatarModeUI() {}
+      function setAvatarStudioTab() {}
 
       function renderAvatarStudio() {
-        syncAvatarModeUI();
         if ($('avatar-studio-stage')) {
           $('avatar-studio-stage').innerHTML = buildInkAvatarSvg(draftAvatarCfg);
         }
-        if ($('illus-hair-grid')) {
-          $('illus-hair-grid').innerHTML = ILLUS_HAIR.map((h) =>
-            '<button type="button" class="illus-option-card' + ((draftAvatarCfg.illusHair || 'wavy_bangs') === h.id ? ' is-selected' : '') + '" data-illus-hair="' + h.id + '">' +
-              '<span class="illus-option-thumb">' + buildIllustratedAvatarSvg(Object.assign({}, draftAvatarCfg, { style: 'illustrated', illusHair: h.id })) + '</span>' +
-              '<span class="illus-option-label">' + escapeHtml(h.label) + '</span>' +
-            '</button>'
+        if ($('museum-portraits-grid')) {
+          $('museum-portraits-grid').innerHTML = MUSEUM_PORTRAITS.map((mp) => {
+            const active = draftAvatarCfg.portraitId === mp.id ? ' is-selected' : '';
+            const preview = buildInkAvatarSvg(Object.assign({}, draftAvatarCfg, { portraitId: mp.id }));
+            return (
+              '<button type="button" class="museum-portrait-btn' + active + '" data-mp-id="' + mp.id + '">' +
+                '<span class="museum-portrait-thumb">' + preview + '</span>' +
+                '<span class="museum-portrait-label">' + escapeHtml(mp.label) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+        }
+        if ($('museum-cameos-grid')) {
+          $('museum-cameos-grid').innerHTML = MUSEUM_CAMEOS.map((mc) => {
+            const active = draftAvatarCfg.portraitId === mc.id ? ' is-selected' : '';
+            const preview = buildInkAvatarSvg(Object.assign({}, draftAvatarCfg, { portraitId: mc.id }));
+            return (
+              '<button type="button" class="museum-portrait-btn' + active + '" data-mp-id="' + mc.id + '">' +
+                '<span class="museum-portrait-thumb">' + preview + '</span>' +
+                '<span class="museum-portrait-label">' + escapeHtml(mc.label) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+        }
+        if ($('museum-finish-pills')) {
+          $('museum-finish-pills').innerHTML = MUSEUM_FINISHES.map((f) =>
+            '<button type="button" class="avatar-trait-pill' + ((draftAvatarCfg.finish || 'original') === f.id ? ' is-selected' : '') + '" data-mp-finish="' + f.id + '">' + escapeHtml(f.label) + '</button>'
           ).join('');
         }
-        if ($('illus-eyes-grid')) {
-          $('illus-eyes-grid').innerHTML = ILLUS_EYES.map((e) =>
-            '<button type="button" class="illus-option-card' + ((draftAvatarCfg.illusEyes || 'intense') === e.id ? ' is-selected' : '') + '" data-illus-eyes="' + e.id + '">' +
-              '<span class="illus-option-thumb">' + buildIllustratedAvatarSvg(Object.assign({}, draftAvatarCfg, { style: 'illustrated', illusEyes: e.id })) + '</span>' +
-              '<span class="illus-option-label">' + escapeHtml(e.label) + '</span>' +
-            '</button>'
+        if ($('museum-frame-pills')) {
+          $('museum-frame-pills').innerHTML = MUSEUM_FRAMES.map((fr) =>
+            '<button type="button" class="avatar-trait-pill' + ((draftAvatarCfg.frame || 'gold') === fr.id ? ' is-selected' : '') + '" data-mp-frame="' + fr.id + '">' + escapeHtml(fr.label) + '</button>'
           ).join('');
         }
-        if ($('illus-outfit-grid')) {
-          $('illus-outfit-grid').innerHTML = ILLUS_OUTFITS.map((o) =>
-            '<button type="button" class="illus-option-card' + ((draftAvatarCfg.illusOutfit || 'turtleneck') === o.id ? ' is-selected' : '') + '" data-illus-outfit="' + o.id + '">' +
-              '<span class="illus-option-thumb">' + buildIllustratedAvatarSvg(Object.assign({}, draftAvatarCfg, { style: 'illustrated', illusOutfit: o.id })) + '</span>' +
-              '<span class="illus-option-label">' + escapeHtml(o.label) + '</span>' +
-            '</button>'
-          ).join('');
-        }
-        if ($('illus-bg-grid')) {
-          $('illus-bg-grid').innerHTML = ILLUS_BGS.map((b) =>
-            '<button type="button" class="illus-option-card' + ((draftAvatarCfg.illusBg || 'swirl') === b.id ? ' is-selected' : '') + '" data-illus-bg="' + b.id + '">' +
-              '<span class="illus-option-thumb">' + buildIllustratedAvatarSvg(Object.assign({}, draftAvatarCfg, { style: 'illustrated', illusBg: b.id })) + '</span>' +
-              '<span class="illus-option-label">' + escapeHtml(b.label) + '</span>' +
-            '</button>'
-          ).join('');
-        }
-        if ($('illus-hair-color-pills')) {
-          $('illus-hair-color-pills').innerHTML = ILLUS_HAIR_COLORS.map((hc) =>
-            '<button type="button" class="avatar-palette-btn' + ((draftAvatarCfg.illusHairColor || 'jet') === hc.id ? ' is-selected' : '') + '" data-illus-hair-color="' + hc.id + '">' +
-              '<span class="avatar-palette-chip" style="background:' + hc.dark + ';border-color:' + hc.mid + ';"></span>' +
-              '<span>' + escapeHtml(hc.label) + '</span>' +
-            '</button>'
-          ).join('');
-        }
-        if ($('illus-mouth-pills')) {
-          $('illus-mouth-pills').innerHTML = ILLUS_MOUTHS.map((m) =>
-            '<button type="button" class="avatar-trait-pill' + ((draftAvatarCfg.illusMouth || 'soft') === m.id ? ' is-selected' : '') + '" data-illus-mouth="' + m.id + '">' + escapeHtml(m.label) + '</button>'
-          ).join('');
-        }
-        if ($('illus-acc-grid')) {
-          $('illus-acc-grid').innerHTML = ILLUS_ACC.map((a) =>
-            '<button type="button" class="illus-option-card' + ((draftAvatarCfg.illusAcc || 'none') === a.id ? ' is-selected' : '') + '" data-illus-acc="' + a.id + '">' +
-              '<span class="illus-option-thumb">' + buildIllustratedAvatarSvg(Object.assign({}, draftAvatarCfg, { style: 'illustrated', illusAcc: a.id })) + '</span>' +
-              '<span class="illus-option-label">' + escapeHtml(a.label) + '</span>' +
-            '</button>'
-          ).join('');
-        }
-        if ($('illus-accent-pills')) {
-          $('illus-accent-pills').innerHTML = ILLUS_ACCENTS.map((a) =>
-            '<button type="button" class="avatar-palette-btn' + ((draftAvatarCfg.illusAccent || 'neon_pink') === a.id ? ' is-selected' : '') + '" data-illus-accent="' + a.id + '">' +
-              '<span class="avatar-palette-chip" style="background:' + a.iris + ';border-color:' + a.streak + ';"></span>' +
-              '<span>' + escapeHtml(a.label) + '</span>' +
-            '</button>'
-          ).join('');
-        }
-        if ($('illus-skin-pills')) {
-          $('illus-skin-pills').innerHTML = ILLUS_SKINS.map((s) =>
-            '<button type="button" class="avatar-palette-btn' + ((draftAvatarCfg.illusSkin || 'porcelain') === s.id ? ' is-selected' : '') + '" data-illus-skin="' + s.id + '">' +
-              '<span class="avatar-palette-chip" style="background:' + s.base + ';border-color:' + s.shade + ';"></span>' +
-              '<span>' + escapeHtml(s.label) + '</span>' +
-            '</button>'
-          ).join('') +
-          '<button type="button" class="avatar-trait-pill' + (draftAvatarCfg.illusBlush ? ' is-selected' : '') + '" data-illus-blush="toggle">Rubor y lunar</button>' +
-          '<button type="button" class="avatar-trait-pill' + (draftAvatarCfg.illusFreckles ? ' is-selected' : '') + '" data-illus-freckles="toggle">Pecas</button>';
-        }
-        if ($('avatar-hair-grid')) {
-          $('avatar-hair-grid').innerHTML = AVATAR_HAIR_STYLES.map((h) =>
-            '<button type="button" class="avatar-card-option' + (draftAvatarCfg.hair === h.id ? ' is-selected' : '') + '" data-av-hair="' + h.id + '">' +
-              '<span class="avatar-card-thumb">' + buildInkAvatarSvg(Object.assign({}, draftAvatarCfg, { hair: h.id })) + '</span>' +
-              '<span class="avatar-card-label">' + escapeHtml(h.label) + '</span>' +
-            '</button>'
-          ).join('');
-        }
-        if ($('avatar-eyes-pills')) {
-          $('avatar-eyes-pills').innerHTML = AVATAR_EYES.map((e) =>
-            '<button type="button" class="avatar-trait-pill' + (draftAvatarCfg.eyes === e.id ? ' is-selected' : '') + '" data-av-eyes="' + e.id + '">' + escapeHtml(e.label) + '</button>'
-          ).join('');
-        }
-        if ($('avatar-mouth-pills')) {
-          $('avatar-mouth-pills').innerHTML = AVATAR_MOUTHS.map((m) =>
-            '<button type="button" class="avatar-trait-pill' + (draftAvatarCfg.mouth === m.id ? ' is-selected' : '') + '" data-av-mouth="' + m.id + '">' + escapeHtml(m.label) + '</button>'
-          ).join('');
-        }
-        if ($('avatar-acc-pills')) {
-          $('avatar-acc-pills').innerHTML = AVATAR_ACCESSORIES.map((a) =>
-            '<button type="button" class="avatar-trait-pill' + (draftAvatarCfg.acc === a.id ? ' is-selected' : '') + '" data-av-acc="' + a.id + '">' + escapeHtml(a.label) + '</button>'
-          ).join('');
-        }
-        if ($('avatar-outfit-pills')) {
-          $('avatar-outfit-pills').innerHTML = AVATAR_OUTFITS.map((o) =>
-            '<button type="button" class="avatar-trait-pill' + (draftAvatarCfg.outfit === o.id ? ' is-selected' : '') + '" data-av-outfit="' + o.id + '">' + escapeHtml(o.label) + '</button>'
-          ).join('');
-        }
-        if ($('avatar-bg-pills')) {
-          $('avatar-bg-pills').innerHTML = AVATAR_BACKDROPS.map((b) =>
-            '<button type="button" class="avatar-trait-pill' + ((draftAvatarCfg.backdrop || 'plain') === b.id ? ' is-selected' : '') + '" data-av-bg="' + b.id + '">' + escapeHtml(b.label) + '</button>'
-          ).join('');
-        }
-        if ($('avatar-palette-pills')) {
-          $('avatar-palette-pills').innerHTML = AVATAR_PALETTES.map((p) =>
-            '<button type="button" class="avatar-palette-btn' + (draftAvatarCfg.palette === p.id ? ' is-selected' : '') + '" data-av-pal="' + p.id + '">' +
-              '<span class="avatar-palette-chip" style="background:' + p.paper + ';border-color:' + p.ink + ';"></span>' +
-              '<span>' + escapeHtml(p.label) + '</span>' +
-            '</button>'
-          ).join('');
-        }
-        renderAppThemeSwatches();
       }
 
-      function setAvatarStudioTab(tabId) {
-        if (!$('profile-avatar-dialog')) return;
-        $('profile-avatar-dialog').querySelectorAll('[data-av-tab]').forEach((b) => {
-          b.classList.toggle('is-active', b.dataset.avTab === tabId);
+      if ($('profile-avatar-dialog')) {
+        $('profile-avatar-dialog').addEventListener('click', (ev) => {
+          const pBtn = ev.target.closest('[data-mp-id]');
+          if (pBtn) {
+            draftAvatarCfg.portraitId = pBtn.dataset.mpId;
+            renderAvatarStudio();
+            return;
+          }
+          const fBtn = ev.target.closest('[data-mp-finish]');
+          if (fBtn) {
+            draftAvatarCfg.finish = fBtn.dataset.mpFinish;
+            renderAvatarStudio();
+            return;
+          }
+          const frBtn = ev.target.closest('[data-mp-frame]');
+          if (frBtn) {
+            draftAvatarCfg.frame = frBtn.dataset.mpFrame;
+            renderAvatarStudio();
+            return;
+          }
         });
-        $('profile-avatar-dialog').querySelectorAll('[data-av-panel]').forEach((p) => {
-          p.classList.toggle('hidden', p.dataset.avPanel !== tabId);
+      }
+
+      if ($('btn-avatar-randomize')) {
+        $('btn-avatar-randomize').addEventListener('click', () => {
+          const pool = MUSEUM_PORTRAITS.concat(MUSEUM_CAMEOS);
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          draftAvatarCfg.portraitId = pick.id;
+          draftAvatarCfg.finish = MUSEUM_FINISHES[Math.floor(Math.random() * MUSEUM_FINISHES.length)].id;
+          renderAvatarStudio();
+        });
+      }
+
+      if ($('btn-save-avatar-studio')) {
+        $('btn-save-avatar-studio').addEventListener('click', () => {
+          try {
+            localStorage.setItem(getAvatarStorageKey(state.role || 'u1'), JSON.stringify(draftAvatarCfg));
+          } catch (_) {}
+          refreshAllAvatarBadges();
+          if (state.mainNav === 'history') renderBookshelf();
+          if ($('profile-avatar-dialog').open) $('profile-avatar-dialog').close();
+          showToast('Retrato de museo guardado.');
         });
       }
 
@@ -14932,43 +14594,6 @@
           if (avPalBtn) { draftAvatarCfg.palette = avPalBtn.dataset.avPal; renderAvatarStudio(); return; }
         });
       }
-      if ($('btn-avatar-randomize')) {
-        $('btn-avatar-randomize').addEventListener('click', () => {
-          const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
-          draftAvatarCfg = Object.assign({}, draftAvatarCfg, {
-            hair: pick(AVATAR_HAIR_STYLES),
-            eyes: pick(AVATAR_EYES),
-            mouth: pick(AVATAR_MOUTHS),
-            acc: pick(AVATAR_ACCESSORIES),
-            outfit: pick(AVATAR_OUTFITS),
-            backdrop: pick(AVATAR_BACKDROPS),
-            palette: pick(AVATAR_PALETTES),
-            illusHair: pick(ILLUS_HAIR),
-            illusHairColor: pick(ILLUS_HAIR_COLORS),
-            illusEyes: pick(ILLUS_EYES),
-            illusMouth: pick(ILLUS_MOUTHS),
-            illusOutfit: pick(ILLUS_OUTFITS),
-            illusAcc: pick(ILLUS_ACC),
-            illusBg: pick(ILLUS_BGS),
-            illusAccent: pick(ILLUS_ACCENTS),
-            illusSkin: pick(ILLUS_SKINS),
-            illusBlush: Math.random() > 0.5,
-            illusFreckles: Math.random() > 0.72
-          });
-          renderAvatarStudio();
-        });
-      }
-      if ($('btn-save-avatar')) {
-        $('btn-save-avatar').addEventListener('click', () => {
-          try {
-            localStorage.setItem(getAvatarStorageKey(state.role || 'u1'), JSON.stringify(draftAvatarCfg));
-          } catch (_) {}
-          refreshAllAvatarBadges();
-          renderContinueReadingHero();
-          $('profile-avatar-dialog').close();
-          showToast('Avatar y ajustes guardados.');
-        });
-      }
       if ($('btn-profile-open-libs')) {
         $('btn-profile-open-libs').addEventListener('click', () => {
           $('profile-avatar-dialog').close();
@@ -14980,6 +14605,28 @@
       // ======================================================================
       const ART_BG_ENABLED_KEY = 'in_folio_art_bg_v1';
       const ART_BG_SLUG_KEY = 'in_folio_art_bg_slug_v1';
+      const ART_BG_ROTATE_KEY = 'in_folio_art_bg_rotate_v1';
+      let artBgRotateTimer = null;
+
+      function getSavedArtBgRotate() {
+        try { return localStorage.getItem(ART_BG_ROTATE_KEY) === 'on'; } catch (_) { return false; }
+      }
+
+      function syncArtBgRotationTimer(isOn) {
+        if (artBgRotateTimer) { clearInterval(artBgRotateTimer); artBgRotateTimer = null; }
+        const rotOn = Boolean(isOn && getSavedArtBgRotate());
+        if ($('art-bg-rotate-row')) $('art-bg-rotate-row').classList.toggle('hidden', !isOn);
+        if ($('toggle-art-bg-rotate')) $('toggle-art-bg-rotate').checked = getSavedArtBgRotate();
+        if (rotOn && LOGIN_ARTWORKS.length > 1) {
+          artBgRotateTimer = setInterval(() => {
+            if (document.hidden || !getSavedArtBgEnabled() || !getSavedArtBgRotate()) return;
+            const cur = getSavedArtBgArtwork();
+            const idx = cur ? LOGIN_ARTWORKS.findIndex((a) => a.slug === cur.slug) : -1;
+            const next = LOGIN_ARTWORKS[(idx + 1) % LOGIN_ARTWORKS.length];
+            applyAppArtBackdrop(true, next);
+          }, 240000);
+        }
+      }
 
       function getSavedArtBgEnabled() {
         try { return localStorage.getItem(ART_BG_ENABLED_KEY) === 'on'; } catch (_) { return false; }
@@ -15013,6 +14660,7 @@
             : 'Desactivado · fondo limpio del tema';
         }
         renderArtBgGallery(isOn, art);
+        syncArtBgRotationTimer(isOn);
         const img = $('app-art-backdrop-img');
         if (!img || !isOn || !art) return;
         const localSrc = './artworks/' + art.slug;
@@ -15107,7 +14755,22 @@
 
       document.documentElement.setAttribute('data-main-nav', state.mainNav || 'books');
       applyAppPalette(getSavedAppPaletteId());
-      applyAppArtBackdrop(getSavedArtBgEnabled());
+      if ($('toggle-art-bg-rotate')) {
+        $('toggle-art-bg-rotate').addEventListener('change', (ev) => {
+          const rotOn = Boolean(ev.target.checked);
+          try { localStorage.setItem(ART_BG_ROTATE_KEY, rotOn ? 'on' : 'off'); } catch (_) {}
+          syncArtBgRotationTimer(getSavedArtBgEnabled());
+          if (rotOn) showToast('Rotación automática de obras activada.');
+        });
+      }
+
+      const initArtOn = getSavedArtBgEnabled();
+      let initArtObj = getSavedArtBgArtwork();
+      if (initArtOn && getSavedArtBgRotate() && LOGIN_ARTWORKS.length > 1) {
+        const curIdx = initArtObj ? LOGIN_ARTWORKS.findIndex((a) => a.slug === initArtObj.slug) : -1;
+        initArtObj = LOGIN_ARTWORKS[(curIdx + 1) % LOGIN_ARTWORKS.length];
+      }
+      applyAppArtBackdrop(initArtOn, initArtObj);
       refreshAllAvatarBadges();
 
       // Detectar enlace de invitación (?invite=PIN) o restaurar sesión guardada
