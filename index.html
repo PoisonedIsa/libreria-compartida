@@ -7591,31 +7591,42 @@
 #btn-reader-jump-back.reader-jump-back-pill {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 4px 6px !important;
+  gap: 4px;
+  padding: 4px 5px !important;
   border-radius: 999px;
+  background: var(--surface-card) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--ink-primary) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
 }
 #btn-reader-jump-back .rjb-btn {
   border: none;
   background: transparent;
-  color: inherit;
+  color: var(--ink-primary);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  padding: 6px 11px;
+  letter-spacing: 0.01em;
+  padding: 6px 12px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
+  transition: opacity 120ms ease, background 120ms ease;
+}
+#btn-reader-jump-back .rjb-return:active {
+  background: var(--surface-subtle, rgba(127, 127, 127, 0.14));
 }
 #btn-reader-jump-back .rjb-pin {
-  background: var(--accent, #8b4a4a);
-  color: #fff;
+  background: var(--accent-burgundy) !important;
+  color: var(--on-accent, #FBF8F1) !important;
 }
 #btn-reader-jump-back .rjb-sep {
   width: 1px;
-  height: 16px;
-  background: currentColor;
-  opacity: 0.22;
+  height: 15px;
+  background: var(--border-strong);
+  opacity: 0.7;
 }
 </style>
 </head>
@@ -15169,7 +15180,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.12.7';
+      const APP_VERSION = 'v3.12.8';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
