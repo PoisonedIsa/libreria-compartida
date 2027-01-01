@@ -7449,6 +7449,25 @@
       border-color: color-mix(in srgb, var(--accent-burgundy) 58%, var(--border-hairline)) !important;
       background: color-mix(in srgb, var(--accent-burgundy) 14%, var(--surface-card)) !important;
     }
+
+    /* ======================================================================
+       FASE 7A.4 (v3.12.4): CONTRASTE DE TODOS LOS COLORES Y BOTONES DE NOTA
+       ====================================================================== */
+    .filter-pill.active,
+    html[data-app-theme="dark"] .filter-pill.active {
+      background: var(--accent-burgundy) !important;
+      color: var(--on-accent, #FBF8F1) !important;
+      border-color: var(--accent-burgundy) !important;
+      font-weight: 600 !important;
+    }
+    .sticky-note .sticky-thread-actions {
+      gap: 0.34rem !important;
+    }
+    .sticky-note .sticky-thread-actions .btn {
+      padding: 0.42rem 0.58rem !important;
+      font-size: 0.78rem !important;
+      min-width: 0;
+    }
   </style>
 </head>
 <body>
@@ -10924,17 +10943,37 @@
 
           await state.epubBook.ready;
           const locKey = 'lc_epub_locs_' + book.book_id;
+          const cfiKey = 'lc_last_cfi_' + book.book_id;
           const savedLocs = localStorage.getItem(locKey);
+          const savedCfi = localStorage.getItem(cfiKey);
+          let hasLocs = false;
           if (savedLocs) {
-            try { state.epubBook.locations.load(savedLocs); } catch (e) { await state.epubBook.locations.generate(1200); }
-          } else {
-            await state.epubBook.locations.generate(1200);
-            try { localStorage.setItem(locKey, state.epubBook.locations.save()); } catch (e) {}
+            try {
+              state.epubBook.locations.load(savedLocs);
+              hasLocs = true;
+            } catch (e) {}
           }
 
-          let startTarget;
-          if (state.currentPct > 0.5) {
+          let startTarget = savedCfi || undefined;
+          if (!startTarget && hasLocs && state.currentPct > 0.5) {
             startTarget = state.epubBook.locations.cfiFromPercentage(state.currentPct / 100);
+          }
+
+          if (!hasLocs) {
+            const targetBook = state.epubBook;
+            const targetPct = state.currentPct;
+            setTimeout(() => {
+              if (state.epubBook !== targetBook) return;
+              targetBook.locations.generate(1400).then(() => {
+                try { localStorage.setItem(locKey, targetBook.locations.save()); } catch (_) {}
+                if (!savedCfi && targetPct > 0.5 && state.epubBook === targetBook && state.rendition && state.currentPct < 1) {
+                  try {
+                    const cfi = targetBook.locations.cfiFromPercentage(targetPct / 100);
+                    if (cfi) state.rendition.display(cfi);
+                  } catch (_) {}
+                }
+              }).catch(() => {});
+            }, 350);
           }
           showBookLoadingOverlay(book, 'Renderizando páginas...');
           await mountRendition(startTarget);
@@ -11199,12 +11238,16 @@
         } catch (e) {}
 
         const viewerEl = $('epub-viewer');
+        const stageEl = document.querySelector('.reader-stage');
         const marginKey = Number(state.typo.margin) || 16;
-        const outerPad = marginKey <= 8 ? 4 : (marginKey >= 24 ? 32 : 18);
+        const stagePad = marginKey <= 8 ? 4 : (marginKey >= 24 ? 30 : 16);
         if (viewerEl) {
-          viewerEl.style.boxSizing = 'border-box';
-          viewerEl.style.paddingLeft = outerPad + 'px';
-          viewerEl.style.paddingRight = outerPad + 'px';
+          viewerEl.style.paddingLeft = '0px';
+          viewerEl.style.paddingRight = '0px';
+        }
+        if (stageEl) {
+          stageEl.style.paddingLeft = stagePad + 'px';
+          stageEl.style.paddingRight = stagePad + 'px';
         }
         state.rendition.themes.default({
           'html': {
@@ -11216,8 +11259,9 @@
             'font-family': fontStack + ' !important',
             'font-size': '1rem !important',
             'line-height': String(state.typo.lineHeight) + ' !important',
-            'padding-left': (state.typo.flow === 'scrolled' ? outerPad : 6) + 'px !important',
-            'padding-right': (state.typo.flow === 'scrolled' ? outerPad : 6) + 'px !important'
+            'padding-left': '8px !important',
+            'padding-right': '8px !important',
+            'box-sizing': 'border-box !important'
           },
           'p, li, blockquote': {
             'font-family': fontStack + ' !important',
@@ -11300,6 +11344,9 @@
 
         if (location.start.cfi) {
           state.currentCfi = location.start.cfi;
+        if (state.selectedBook && state.selectedBook.book_id && state.currentCfi) {
+          try { localStorage.setItem('lc_last_cfi_' + state.selectedBook.book_id, state.currentCfi); } catch (_) {}
+        }
         }
         let pct = state.currentPct;
         if (state.epubBook.locations && state.epubBook.locations.length() > 0 && location.start.cfi) {
@@ -11397,6 +11444,15 @@
             );
           } catch (e) {}
         });
+
+        try {
+          const views = state.rendition.views && state.rendition.views();
+          if (views && typeof views.forEach === 'function') {
+            views.forEach((v) => {
+              if (v && v.pane && typeof v.pane.render === 'function') v.pane.render();
+            });
+          }
+        } catch (e) {}
 
         const contentsList = state.rendition.getContents ? state.rendition.getContents() : [];
         const matchedIds = new Set();
@@ -11900,7 +11956,7 @@
             '<div class="sticky-thread-foot">' +
               (note.chapter_title ? '<span class="sticky-thread-chapter">Capítulo: ' + escapeHtml(note.chapter_title) + '</span>' : '') +
               '<div class="sticky-thread-actions">' +
-                '<button type="button" id="btn-memory-thread-note" class="btn btn-secondary btn-sm">Guardar recuerdo</button>' +
+                '<button type="button" id="btn-memory-thread-note" class="btn btn-secondary btn-sm">Recuerdo</button>' +
                 (canDeleteNote(note) ? '<button type="button" id="btn-edit-thread-note" class="btn btn-ghost btn-sm">Editar</button>' : '') +
                 (canDeleteNote(note) ? '<button type="button" id="btn-delete-thread-note" class="btn btn-ghost btn-sm sticky-thread-del">Eliminar</button>' : '') +
               '</div>' +
@@ -14361,12 +14417,14 @@
           state.typo.margin = Number(marginBtn.dataset.setMargin);
           saveTypo();
           applyReaderTheme();
-          if (state.rendition && typeof state.rendition.resize === 'function') {
-            try {
-              const v = $('epub-viewer');
-              if (v) state.rendition.resize(v.clientWidth, v.clientHeight);
-            } catch (_) {}
-          }
+          requestAnimationFrame(() => {
+            if (state.rendition && typeof state.rendition.resize === 'function') {
+              try {
+                const v = $('epub-viewer');
+                if (v) state.rendition.resize(v.clientWidth, v.clientHeight);
+              } catch (_) {}
+            }
+          });
         }
       });
 
@@ -14728,7 +14786,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.12.3';
+      const APP_VERSION = 'v3.12.4';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
