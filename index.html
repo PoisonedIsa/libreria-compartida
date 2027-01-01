@@ -7468,6 +7468,36 @@
       font-size: 0.78rem !important;
       min-width: 0;
     }
+
+    /* ======================================================================
+       FASE 7A.5 (v3.12.5): DEJAR NOTA Y BARRA FLOTANTE AL TEMA + GUÍA SCROLL
+       ====================================================================== */
+    .selection-fab {
+      background: color-mix(in srgb, var(--surface-card) 96%, var(--surface-paper)) !important;
+      color: var(--ink-primary) !important;
+      border: 1px solid color-mix(in srgb, var(--accent-burgundy) 40%, var(--border-strong)) !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38) !important;
+    }
+    .selection-fab .btn-ghost {
+      color: var(--ink-secondary) !important;
+      border-color: var(--border-hairline) !important;
+    }
+    html[data-app-theme="dark"] .tag-option {
+      background: color-mix(in srgb, var(--surface-parchment) 75%, var(--surface-card)) !important;
+      color: var(--ink-primary) !important;
+      border-color: var(--border-hairline) !important;
+    }
+    html[data-app-theme="dark"] .tag-option.active {
+      background: color-mix(in srgb, var(--tag-border, var(--accent-burgundy)) 22%, var(--surface-card)) !important;
+      border-color: var(--tag-border, var(--accent-burgundy)) !important;
+      color: var(--ink-primary) !important;
+    }
+    .paginated-tap-guide.is-scroll-guide {
+      grid-template-columns: 1fr 1fr !important;
+    }
+    .paginated-tap-guide.is-scroll-guide #guide-col-right {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -7801,6 +7831,21 @@
           </button>
         </div>
       </div>
+
+      <div class="typo-section">
+        <span class="typo-label">Estilo de marca</span>
+        <div class="segmented-row">
+          <button type="button" class="seg-btn seg-icon-btn" data-set-mark-style="underline" title="Subrayado limpio" aria-label="Subrayado">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15L12 5l6 10"/><line x1="8.5" y1="12" x2="15.5" y2="12"/><line x1="4" y1="19" x2="20" y2="19" stroke-width="2.2"/></svg>
+          </button>
+          <button type="button" class="seg-btn seg-icon-btn" data-set-mark-style="dotted" title="Subrayado punteado" aria-label="Subrayado punteado">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15L12 5l6 10"/><line x1="8.5" y1="12" x2="15.5" y2="12"/><line x1="4" y1="19" x2="20" y2="19" stroke-width="2.2" stroke-dasharray="1.6 3.2"/></svg>
+          </button>
+          <button type="button" class="seg-btn seg-icon-btn" data-set-mark-style="highlight" title="Resaltado clásico" aria-label="Resaltado">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3" fill="currentColor" opacity="0.24" stroke="none"/><path d="M7 15.5L12 7l5 8.5"/><line x1="9" y1="13" x2="15" y2="13"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
 
     <div class="reader-stage">
@@ -7812,19 +7857,19 @@
         <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
       <div id="paginated-tap-guide" class="paginated-tap-guide hidden" role="status" aria-live="polite">
-        <div class="tap-zone-col">
-          <span class="tap-zone-icon">‹</span>
-          <span class="tap-zone-title">Anterior</span>
-          <span class="tap-zone-sub">Toca a la izquierda</span>
+        <div class="tap-zone-col" id="guide-col-left">
+          <span class="tap-zone-icon" id="guide-ico-left">←</span>
+          <span class="tap-zone-title" id="guide-title-left">Anterior</span>
+          <span class="tap-zone-sub" id="guide-sub-left">Desliza a la derecha</span>
         </div>
-        <div class="tap-zone-col is-center">
-          <span class="tap-zone-title">Menú</span>
-          <span class="tap-zone-sub">Toca al centro · Mantén presionado para agregar nota</span>
+        <div class="tap-zone-col is-center" id="guide-col-center">
+          <span class="tap-zone-title" id="guide-title-center">Lectura y notas</span>
+          <span class="tap-zone-sub" id="guide-sub-center">Toca para menú · Mantén presionado para dejar nota</span>
         </div>
-        <div class="tap-zone-col">
-          <span class="tap-zone-icon">›</span>
-          <span class="tap-zone-title">Siguiente</span>
-          <span class="tap-zone-sub">Toca a la derecha</span>
+        <div class="tap-zone-col" id="guide-col-right">
+          <span class="tap-zone-icon" id="guide-ico-right">→</span>
+          <span class="tap-zone-title" id="guide-title-right">Siguiente</span>
+          <span class="tap-zone-sub" id="guide-sub-right">Desliza a la izquierda</span>
         </div>
       </div>
     </div>
@@ -10656,19 +10701,27 @@
         state.selectedBook = book;
 
         $('detail-title').textContent = book.titulo;
-        $('book-detail-body').innerHTML = '<p style="color:var(--ink-muted);">Cargando ficha y notas desbloqueadas...</p>';
-        $('book-detail-foot').innerHTML = '';
-        $('book-detail-dialog').showModal();
-
         const bdCacheKey = 'lc_bookdata_' + bookId + '_' + state.role;
         let bookData = readLocalCache(bdCacheKey);
         if (bookData) state.bookData = bookData;
-        try {
-          bookData = await apiGet({ action: 'get_book_data', pin: state.pin, book_id: bookId });
-          state.bookData = bookData;
-          writeLocalCache(bdCacheKey, bookData);
-        } catch (err) {
-          if (!bookData) showToast(err.message);
+        if (!$('book-detail-dialog').open) $('book-detail-dialog').showModal();
+
+        // Actualizar en segundo plano sin bloquear la apertura inmediata de la ficha
+        if (!arguments[1]) {
+          apiGet({ action: 'get_book_data', pin: state.pin, book_id: bookId }).then((fresh) => {
+            if (!fresh) return;
+            const prevNotes = bookData ? (bookData.notes || []).length : -1;
+            const nextNotes = (fresh.notes || []).length;
+            state.bookData = fresh;
+            writeLocalCache(bdCacheKey, fresh);
+            if ($('book-detail-dialog').open && state.selectedBook && state.selectedBook.book_id === bookId) {
+              const nbBtn = $('btn-detail-notebook');
+              if (nbBtn) nbBtn.textContent = 'Cuaderno (' + nextNotes + ')';
+              if (prevNotes !== nextNotes || !bookData) {
+                openBookDetail(bookId, true);
+              }
+            }
+          }).catch(() => {});
         }
 
         const meta = book.metadata || {};
@@ -10978,7 +11031,7 @@
           showBookLoadingOverlay(book, 'Renderizando páginas...');
           await mountRendition(startTarget);
           hideBookLoadingOverlay();
-          if (state.typo.flow === 'paginated') showPaginatedTapGuide();
+          showPaginatedTapGuide();
           $('reader-sync-status').textContent = 'Sincronizado';
         } catch (err) {
           hideBookLoadingOverlay();
@@ -11004,18 +11057,35 @@
         }, 360);
       }
       function showPaginatedTapGuide() {
-        if (state.typo.flow !== 'paginated') return;
         const ded = $('dedication-overlay');
         if (ded && !ded.classList.contains('hidden')) return;
         const el = $('paginated-tap-guide');
         if (!el) return;
+        const isScrolled = state.typo.flow === 'scrolled';
+        el.classList.toggle('is-scroll-guide', isScrolled);
+        if (isScrolled) {
+          if ($('guide-ico-left')) $('guide-ico-left').textContent = '↕';
+          if ($('guide-title-left')) $('guide-title-left').textContent = 'Scroll continuo';
+          if ($('guide-sub-left')) $('guide-sub-left').textContent = 'Desliza arriba o abajo para leer';
+          if ($('guide-title-center')) $('guide-title-center').textContent = 'Menú y notas';
+          if ($('guide-sub-center')) $('guide-sub-center').textContent = 'Toca para menú · Mantén presionado para dejar nota';
+        } else {
+          if ($('guide-ico-left')) $('guide-ico-left').textContent = '←';
+          if ($('guide-title-left')) $('guide-title-left').textContent = 'Anterior';
+          if ($('guide-sub-left')) $('guide-sub-left').textContent = 'Desliza a la derecha';
+          if ($('guide-title-center')) $('guide-title-center').textContent = 'Lectura y notas';
+          if ($('guide-sub-center')) $('guide-sub-center').textContent = 'Toca para menú · Mantén presionado para dejar nota';
+          if ($('guide-ico-right')) $('guide-ico-right').textContent = '→';
+          if ($('guide-title-right')) $('guide-title-right').textContent = 'Siguiente';
+          if ($('guide-sub-right')) $('guide-sub-right').textContent = 'Desliza a la izquierda';
+        }
         clearTimeout(paginatedGuideTimer);
         clearTimeout(paginatedGuideHideTimer);
         el.classList.remove('hidden');
         requestAnimationFrame(() => el.classList.add('is-visible'));
         paginatedGuideTimer = setTimeout(() => {
           hidePaginatedTapGuide();
-        }, 2500);
+        }, 2400);
       }
 
       async function mountRendition(targetCfi) {
@@ -11085,20 +11155,8 @@
           const globalX = rect ? (rect.left + clientX) : clientX;
           const ratio = globalX / Math.max(1, window.innerWidth);
 
-          if (state.typo.flow === 'scrolled') {
-            if ($('reader-view').classList.contains('distraction-free') && ratio > 0.2 && ratio < 0.8) {
-              $('reader-view').classList.toggle('fs-ui-visible');
-            }
-            return;
-          }
-
-          if (ratio <= 0.30) {
-            $('reader-view').classList.remove('fs-ui-visible');
-            if (state.rendition) state.rendition.prev();
-          } else if (ratio >= 0.70) {
-            $('reader-view').classList.remove('fs-ui-visible');
-            if (state.rendition) state.rendition.next();
-          } else if ($('reader-view').classList.contains('distraction-free')) {
+          // Paginado ahora navega solo al deslizar (swipe), evitando cambios accidentales al tocar
+          if ($('reader-view').classList.contains('distraction-free')) {
             $('reader-view').classList.toggle('fs-ui-visible');
           }
         };
@@ -11120,7 +11178,7 @@
           const dy = touch.clientY - startY;
           const dt = Date.now() - startTime;
 
-          if (state.typo.flow !== 'scrolled' && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (state.typo.flow !== 'scrolled' && Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.25) {
             lastTouchTapAt = Date.now();
             if (dx < 0) state.rendition && state.rendition.next();
             else state.rendition && state.rendition.prev();
@@ -11175,6 +11233,10 @@
         });
         document.querySelectorAll('[data-set-margin]').forEach((b) => {
           b.classList.toggle('active', Number(b.dataset.setMargin) === Number(state.typo.margin));
+        });
+        const curMarkStyle = state.typo.markStyle || 'underline';
+        document.querySelectorAll('[data-set-mark-style]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.setMarkStyle === curMarkStyle);
         });
       }
 
@@ -11421,48 +11483,64 @@
       // ======================================================================
       // RESALTADO DE NOTAS CON COLORES POR ETIQUETA
       // ======================================================================
+      function applyMarkVisualStyle(markEl, hexColor, styleMode) {
+        const mode = styleMode || (state.typo && state.typo.markStyle) || 'underline';
+        markEl.style.color = 'inherit';
+        markEl.style.cursor = 'pointer';
+        markEl.style.padding = '0 1px';
+        if (mode === 'dotted') {
+          markEl.style.backgroundColor = 'transparent';
+          markEl.style.borderBottom = '2px dotted ' + hexColor;
+          markEl.style.borderRadius = '0';
+        } else if (mode === 'highlight') {
+          markEl.style.backgroundColor = hexColor + '48';
+          markEl.style.borderBottom = 'none';
+          markEl.style.borderRadius = '3px';
+        } else {
+          markEl.style.backgroundColor = hexColor + '1A';
+          markEl.style.borderBottom = '2px solid ' + hexColor;
+          markEl.style.borderRadius = '2px';
+        }
+      }
+
       function paintVisibleNoteHighlights() {
         if (!state.rendition || !state.bookData) return;
         const notes = state.bookData.notes || [];
-        const isDark = state.typo.theme === 'dark';
+        const markStyle = (state.typo && state.typo.markStyle) || 'underline';
+        const notesById = new Map(notes.map((n) => [String(n.note_id), n]));
 
+        // Limpiar capas SVG antiguas de epub.js para usar marcas DOM instantáneas y estilizadas
         notes.forEach((note) => {
-          if (!note.epub_cfi) return;
-          const slot = resolveNoteTag(note);
-          try { state.rendition.annotations.remove(note.epub_cfi, 'highlight'); } catch (e) {}
-          try {
-            state.rendition.annotations.highlight(
-              note.epub_cfi,
-              { note_id: note.note_id },
-              () => openNoteThreadDialog(note),
-              'lc-cfi-hl',
-              {
-                fill: slot.color,
-                'fill-opacity': isDark ? '0.42' : '0.34',
-                'mix-blend-mode': isDark ? 'screen' : 'multiply'
-              }
-            );
-          } catch (e) {}
-        });
-
-        try {
-          const views = state.rendition.views && state.rendition.views();
-          if (views && typeof views.forEach === 'function') {
-            views.forEach((v) => {
-              if (v && v.pane && typeof v.pane.render === 'function') v.pane.render();
-            });
+          if (note.epub_cfi) {
+            try { state.rendition.annotations.remove(note.epub_cfi, 'highlight'); } catch (e) {}
           }
-        } catch (e) {}
+        });
 
         const contentsList = state.rendition.getContents ? state.rendition.getContents() : [];
         const matchedIds = new Set();
         contentsList.forEach((contents) => {
           const doc = contents.document;
           if (!doc || !doc.body) return;
+
+          // Actualizar estilo de marcas ya pintadas (al cambiar entre Subrayado / Punteado / Resaltado o cambiar colores)
+          doc.querySelectorAll('mark.lc-text-mark[data-lc-note-id]').forEach((m) => {
+            const nid = m.dataset.lcNoteId;
+            const found = notesById.get(String(nid));
+            if (found) {
+              const slot = resolveNoteTag(found);
+              applyMarkVisualStyle(m, slot.color, markStyle);
+              matchedIds.add(found.note_id);
+            }
+          });
+
+          // Pintar instantáneamente cualquier nota nueva (web o Kindle) cuyo texto esté en la vista actual
           notes.forEach((note) => {
-            if (note.epub_cfi) { matchedIds.add(note.note_id); return; }
-            if (doc.querySelector('[data-lc-note-id="' + note.note_id + '"]')) { matchedIds.add(note.note_id); return; }
-            if (note.quote_text && note.quote_text.length >= 4 && highlightTextInDocument(doc, note)) {
+            if (matchedIds.has(note.note_id)) return;
+            if (doc.querySelector('[data-lc-note-id="' + note.note_id + '"]')) {
+              matchedIds.add(note.note_id);
+              return;
+            }
+            if (note.quote_text && note.quote_text.length >= 2 && highlightTextInDocument(doc, note)) {
               matchedIds.add(note.note_id);
             }
           });
@@ -11534,7 +11612,7 @@
         const fullNorm = normalizeMatchText(rawQuote);
         const words = fullNorm.split(' ').filter(Boolean);
         const candidates = [];
-        if (fullNorm.length >= 3) candidates.push(fullNorm);
+        if (fullNorm.length >= 2) candidates.push(fullNorm);
         if (fullNorm.length > 65) candidates.push(fullNorm.slice(0, 65).trim());
         if (words.length >= 6) candidates.push(words.slice(0, 6).join(' '));
         if (words.length >= 4) candidates.push(words.slice(0, 4).join(' '));
@@ -11542,7 +11620,7 @@
         let matchIdx = -1;
         let matchLen = 0;
         for (const cand of candidates) {
-          if (!cand || cand.length < 3) continue;
+          if (!cand || cand.length < 2) continue;
           const pos = flat.indexOf(cand);
           if (pos !== -1) {
             matchIdx = pos;
@@ -11577,10 +11655,7 @@
             const mark = doc.createElement('mark');
             mark.className = 'lc-text-mark';
             mark.dataset.lcNoteId = note.note_id;
-            mark.style.backgroundColor = slot.color + '55';
-            mark.style.borderBottom = '1.5px solid ' + slot.color;
-            mark.style.color = 'inherit';
-            mark.style.cursor = 'pointer';
+            applyMarkVisualStyle(mark, slot.color, state.typo && state.typo.markStyle);
             mark.addEventListener('click', (ev) => {
               ev.preventDefault();
               ev.stopPropagation();
@@ -11720,8 +11795,19 @@
           if (state.bookData) {
             const idx = state.bookData.notes.findIndex((n) => n.note_id === tempId);
             if (idx !== -1) {
-              if (res && res.note) state.bookData.notes[idx] = res.note;
-              else delete state.bookData.notes[idx]._pending;
+              if (res && res.note) {
+                state.bookData.notes[idx] = res.note;
+                if (state.rendition && state.rendition.getContents) {
+                  state.rendition.getContents().forEach((c) => {
+                    if (!c.document) return;
+                    c.document.querySelectorAll('[data-lc-note-id="' + tempId + '"]').forEach((m) => {
+                      m.dataset.lcNoteId = res.note.note_id;
+                    });
+                  });
+                }
+              } else {
+                delete state.bookData.notes[idx]._pending;
+              }
             }
             renderNotebookList();
             paintVisibleNoteHighlights();
@@ -14389,11 +14475,7 @@
               target = state.epubBook.locations.cfiFromPercentage(state.currentPct / 100);
             }
             mountRendition(target);
-            if (nextFlow === 'paginated') {
-              showPaginatedTapGuide();
-            } else {
-              hidePaginatedTapGuide();
-            }
+            showPaginatedTapGuide();
             showToast(nextFlow === 'scrolled' ? 'Modo scroll vertical activado.' : 'Modo paginado activado.');
           }
           return;
@@ -14425,6 +14507,14 @@
               } catch (_) {}
             }
           });
+          return;
+        }
+        const markStyleBtn = ev.target.closest('[data-set-mark-style]');
+        if (markStyleBtn) {
+          state.typo.markStyle = markStyleBtn.dataset.setMarkStyle || 'underline';
+          saveTypo();
+          syncTypoUI();
+          paintVisibleNoteHighlights();
         }
       });
 
@@ -14786,7 +14876,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.12.4';
+      const APP_VERSION = 'v3.12.5';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
