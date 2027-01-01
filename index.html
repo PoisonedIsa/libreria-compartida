@@ -7348,6 +7348,107 @@
       border-color: color-mix(in srgb, #E5B964 58%, var(--border-hairline)) !important;
       background: color-mix(in srgb, #E5B964 13%, var(--surface-card)) !important;
     }
+
+    /* ======================================================================
+       FASE 7A.3 (v3.12.3): BARRAS DE PROGRESO, DROPDOWN, TOAST, SERIES,
+       NOTA EN EL MARGEN Y ESTRELLA DEL CALENDARIO 100% INTEGRADOS AL TEMA
+       ====================================================================== */
+
+    /* 1. Barra de progreso en acordeón Libros y en Historial de lectura */
+    .gallery-panel-prog > span,
+    .history-bar > span {
+      background: linear-gradient(90deg, var(--accent-burgundy), var(--accent-gold)) !important;
+    }
+
+    /* 2. Elemento activo en el engranaje de configuración principal (Ordenar por) */
+    .dropdown-item.active,
+    html[data-app-theme="dark"] .dropdown-item.active {
+      background: color-mix(in srgb, var(--accent-burgundy) 18%, transparent) !important;
+      color: var(--accent-burgundy) !important;
+      font-weight: 600 !important;
+    }
+
+    /* 3. Pill de serie en Ficha del libro y etiqueta de grupo Serie */
+    .detail-series-pill {
+      background: color-mix(in srgb, var(--accent-burgundy) 15%, transparent) !important;
+      color: var(--accent-burgundy) !important;
+      border-color: color-mix(in srgb, var(--accent-burgundy) 36%, transparent) !important;
+    }
+    .series-group-tag {
+      color: var(--accent-burgundy) !important;
+    }
+
+    /* 4. Toast / avisos en pantalla armonizados al tema y sobre la barra inferior móvil */
+    .toast,
+    html[data-app-theme="dark"] .toast {
+      background: color-mix(in srgb, var(--surface-card) 96%, var(--surface-paper)) !important;
+      color: var(--ink-primary) !important;
+      border: 1px solid color-mix(in srgb, var(--accent-burgundy) 42%, var(--border-strong)) !important;
+      border-left: 3px solid var(--accent-burgundy) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34) !important;
+      bottom: calc(4.9rem + env(safe-area-inset-bottom, 0px)) !important;
+      right: 1rem !important;
+    }
+
+    /* 5. Nota en el margen (#note-thread-dialog): padding limpio + acciones en 1 sola fila */
+    .sticky-note .sticky-thread-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 0.55rem 0.95rem 0.78rem;
+      margin-top: 0.25rem;
+      border-top: 1px solid color-mix(in srgb, var(--border-hairline) 75%, transparent);
+    }
+    .sticky-note .sticky-thread-chapter {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+    .sticky-note .sticky-thread-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: nowrap;
+    }
+    .sticky-note .sticky-thread-actions #btn-memory-thread-note {
+      flex: 1 1 auto;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .sticky-note .sticky-thread-actions .btn {
+      padding: 0.44rem 0.68rem !important;
+      font-size: 0.8rem !important;
+      border-radius: 10px !important;
+    }
+    .sticky-note .sticky-thread-del {
+      color: color-mix(in srgb, #E07A7A 82%, var(--ink-secondary)) !important;
+      border-color: color-mix(in srgb, #E07A7A 28%, var(--border-hairline)) !important;
+      background: transparent !important;
+    }
+    .sticky-note .sticky-thread-del:hover {
+      background: color-mix(in srgb, #E07A7A 14%, transparent) !important;
+      border-color: color-mix(in srgb, #E07A7A 48%, transparent) !important;
+    }
+    .sticky-note .reply-thread {
+      padding: 0.68rem 0.95rem 0.88rem !important;
+      margin-top: 0 !important;
+      border-top: 1px solid color-mix(in srgb, var(--border-hairline) 75%, transparent);
+    }
+    .sticky-note .note-inline-edit-box {
+      padding: 0 0.95rem 0.65rem;
+    }
+
+    /* 6. Calendario: estrella ✦ 100% integrada a la paleta del tema (cero amarillo fijo) */
+    .cal-together-star,
+    html[data-app-theme="dark"] .cal-together-star {
+      color: color-mix(in srgb, var(--accent-gold) 72%, var(--ink-primary)) !important;
+      text-shadow: 0 0 8px color-mix(in srgb, var(--accent-burgundy) 45%, transparent) !important;
+    }
+    .cal-cell.has-both {
+      border-color: color-mix(in srgb, var(--accent-burgundy) 58%, var(--border-hairline)) !important;
+      background: color-mix(in srgb, var(--accent-burgundy) 14%, var(--surface-card)) !important;
+    }
   </style>
 </head>
 <body>
@@ -11097,6 +11198,14 @@
           });
         } catch (e) {}
 
+        const viewerEl = $('epub-viewer');
+        const marginKey = Number(state.typo.margin) || 16;
+        const outerPad = marginKey <= 8 ? 4 : (marginKey >= 24 ? 32 : 18);
+        if (viewerEl) {
+          viewerEl.style.boxSizing = 'border-box';
+          viewerEl.style.paddingLeft = outerPad + 'px';
+          viewerEl.style.paddingRight = outerPad + 'px';
+        }
         state.rendition.themes.default({
           'html': {
             'font-size': state.typo.fontSize + '% !important'
@@ -11107,7 +11216,8 @@
             'font-family': fontStack + ' !important',
             'font-size': '1rem !important',
             'line-height': String(state.typo.lineHeight) + ' !important',
-            'padding': '0 ' + state.typo.margin + 'px !important'
+            'padding-left': (state.typo.flow === 'scrolled' ? outerPad : 6) + 'px !important',
+            'padding-right': (state.typo.flow === 'scrolled' ? outerPad : 6) + 'px !important'
           },
           'p, li, blockquote': {
             'font-family': fontStack + ' !important',
@@ -11787,12 +11897,12 @@
             '</div>' +
             (note.image_data ? '<div class="sticky-image-wrap"><img class="sticky-image" src="' + escapeHtml(note.image_data) + '" data-lightbox-img="1" alt="Imagen adjunta a la nota" /></div>' : '') +
             renderReactionsRowHtml(note, lib) +
-            '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-top:0.55rem;flex-wrap:wrap;">' +
-              '<span style="font-size:0.75rem;color:var(--ink-muted);">' + (note.chapter_title ? 'Capítulo: ' + escapeHtml(note.chapter_title) : '') + '</span>' +
-              '<div style="display:flex;gap:0.35rem;flex-wrap:wrap;">' +
+            '<div class="sticky-thread-foot">' +
+              (note.chapter_title ? '<span class="sticky-thread-chapter">Capítulo: ' + escapeHtml(note.chapter_title) + '</span>' : '') +
+              '<div class="sticky-thread-actions">' +
                 '<button type="button" id="btn-memory-thread-note" class="btn btn-secondary btn-sm">Guardar recuerdo</button>' +
                 (canDeleteNote(note) ? '<button type="button" id="btn-edit-thread-note" class="btn btn-ghost btn-sm">Editar</button>' : '') +
-                (canDeleteNote(note) ? '<button type="button" id="btn-delete-thread-note" class="btn btn-danger-ghost btn-sm">Eliminar</button>' : '') +
+                (canDeleteNote(note) ? '<button type="button" id="btn-delete-thread-note" class="btn btn-ghost btn-sm sticky-thread-del">Eliminar</button>' : '') +
               '</div>' +
             '</div>' +
             '<div class="reply-thread">' +
@@ -14251,6 +14361,12 @@
           state.typo.margin = Number(marginBtn.dataset.setMargin);
           saveTypo();
           applyReaderTheme();
+          if (state.rendition && typeof state.rendition.resize === 'function') {
+            try {
+              const v = $('epub-viewer');
+              if (v) state.rendition.resize(v.clientWidth, v.clientHeight);
+            } catch (_) {}
+          }
         }
       });
 
@@ -14612,7 +14728,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.12.2';
+      const APP_VERSION = 'v3.12.3';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
