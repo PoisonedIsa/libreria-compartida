@@ -7498,7 +7498,74 @@
     .paginated-tap-guide.is-scroll-guide #guide-col-right {
       display: none !important;
     }
-  </style>
+  
+/* === v3.12.6: MENÚ E-READER COMPACTO SIN SCROLL Y TRANSICIÓN SUAVE DE CAPÍTULOS === */
+#typography-popover.typography-popover {
+  padding: 10px 12px !important;
+  max-height: none !important;
+  overflow-y: visible !important;
+  width: min(312px, calc(100vw - 20px)) !important;
+}
+#typography-popover .typo-section {
+  margin-bottom: 0 !important;
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+}
+#typography-popover .typo-section:first-child {
+  padding-top: 0 !important;
+}
+#typography-popover .typo-section:last-child {
+  padding-bottom: 0 !important;
+}
+#typography-popover .typo-label {
+  font-size: 0.64rem !important;
+  margin-bottom: 5px !important;
+  letter-spacing: 0.08em !important;
+}
+#typography-popover .typo-pair-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  align-items: end !important;
+}
+#typography-popover .typo-icon-btn {
+  height: 34px !important;
+}
+#typography-popover .reader-mode-btn {
+  min-height: 34px !important;
+  padding: 6px 10px !important;
+  font-size: 0.78rem !important;
+}
+#typography-popover .typo-fonts-grid {
+  gap: 5px !important;
+}
+#typography-popover .typo-font-card {
+  padding: 5px 4px !important;
+  min-height: 44px !important;
+}
+#typography-popover .typo-font-card .tf-aa {
+  font-size: 0.96rem !important;
+  line-height: 1.05 !important;
+}
+#typography-popover .typo-font-card .tf-name {
+  font-size: 0.64rem !important;
+}
+#typography-popover .seg-btn {
+  min-height: 32px !important;
+  padding: 4px 6px !important;
+}
+#typography-popover .seg-icon-btn svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+#epub-viewer {
+  transition: opacity 110ms ease;
+}
+#epub-viewer.lc-chapter-switching {
+  opacity: 0 !important;
+  transition: opacity 65ms ease;
+}
+</style>
 </head>
 <body>
 
@@ -7738,7 +7805,7 @@
       </div>
     </header>
 
-    <!-- Panel unificado de opciones del libro (anclado a la derecha, controles por iconos + fuentes Aa) -->
+    <!-- Panel unificado de opciones del libro (compacto sin scroll en móvil, v3.12.6) -->
     <div id="typography-popover" class="typography-popover hidden">
       <div class="typo-section">
         <div class="typo-actions-icons">
@@ -7755,7 +7822,6 @@
       </div>
 
       <div class="typo-section">
-        <span class="typo-label">Tema</span>
         <div class="theme-swatches reader-mode-pair">
           <button type="button" class="reader-mode-btn" data-set-theme="light" id="swatch-reader-light" title="Tema claro">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -7768,15 +7834,24 @@
         </div>
       </div>
 
-      <div class="typo-section">
-        <span class="typo-label">Modo de lectura</span>
-        <div class="segmented-two">
-          <button type="button" class="seg-btn seg-icon-btn" data-set-flow="paginated" title="Paginado (pasar páginas)" aria-label="Paginado">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
-          </button>
-          <button type="button" class="seg-btn seg-icon-btn" data-set-flow="scrolled" title="Scroll vertical continuo" aria-label="Scroll vertical">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><polyline points="9 16 12 19 15 16"/></svg>
-          </button>
+      <div class="typo-section typo-pair-grid">
+        <div>
+          <span class="typo-label">Modo</span>
+          <div class="segmented-two">
+            <button type="button" class="seg-btn seg-icon-btn" data-set-flow="paginated" title="Paginado (pasar páginas)" aria-label="Paginado">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+            </button>
+            <button type="button" class="seg-btn seg-icon-btn" data-set-flow="scrolled" title="Scroll vertical continuo" aria-label="Scroll vertical">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><polyline points="9 16 12 19 15 16"/></svg>
+            </button>
+          </div>
+        </div>
+        <div>
+          <span class="typo-label">Tamaño (<span id="typo-size-val">108%</span>)</span>
+          <div class="segmented-two">
+            <button id="btn-font-dec" type="button" class="seg-btn" title="Reducir tamaño" aria-label="Reducir tamaño">A−</button>
+            <button id="btn-font-inc" type="button" class="seg-btn" title="Aumentar tamaño" aria-label="Aumentar tamaño">A+</button>
+          </div>
         </div>
       </div>
 
@@ -7792,15 +7867,7 @@
         </div>
       </div>
 
-      <div class="typo-section">
-        <span class="typo-label">Tamaño (<span id="typo-size-val">108%</span>)</span>
-        <div class="segmented-two">
-          <button id="btn-font-dec" type="button" class="seg-btn" title="Reducir tamaño" aria-label="Reducir tamaño">A−</button>
-          <button id="btn-font-inc" type="button" class="seg-btn" title="Aumentar tamaño" aria-label="Aumentar tamaño">A+</button>
-        </div>
-      </div>
-
-      <div class="typo-section typo-dual-row">
+      <div class="typo-section typo-pair-grid">
         <div>
           <span class="typo-label">Interlineado</span>
           <div class="segmented-row">
@@ -7815,20 +7882,19 @@
             </button>
           </div>
         </div>
-      </div>
-
-      <div class="typo-section">
-        <span class="typo-label">Márgenes</span>
-        <div class="segmented-row">
-          <button type="button" class="seg-btn seg-icon-btn" data-set-margin="6" title="Márgenes estrechos" aria-label="Márgenes estrechos">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
-          </button>
-          <button type="button" class="seg-btn seg-icon-btn" data-set-margin="16" title="Márgenes medios" aria-label="Márgenes medios">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="7" x2="18" y2="7"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
-          </button>
-          <button type="button" class="seg-btn seg-icon-btn" data-set-margin="28" title="Márgenes amplios" aria-label="Márgenes amplios">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8.5" y1="7" x2="15.5" y2="7"/><line x1="8.5" y1="12" x2="15.5" y2="12"/><line x1="8.5" y1="17" x2="15.5" y2="17"/></svg>
-          </button>
+        <div>
+          <span class="typo-label">Márgenes</span>
+          <div class="segmented-row">
+            <button type="button" class="seg-btn seg-icon-btn" data-set-margin="6" title="Márgenes estrechos" aria-label="Márgenes estrechos">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+            </button>
+            <button type="button" class="seg-btn seg-icon-btn" data-set-margin="16" title="Márgenes medios" aria-label="Márgenes medios">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="7" x2="18" y2="7"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+            </button>
+            <button type="button" class="seg-btn seg-icon-btn" data-set-margin="28" title="Márgenes amplios" aria-label="Márgenes amplios">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8.5" y1="7" x2="15.5" y2="7"/><line x1="8.5" y1="12" x2="15.5" y2="12"/><line x1="8.5" y1="17" x2="15.5" y2="17"/></svg>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -9080,6 +9146,7 @@
           state.role = data.role;
           state.isAdmin = Boolean(data.is_admin);
           state.libraries = data.libraries || [];
+        setTimeout(() => { if (typeof hydrateAvatarsFromLibrary === 'function') hydrateAvatarsFromLibrary(getActiveLibrary()); }, 0);
           state.archivedLibraries = data.archived_libraries || [];
           if (data.repo_config) state.repoConfig = data.repo_config;
           state.offlineBookIds = await listOfflineBookIds();
@@ -11072,12 +11139,12 @@
         } else {
           if ($('guide-ico-left')) $('guide-ico-left').textContent = '←';
           if ($('guide-title-left')) $('guide-title-left').textContent = 'Anterior';
-          if ($('guide-sub-left')) $('guide-sub-left').textContent = 'Desliza a la derecha';
-          if ($('guide-title-center')) $('guide-title-center').textContent = 'Lectura y notas';
-          if ($('guide-sub-center')) $('guide-sub-center').textContent = 'Toca para menú · Mantén presionado para dejar nota';
+          if ($('guide-sub-left')) $('guide-sub-left').textContent = 'Toca el borde o desliza →';
+          if ($('guide-title-center')) $('guide-title-center').textContent = 'Menú y notas';
+          if ($('guide-sub-center')) $('guide-sub-center').textContent = 'Toca al centro · Mantén ½ s para subrayar';
           if ($('guide-ico-right')) $('guide-ico-right').textContent = '→';
           if ($('guide-title-right')) $('guide-title-right').textContent = 'Siguiente';
-          if ($('guide-sub-right')) $('guide-sub-right').textContent = 'Desliza a la izquierda';
+          if ($('guide-sub-right')) $('guide-sub-right').textContent = 'Toca el borde o desliza ←';
         }
         clearTimeout(paginatedGuideTimer);
         clearTimeout(paginatedGuideHideTimer);
@@ -11104,8 +11171,14 @@
         state.rendition = state.epubBook.renderTo('epub-viewer', opts);
         applyReaderTheme();
 
+        state._lastRenderedHref = '';
         state.rendition.on('relocated', onReaderRelocated);
         state.rendition.on('rendered', (section, view) => {
+          const secHref = section && section.href ? String(section.href) : '';
+          if (state.typo.flow !== 'scrolled' && state._lastRenderedHref && secHref && secHref !== state._lastRenderedHref) {
+            beginSmoothChapterFade();
+          }
+          if (secHref) state._lastRenderedHref = secHref;
           bindIframeGestures(view);
           paintVisibleNoteHighlights();
         });
@@ -11117,6 +11190,42 @@
 
         await state.rendition.display(targetCfi || undefined);
         paintVisibleNoteHighlights();
+      }
+
+      let chapterFadeTimer = null;
+      function beginSmoothChapterFade() {
+        const viewer = $('epub-viewer');
+        if (!viewer) return;
+        clearTimeout(chapterFadeTimer);
+        viewer.classList.add('lc-chapter-switching');
+        chapterFadeTimer = setTimeout(() => {
+          viewer.classList.remove('lc-chapter-switching');
+        }, 260);
+      }
+      function endSmoothChapterFade() {
+        const viewer = $('epub-viewer');
+        if (!viewer) return;
+        clearTimeout(chapterFadeTimer);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            viewer.classList.remove('lc-chapter-switching');
+          });
+        });
+      }
+      function turnPageSmooth(dir) {
+        if (!state.rendition) return;
+        const loc = state.rendition.currentLocation ? state.rendition.currentLocation() : null;
+        const atBoundary = loc && (
+          (dir > 0 && loc.atEnd) ||
+          (dir < 0 && loc.atStart) ||
+          (loc.end && loc.end.displayed && dir > 0 && loc.end.displayed.page >= loc.end.displayed.total) ||
+          (loc.start && loc.start.displayed && dir < 0 && loc.start.displayed.page <= 1)
+        );
+        if (atBoundary && state.typo.flow !== 'scrolled') {
+          beginSmoothChapterFade();
+        }
+        if (dir > 0) state.rendition.next();
+        else state.rendition.prev();
       }
 
       function bindIframeGestures(view) {
@@ -11155,7 +11264,16 @@
           const globalX = rect ? (rect.left + clientX) : clientX;
           const ratio = globalX / Math.max(1, window.innerWidth);
 
-          // Paginado ahora navega solo al deslizar (swipe), evitando cambios accidentales al tocar
+          if (state.typo.flow !== 'scrolled') {
+            if (ratio < 0.28) {
+              turnPageSmooth(-1);
+              return;
+            }
+            if (ratio > 0.72) {
+              turnPageSmooth(1);
+              return;
+            }
+          }
           if ($('reader-view').classList.contains('distraction-free')) {
             $('reader-view').classList.toggle('fs-ui-visible');
           }
@@ -11166,26 +11284,39 @@
           startX = ev.touches[0].clientX;
           startY = ev.touches[0].clientY;
           startTime = Date.now();
+          view._lcTouchStartAt = startTime;
         }, { passive: true });
 
         view.document.addEventListener('touchend', (ev) => {
           if (!ev.changedTouches || ev.changedTouches.length !== 1) return;
-          const sel = view.window.getSelection();
-          if (sel && sel.toString().trim().length > 0) return;
-
           const touch = ev.changedTouches[0];
           const dx = touch.clientX - startX;
           const dy = touch.clientY - startY;
           const dt = Date.now() - startTime;
+          const rect = view.iframe ? view.iframe.getBoundingClientRect() : null;
+          const globalX = rect ? (rect.left + touch.clientX) : touch.clientX;
+          const ratio = globalX / Math.max(1, window.innerWidth);
 
-          if (state.typo.flow !== 'scrolled' && Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-            lastTouchTapAt = Date.now();
-            if (dx < 0) state.rendition && state.rendition.next();
-            else state.rendition && state.rendition.prev();
+          const sel = view.window && view.window.getSelection ? view.window.getSelection() : null;
+          const hasSel = Boolean(sel && sel.toString().trim().length > 0);
+          // Si fue un toque breve (< 440 ms) en los bordes al pasar página, descartar micro-selección accidental
+          if (hasSel) {
+            if (state.typo.flow !== 'scrolled' && dt < 440 && Math.abs(dx) < 16 && Math.abs(dy) < 16 && (ratio < 0.28 || ratio > 0.72)) {
+              try { sel.removeAllRanges(); } catch (_) {}
+              hideSelectionFab();
+              lastTouchTapAt = Date.now();
+              handlePageTap(touch.clientX, ev.target);
+            }
             return;
           }
 
-          if (Math.abs(dx) < 14 && Math.abs(dy) < 14 && dt < 380) {
+          if (state.typo.flow !== 'scrolled' && Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            lastTouchTapAt = Date.now();
+            turnPageSmooth(dx < 0 ? 1 : -1);
+            return;
+          }
+
+          if (Math.abs(dx) < 14 && Math.abs(dy) < 14 && dt < 420) {
             lastTouchTapAt = Date.now();
             handlePageTap(touch.clientX, ev.target);
           }
@@ -11397,6 +11528,7 @@
 
       function onReaderRelocated(location) {
         hideSelectionFab();
+        endSmoothChapterFade();
         if (!state.epubBook || !location || !location.start) return;
 
         const href = location.start.href || '';
@@ -11678,6 +11810,18 @@
           hideSelectionFab();
           return;
         }
+        // En móvil, exige presión sostenida (~0.46 s) para evitar subrayar accidentalmente al pasar página
+        const touchAt = contents && contents.document && contents.document.defaultView
+          ? (state.rendition && state.rendition.getContents
+              ? ((state.rendition.getContents().find((c) => c === contents) || {})._lcTouchStartAt || 0)
+              : 0)
+          : 0;
+        const elapsedTouch = touchAt ? (Date.now() - touchAt) : 9999;
+        if (touchAt && elapsedTouch < 460 && quote.length < 26 && quote.indexOf(' ') === -1) {
+          try { selection.removeAllRanges(); } catch (_) {}
+          hideSelectionFab();
+          return;
+        }
         state.pendingSelection = {
           cfiRange: cfiRange,
           quoteText: quote.slice(0, 600),
@@ -11769,11 +11913,14 @@
           state.bookData.chapter_note_counts[chapKey] = (state.bookData.chapter_note_counts[chapKey] || 0) + 1;
           updateReaderNotesCountUI();
           renderToc();
+          hideSelectionFab(true);
           paintVisibleNoteHighlights();
+          requestAnimationFrame(() => paintVisibleNoteHighlights());
           renderNotebookList();
+        } else {
+          hideSelectionFab(true);
         }
         $('new-note-dialog').close();
-        hideSelectionFab();
         state.pendingSelection = null;
         showToast('Enviando nota...');
 
@@ -14150,8 +14297,8 @@
 
       // Controles del lector y menú de apariencia móvil
       $('btn-close-reader').addEventListener('click', closeReader);
-      $('btn-prev-page').addEventListener('click', () => state.rendition && state.rendition.prev());
-      $('btn-next-page').addEventListener('click', () => state.rendition && state.rendition.next());
+      $('btn-prev-page').addEventListener('click', () => turnPageSmooth(-1));
+      $('btn-next-page').addEventListener('click', () => turnPageSmooth(1));
       $('btn-open-toc').addEventListener('click', () => {
         $('typography-popover').classList.add('hidden');
         $('toc-drawer').classList.remove('hidden');
@@ -14466,6 +14613,7 @@
         const flowBtn = ev.target.closest('[data-set-flow]');
         if (flowBtn) {
           const nextFlow = flowBtn.dataset.setFlow;
+          $('typography-popover').classList.add('hidden');
           if (nextFlow !== state.typo.flow) {
             state.typo.flow = nextFlow;
             saveTypo();
@@ -14474,9 +14622,12 @@
             if (!target && state.epubBook && state.epubBook.locations && state.currentPct > 0.5) {
               target = state.epubBook.locations.cfiFromPercentage(state.currentPct / 100);
             }
-            mountRendition(target);
-            showPaginatedTapGuide();
+            mountRendition(target).then(() => {
+              showPaginatedTapGuide();
+            });
             showToast(nextFlow === 'scrolled' ? 'Modo scroll vertical activado.' : 'Modo paginado activado.');
+          } else {
+            showPaginatedTapGuide();
           }
           return;
         }
@@ -14876,7 +15027,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.12.5';
+      const APP_VERSION = 'v3.12.6';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
@@ -16387,15 +16538,69 @@
         });
       }
 
+      function hydrateAvatarsFromLibrary(lib) {
+        if (!lib || !lib.avatars || typeof lib.avatars !== 'object') return;
+        let changed = false;
+        ['u1', 'u2'].forEach((roleKey) => {
+          const remote = lib.avatars[roleKey];
+          if (!remote || !remote.portraitId) return;
+          if (!MUSEUM_PORTRAITS.some((m) => m.id === remote.portraitId)) return;
+          const storageKey = getAvatarStorageKey(roleKey);
+          let localObj = null;
+          try { localObj = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch (_) {}
+          const localTs = (localObj && localObj.updated_at) ? Date.parse(localObj.updated_at) || 0 : 0;
+          const remoteTs = remote.updated_at ? Date.parse(remote.updated_at) || 0 : 1;
+          if (!localObj || roleKey !== (state.role || 'u1') || remoteTs >= localTs) {
+            const merged = {
+              style: 'museum',
+              portraitId: remote.portraitId,
+              slug: remote.slug || '',
+              label: remote.label || '',
+              finish: remote.finish || 'original',
+              frame: remote.frame || 'gold',
+              updated_at: remote.updated_at || ''
+            };
+            try { localStorage.setItem(storageKey, JSON.stringify(merged)); } catch (_) {}
+            changed = true;
+          }
+        });
+        if (changed) {
+          refreshAllAvatarBadges();
+        }
+      }
+
       if ($('btn-save-avatar-studio')) {
         $('btn-save-avatar-studio').addEventListener('click', () => {
+          const mp = MUSEUM_PORTRAITS.find((m) => m.id === draftAvatarCfg.portraitId) || MUSEUM_PORTRAITS[0];
+          const savedPayload = {
+            style: 'museum',
+            portraitId: mp.id,
+            slug: mp.slug,
+            label: mp.label,
+            finish: draftAvatarCfg.finish || 'original',
+            frame: draftAvatarCfg.frame || 'gold',
+            updated_at: new Date().toISOString()
+          };
           try {
-            localStorage.setItem(getAvatarStorageKey(state.role || 'u1'), JSON.stringify(draftAvatarCfg));
+            localStorage.setItem(getAvatarStorageKey(state.role || 'u1'), JSON.stringify(savedPayload));
           } catch (_) {}
           refreshAllAvatarBadges();
           if (state.mainNav === 'history') renderBookshelf();
           if ($('profile-avatar-dialog').open) $('profile-avatar-dialog').close();
-          showToast('Retrato de museo guardado.');
+          showToast('Retrato guardado y sincronizado.');
+          if (state.pin && state.activeLibraryId) {
+            apiPost({
+              action: 'save_avatar',
+              library_id: state.activeLibraryId,
+              apply_all_libraries: state.role === 'u1',
+              avatar: savedPayload
+            }).then((res) => {
+              if (res && res.ok && res.avatars) {
+                const lib = getActiveLibrary();
+                if (lib) lib.avatars = res.avatars;
+              }
+            }).catch(() => {});
+          }
         });
       }
 
