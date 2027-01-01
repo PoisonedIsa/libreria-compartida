@@ -6281,6 +6281,250 @@
       }
     }
 
+
+    /* === FASE 6G: POLISH EDITORIAL, NOTAS LIMPIAS, AVATAR HISTORIA Y CIERRE === */
+    .sticky-note {
+      background: var(--surface-card) !important;
+      border: 1px solid var(--border-hairline) !important;
+      border-radius: 12px !important;
+      padding: 0 !important;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+    }
+    html[data-app-theme="dark"] .sticky-note {
+      background: var(--surface-card) !important;
+      border-color: var(--border-hairline) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24) !important;
+    }
+    .sticky-note .sticky-meta {
+      margin: 0 !important;
+      padding: 0.62rem 0.95rem !important;
+      background: color-mix(in srgb, var(--note-accent, var(--note-border, #C46F64)) 14%, var(--surface-card)) !important;
+      border-bottom: 1px solid color-mix(in srgb, var(--note-accent, var(--note-border, #C46F64)) 24%, transparent) !important;
+    }
+    html[data-app-theme="dark"] .sticky-note .sticky-meta {
+      background: color-mix(in srgb, var(--note-accent, var(--note-border, #C46F64)) 20%, #1C2028) !important;
+      border-bottom-color: color-mix(in srgb, var(--note-accent, var(--note-border, #C46F64)) 30%, transparent) !important;
+    }
+    .sticky-note .sticky-quote {
+      margin: 0.85rem 0.95rem 0.55rem !important;
+      padding: 0.15rem 0 0.15rem 0.75rem !important;
+      border-left: 3px solid var(--note-accent, var(--note-border, #C46F64)) !important;
+    }
+    .sticky-note .sticky-text {
+      margin: 0.55rem 0.95rem 0.75rem !important;
+    }
+    .sticky-note .sticky-locked-body {
+      margin: 0.7rem 0.95rem !important;
+    }
+    .sticky-note .note-reactions-row {
+      margin: 0.45rem 0.95rem 0.25rem !important;
+    }
+    .sticky-note .sticky-actions {
+      padding: 0.55rem 0.95rem 0.78rem !important;
+      margin-top: 0.2rem !important;
+      border-top: 1px solid color-mix(in srgb, var(--border-hairline) 75%, transparent);
+    }
+
+    /* Botones armonizados en Ficha del libro */
+    #book-detail-foot {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.55rem !important;
+      padding: 0.85rem 1.05rem 1rem !important;
+    }
+    #book-detail-foot .detail-foot-secondary {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)) !important;
+      gap: 0.4rem !important;
+      width: 100% !important;
+      background: color-mix(in srgb, var(--surface-parchment) 55%, var(--surface-card));
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 0.28rem;
+    }
+    #book-detail-foot .detail-foot-secondary .btn {
+      border: none !important;
+      background: transparent !important;
+      border-radius: 9px !important;
+      font-size: 0.82rem !important;
+      padding: 0.48rem 0.55rem !important;
+      justify-content: center;
+    }
+    #book-detail-foot .detail-foot-secondary .btn:hover {
+      background: color-mix(in srgb, var(--ink-primary) 7%, transparent) !important;
+    }
+    #book-detail-foot .detail-foot-primary {
+      display: grid !important;
+      grid-template-columns: 1fr 1.25fr !important;
+      gap: 0.5rem !important;
+      width: 100% !important;
+    }
+    #book-detail-foot #btn-detail-notebook {
+      border-radius: 12px !important;
+      border: 1px solid var(--border-strong) !important;
+      background: color-mix(in srgb, var(--surface-parchment) 72%, var(--surface-card)) !important;
+      color: var(--ink-primary) !important;
+      font-weight: 500 !important;
+      padding: 0.62rem 0.85rem !important;
+      box-shadow: none !important;
+    }
+    #book-detail-foot #btn-detail-read {
+      border-radius: 12px !important;
+      border: 1px solid color-mix(in srgb, var(--accent-gold, #C6A454) 55%, transparent) !important;
+      background: color-mix(in srgb, var(--accent-gold, #C6A454) 22%, var(--surface-parchment)) !important;
+      color: var(--ink-primary) !important;
+      font-weight: 600 !important;
+      padding: 0.62rem 0.95rem !important;
+      box-shadow: none !important;
+    }
+    html[data-app-theme="dark"] #book-detail-foot #btn-detail-read {
+      background: linear-gradient(135deg, #D5B87B, #C19D59) !important;
+      color: #171410 !important;
+      border-color: transparent !important;
+    }
+
+    /* Historia de la obra en Perfil y Retratos */
+    .museum-story-card {
+      margin: 0 0 0.85rem;
+      padding: 0.78rem 0.92rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: color-mix(in srgb, var(--surface-parchment) 55%, var(--surface-card));
+    }
+    .museum-story-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.28rem;
+    }
+    .museum-story-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+    .museum-story-meta {
+      font-size: 0.74rem;
+      color: var(--accent-gold, var(--ink-muted));
+      font-weight: 500;
+    }
+    .museum-story-museum {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin: 0 0 0.38rem;
+    }
+    .museum-story-text {
+      font-family: var(--font-reading);
+      font-size: 0.86rem;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    /* Acciones integradas en Guardar recuerdo */
+    #memory-card-dialog .memory-dialog-actions {
+      display: grid !important;
+      grid-template-columns: auto 1fr 1.2fr !important;
+      gap: 0.45rem !important;
+      align-items: center;
+      margin-top: 0.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+    #memory-card-dialog .memory-dialog-actions .btn {
+      border-radius: 11px !important;
+      padding: 0.58rem 0.75rem !important;
+      font-size: 0.84rem !important;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    /* Tarjeta de cierre rediseñada en diálogo */
+    .closing-hero-banner {
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+      padding: 0.8rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: color-mix(in srgb, var(--surface-parchment) 58%, var(--surface-card));
+      margin-bottom: 0.85rem;
+    }
+    .closing-hero-cover {
+      width: 58px;
+      height: 86px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--border-hairline);
+    }
+    .closing-hero-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .closing-hero-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .closing-hero-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 0.15rem;
+      color: var(--ink-primary);
+    }
+    .closing-hero-author {
+      font-family: var(--font-reading);
+      font-style: italic;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      margin: 0 0 0.45rem;
+    }
+    .closing-hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .closing-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      background: color-mix(in srgb, var(--ink-primary) 7%, transparent);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* Botón Volver a donde estaba nunca intercepta clics cuando está oculto */
+    #btn-reader-jump-back.hidden {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    /* Espacio extra en móvil para que Libros no se corte con la barra inferior */
+    @media (max-width: 720px) {
+      .main-shell {
+        padding-bottom: calc(6.8rem + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .gallery-stage,
+      .accordion-bookshelf {
+        margin-bottom: 1.4rem !important;
+      }
+      .gallery-card.is-expanded,
+      .accordion-card.is-open {
+        max-height: min(460px, calc(100dvh - 17.5rem)) !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -6949,14 +7193,14 @@
         <div class="field">
           <label>Fondo ilustrado</label>
           <div id="memory-theme-row" class="card-theme-row">
-            <button type="button" class="card-theme-btn active" data-card-theme="cream"><span class="color-dot" style="background:#EFE8D8;border:1px solid #B5A792;"></span>Ex-libris crema</button>
-            <button type="button" class="card-theme-btn" data-card-theme="parchment"><span class="color-dot" style="background:#DFCFAF;border:1px solid #9F855E;"></span>Pergamino</button>
-            <button type="button" class="card-theme-btn" data-card-theme="night"><span class="color-dot" style="background:#151822;border:1px solid #5B6480;"></span>Noche astral</button>
-            <button type="button" class="card-theme-btn" data-card-theme="botanical"><span class="color-dot" style="background:#DCE7DF;border:1px solid #6B9479;"></span>Herbario</button>
-            <button type="button" class="card-theme-btn" data-card-theme="burgundy"><span class="color-dot" style="background:#4B1F25;border:1px solid #C89F66;"></span>Terciopelo vino</button>
-            <button type="button" class="card-theme-btn" data-card-theme="engraving"><span class="color-dot" style="background:#1A1816;border:1px solid #C6A454;"></span>Grabado dorado</button>
+            <button type="button" class="card-theme-btn active" data-card-theme="cream"><span class="color-dot" style="background:#EFE7D8;border:1px solid #C5B293;"></span>Crema acuarela</button>
+            <button type="button" class="card-theme-btn" data-card-theme="parchment"><span class="color-dot" style="background:#E6CDB0;border:1px solid #B68A62;"></span>Atardecer sepia</button>
+            <button type="button" class="card-theme-btn" data-card-theme="night"><span class="color-dot" style="background:#151F35;border:1px solid #5B739E;"></span>Noche acuarela</button>
+            <button type="button" class="card-theme-btn" data-card-theme="botanical"><span class="color-dot" style="background:#D8E4D9;border:1px solid #6E9178;"></span>Bosque en bruma</button>
+            <button type="button" class="card-theme-btn" data-card-theme="burgundy"><span class="color-dot" style="background:#4B1F27;border:1px solid #C58F8E;"></span>Vino difuminado</button>
+            <button type="button" class="card-theme-btn" data-card-theme="engraving"><span class="color-dot" style="background:#E3DCEB;border:1px solid #9683AD;"></span>Lavanda humo</button>
             <button type="button" class="card-theme-btn" data-card-theme="mist"><span class="color-dot" style="background:#DDE5EC;border:1px solid #7C92A8;"></span>Acuarela niebla</button>
-            <button type="button" class="card-theme-btn" data-card-theme="minimal"><span class="color-dot" style="background:#FAF8F4;border:1px solid #2B2520;"></span>Tinta minimal</button>
+            <button type="button" class="card-theme-btn" data-card-theme="minimal"><span class="color-dot" style="background:#E6E7E9;border:1px solid #787E87;"></span>Tinta y agua</button>
           </div>
         </div>
         <div class="field">
@@ -7059,8 +7303,10 @@
           </div>
         </div>
 
+        <div id="museum-portrait-story-card" class="museum-story-card hidden" aria-live="polite"></div>
+
         <div class="field" style="margin-bottom:0.7rem;">
-          <label>Retratos clásicos de museo</label>
+          <label>Retratos clásicos de museo (14 obras)</label>
           <div id="museum-portraits-grid" class="museum-portrait-grid"></div>
         </div>
 
@@ -7318,14 +7564,14 @@
       const MAX_IMAGE_DATA_CHARS = 45000;
 
       const CARD_THEMES = {
-        cream:     { bg: '#F5EFE2', panel: '#FBF8F1', ink: '#2B2520', muted: '#6D6156', accent: '#7A3232', border: '#D7CBB8', ornament: 'rgba(122,50,50,0.22)', replyBg: 'rgba(239,232,216,0.84)', dark: false, motif: 'exlibris',   bgImg: './recuerdos/ex-libris-crema.png',  veil: 'rgba(251,248,241,0.44)' },
-        parchment: { bg: '#E6D8BC', panel: '#F1E6CE', ink: '#2B2016', muted: '#695642', accent: '#834A26', border: '#C4AD87', ornament: 'rgba(131,74,38,0.24)', replyBg: 'rgba(223,207,175,0.82)', dark: false, motif: 'archive',    bgImg: './recuerdos/pergamino.png',        veil: 'rgba(241,230,206,0.42)' },
-        night:     { bg: '#111521', panel: '#181E2E', ink: '#ECE7DC', muted: '#B2BCD1', accent: '#E0C07B', border: '#34405C', ornament: 'rgba(224,192,123,0.34)', replyBg: 'rgba(32,40,59,0.78)',   dark: true,  motif: 'astral',     bgImg: './recuerdos/noche-astral.png',     veil: 'rgba(14,18,30,0.44)' },
-        botanical: { bg: '#DCE6DE', panel: '#ECF2ED', ink: '#1E2C23', muted: '#4E6355', accent: '#3F664D', border: '#B0C5B4', ornament: 'rgba(63,102,77,0.26)', replyBg: 'rgba(212,226,215,0.84)', dark: false, motif: 'herbarium',  bgImg: './recuerdos/herbario.png',         veil: 'rgba(236,242,237,0.44)' },
-        burgundy:  { bg: '#35141A', panel: '#441B22', ink: '#F6EDE4', muted: '#D4BEB5', accent: '#E0B578', border: '#6F3640', ornament: 'rgba(224,181,120,0.32)', replyBg: 'rgba(68,27,34,0.78)',   dark: true,  motif: 'velvet',     bgImg: './recuerdos/terciopelo-vino.png',  veil: 'rgba(42,14,20,0.44)' },
-        engraving: { bg: '#181614', panel: '#201D1A', ink: '#EFE7D8', muted: '#B9AC9A', accent: '#D5B062', border: '#5A4A2E', ornament: 'rgba(213,176,98,0.38)', replyBg: 'rgba(41,37,33,0.78)',   dark: true,  motif: 'arch',       bgImg: './recuerdos/grabado-dorado.png',   veil: 'rgba(20,18,16,0.46)' },
-        mist:      { bg: '#D8E1E9', panel: '#EEF3F7', ink: '#1F2A35', muted: '#56687A', accent: '#3F5F7D', border: '#AFC0D0', ornament: 'rgba(63,95,125,0.22)', replyBg: 'rgba(223,232,240,0.82)', dark: false, motif: 'watercolor', bgImg: './recuerdos/acuarela-niebla.png',  veil: 'rgba(238,243,247,0.44)' },
-        minimal:   { bg: '#FAF8F4', panel: '#FAF8F4', ink: '#1F1C18', muted: '#756C61', accent: '#7A3232', border: '#2B2520', ornament: 'rgba(43,37,32,0.16)', replyBg: 'rgba(241,236,226,0.84)', dark: false, motif: 'minimal',    bgImg: './recuerdos/tinta-minimal.png',    veil: 'rgba(250,248,244,0.36)' }
+        cream:     { bg: '#F5EFE2', panel: '#FBF8F1', ink: '#2B2520', muted: '#6D6156', accent: '#7A3232', border: '#D7CBB8', ornament: 'rgba(122,50,50,0.22)', replyBg: 'rgba(251,248,241,0.76)', dark: false, motif: 'exlibris',   bgImg: './recuerdos/ex-libris-crema.png',  veil: 'rgba(251,248,241,0.18)' },
+        parchment: { bg: '#EBD9C3', panel: '#F3E8D8', ink: '#2C2118', muted: '#6E5846', accent: '#8A4D2A', border: '#C9AE90', ornament: 'rgba(138,77,42,0.24)', replyBg: 'rgba(246,237,224,0.76)', dark: false, motif: 'archive',    bgImg: './recuerdos/pergamino.png',        veil: 'rgba(245,235,222,0.18)' },
+        night:     { bg: '#111829', panel: '#182136', ink: '#F0ECE3', muted: '#BCC7DD', accent: '#E4C684', border: '#384768', ornament: 'rgba(228,198,132,0.34)', replyBg: 'rgba(22,31,52,0.72)',   dark: true,  motif: 'astral',     bgImg: './recuerdos/noche-astral.png',     veil: 'rgba(14,20,34,0.24)' },
+        botanical: { bg: '#DCE5DD', panel: '#ECF2EC', ink: '#1E2C23', muted: '#4E6355', accent: '#3F664D', border: '#B0C5B4', ornament: 'rgba(63,102,77,0.26)', replyBg: 'rgba(236,242,237,0.76)', dark: false, motif: 'herbarium',  bgImg: './recuerdos/herbario.png',         veil: 'rgba(236,242,237,0.18)' },
+        burgundy:  { bg: '#35141A', panel: '#441B22', ink: '#F7EFE6', muted: '#D9C3BB', accent: '#E3BA7F', border: '#753944', ornament: 'rgba(227,186,127,0.32)', replyBg: 'rgba(58,22,29,0.72)',   dark: true,  motif: 'velvet',     bgImg: './recuerdos/terciopelo-vino.png',  veil: 'rgba(38,14,20,0.24)' },
+        engraving: { bg: '#E9E2F0', panel: '#F4EFF9', ink: '#251E2E', muted: '#615472', accent: '#6B4C8A', border: '#C5B6D6', ornament: 'rgba(107,76,138,0.24)', replyBg: 'rgba(244,239,249,0.76)', dark: false, motif: 'watercolor', bgImg: './recuerdos/grabado-dorado.png',   veil: 'rgba(244,239,249,0.18)' },
+        mist:      { bg: '#D8E1E9', panel: '#EEF3F7', ink: '#1F2A35', muted: '#56687A', accent: '#3F5F7D', border: '#AFC0D0', ornament: 'rgba(63,95,125,0.22)', replyBg: 'rgba(238,243,247,0.74)', dark: false, motif: 'watercolor', bgImg: './recuerdos/acuarela-niebla.png',  veil: 'rgba(238,243,247,0.18)' },
+        minimal:   { bg: '#ECEEF0', panel: '#F6F7F8', ink: '#1F2328', muted: '#5D656F', accent: '#485666', border: '#C4CBD2', ornament: 'rgba(72,86,102,0.20)', replyBg: 'rgba(246,247,248,0.76)', dark: false, motif: 'minimal',    bgImg: './recuerdos/tinta-minimal.png',    veil: 'rgba(246,247,248,0.18)' }
       };
 
       const CARD_FONTS = {
@@ -7564,6 +7810,24 @@
         };
       }
 
+      const LEGACY_TAG_LABEL_MAP = {
+        'Me recuerda a ti': 'Recuerdo',
+        'Cita favorita': 'Cita',
+        'Teoría / Pista': 'Teoría',
+        'Actitud / Personaje': 'Personaje',
+        'Precaución / Alerta': 'Alerta',
+        'Emoción / Sentimiento': 'Emoción',
+        'Detalle clave / Mundo': 'Mundo',
+        'Pregunta / Duda': 'Duda',
+        'Humor / Momento épico': 'Humor',
+        'Otros': 'Otros'
+      };
+      function cleanLegacyTagLabel(lbl, fallback) {
+        const s = lbl ? String(lbl).trim() : '';
+        if (!s) return fallback;
+        return LEGACY_TAG_LABEL_MAP[s] || s;
+      }
+
       function getLibraryTags(library) {
         const lib = library || (state.bookData && state.bookData.library) || getActiveLibrary();
         const raw = lib && Array.isArray(lib.etiquetas) ? lib.etiquetas : [];
@@ -7573,7 +7837,7 @@
           const custom = byId[def.id];
           return {
             id: def.id,
-            label: (custom && custom.label && String(custom.label).trim()) ? String(custom.label).trim() : def.label,
+            label: cleanLegacyTagLabel(custom && custom.label, def.label),
             color: def.color,
             bg: def.bg,
             border: def.border
@@ -7590,7 +7854,7 @@
           });
         }
         if (b && Array.isArray(b.effective_tags) && b.effective_tags.length >= 2) {
-          return b.effective_tags;
+          return b.effective_tags.map((t) => Object.assign({}, t, { label: cleanLegacyTagLabel(t.label, t.label) }));
         }
         return getLibraryTags(library);
       }
@@ -8917,8 +9181,24 @@
         const partnerClosing = cierre[partnerRole];
         const canWrite = myPct >= 98 || Boolean(myClosing);
 
+        const notesCount = Number(book.unlocked_notes_count || (state.bookData && Array.isArray(state.bookData.notes) ? state.bookData.notes.length : 0) || 0);
+        const readersList = isShared
+          ? [getAuthorDisplayName('u1', lib), getAuthorDisplayName('u2', lib)].filter(Boolean)
+          : [getAuthorDisplayName(myRole, lib)].filter(Boolean);
         let html = '<div class="book-closing-section">';
-        html += '<p style="margin:0 0 0.55rem;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);">Cierre de lectura</p>';
+        html +=
+          '<div class="closing-hero-banner">' +
+            '<div class="closing-hero-cover">' + renderCoverMarkup(book) + '</div>' +
+            '<div class="closing-hero-meta">' +
+              '<p class="closing-hero-title">' + escapeHtml(decodeHtmlEntities(book.titulo || 'Libro terminado')) + '</p>' +
+              '<p class="closing-hero-author">' + escapeHtml(book.autor || 'Autor desconocido') + '</p>' +
+              '<div class="closing-hero-pills">' +
+                '<span class="closing-stat-pill">' + notesCount + (notesCount === 1 ? ' nota' : ' notas') + '</span>' +
+                '<span class="closing-stat-pill">' + escapeHtml(readersList.join(' · ')) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        html += '<p style="margin:0 0 0.55rem;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);">Tu cierre de lectura</p>';
 
         if (!canWrite) {
           html += '<p style="margin:0;font-size:0.84rem;color:var(--ink-muted);font-style:italic;">Al llegar al final del libro (98%+) podrás guardar tu calificación y frase final compartida' + (isShared && partnerClosing ? ' (tu pareja ya dejó su cierre esperándote).' : '.') + '</p></div>';
@@ -9002,13 +9282,24 @@
             const myRole = state.role === 'u2' ? 'u2' : 'u1';
             const myClosing = book.cierre && book.cierre[myRole];
             if (!myClosing) return;
+            const isShared = Boolean(lib && !lib.is_private);
+            const notesCount = Number(book.unlocked_notes_count || (state.bookData && Array.isArray(state.bookData.notes) ? state.bookData.notes.length : 0) || 0);
+            const readersNames = isShared
+              ? [getAuthorDisplayName('u1', lib), getAuthorDisplayName('u2', lib)].filter(Boolean)
+              : [getAuthorDisplayName(myRole, lib)].filter(Boolean);
             state.selectedBook = book;
+            if ($('closing-prompt-dialog') && $('closing-prompt-dialog').open) $('closing-prompt-dialog').close();
             openMemoryCardDialog({
+              is_closing_card: true,
               note_id: 'closing_' + book.book_id,
               autor: myRole,
+              rating: Number(myClosing.rating) || 5,
               quote_text: renderStarsText(myClosing.rating) + '  ·  Libro terminado',
               note_text: myClosing.note || '',
-              tag: 'Cierre de lectura',
+              cover_url: book.cover_url || book.portada_url || '',
+              readers_names: readersNames,
+              notes_count: notesCount,
+              tag: 'Libro terminado',
               color: '#C6A454',
               progress_pct: 100,
               created_at: myClosing.updated_at || new Date().toISOString()
@@ -9040,8 +9331,11 @@
         if (saveBtn) {
           saveBtn.addEventListener('click', () => {
             setTimeout(() => {
-              if (dlg.open && book.cierre && book.cierre[myRole]) dlg.close();
-            }, 900);
+              if (dlg.open && book.cierre && book.cierre[myRole]) {
+                body.innerHTML = buildBookClosingHtml(book, lib);
+                wireBookClosingHandlers(book, lib);
+              }
+            }, 950);
           });
         }
         try { dlg.showModal(); } catch (_) {}
@@ -10224,10 +10518,10 @@
         if (typeof syncJumpBackPillVisibility === 'function') syncJumpBackPillVisibility();
       }
 
-      function hideSelectionFab() {
+      function hideSelectionFab(clearNativeRange) {
         $('selection-fab').classList.add('hidden');
         if (typeof syncJumpBackPillVisibility === 'function') syncJumpBackPillVisibility();
-        if (state.pendingSelection && state.pendingSelection.contents) {
+        if (clearNativeRange && state.pendingSelection && state.pendingSelection.contents) {
           try { state.pendingSelection.contents.window.getSelection().removeAllRanges(); } catch (e) {}
         }
       }
@@ -10545,7 +10839,7 @@
         const slot = resolveNoteTag(note, lib);
 
         let html =
-          '<article class="sticky-note" style="--note-bg:' + escapeHtml(slot.bg) + ';--note-border:' + escapeHtml(slot.border) + ';">' +
+          '<article class="sticky-note" style="--note-bg:' + escapeHtml(slot.bg) + ';--note-border:' + escapeHtml(slot.border) + ';--note-accent:' + escapeHtml(slot.color) + ';">' +
             '<div class="sticky-meta">' +
               '<span class="sticky-tag"><span class="color-dot" style="background:' + escapeHtml(slot.color) + ';"></span>' + escapeHtml(slot.label) + '</span>' +
               '<span>' + escapeHtml(authorName) + ' · ' + Number(note.progress_pct || 0).toFixed(1) + '% · ' + escapeHtml(formatDate(note.created_at)) + '</span>' +
@@ -10883,7 +11177,7 @@
 
           const repCount = replies.filter((r) => r.note_id === n.note_id).length;
           return (
-            '<article class="sticky-note" style="--note-bg:' + escapeHtml(slot.bg) + ';--note-border:' + escapeHtml(slot.border) + ';">' +
+            '<article class="sticky-note" style="--note-bg:' + escapeHtml(slot.bg) + ';--note-border:' + escapeHtml(slot.border) + ';--note-accent:' + escapeHtml(slot.color) + ';">' +
               '<div class="sticky-meta">' +
                 '<span class="sticky-tag"><span class="color-dot" style="background:' + escapeHtml(slot.color) + ';"></span>' + escapeHtml(slot.label) + '</span>' +
                 '<span>' + escapeHtml(getAuthorDisplayName(n.autor, lib)) + ' · ' + targetPct.toFixed(1) + '%</span>' +
@@ -11733,6 +12027,101 @@
             ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
           }
           drawMemoryCardMotif(ctx, W, H, pad, theme);
+        }
+
+        if (note.is_closing_card) {
+          const cx = W / 2;
+          const coverW = state.memoryCardRatio === '9:16' ? 350 : 280;
+          const coverH = Math.round(coverW * 1.48);
+          const coverX = Math.round(cx - coverW / 2);
+          const coverY = pad + (state.memoryCardRatio === '9:16' ? 150 : 68);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = theme.muted;
+          ctx.font = '600 22px "DM Sans", sans-serif';
+          ctx.fillText('LIBRO TERMINADO  ·  IN-FOLIO', cx, coverY - 34);
+
+          const drawClosingRest = (coverImg) => {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.28)';
+            ctx.shadowBlur = 36;
+            ctx.shadowOffsetY = 18;
+            ctx.fillStyle = theme.panel;
+            ctx.fillRect(coverX, coverY, coverW, coverH);
+            ctx.restore();
+
+            if (coverImg) {
+              drawImageCover(ctx, coverImg, coverX, coverY, coverW, coverH);
+            } else {
+              ctx.fillStyle = theme.accent;
+              ctx.fillRect(coverX, coverY, coverW, coverH);
+              ctx.fillStyle = '#FBF8F1';
+              ctx.font = '600 28px "Cormorant Garamond", Georgia, serif';
+              ctx.fillText(decodeHtmlEntities(book.titulo || '').slice(0, 26), cx, coverY + coverH / 2);
+            }
+            ctx.strokeStyle = theme.border;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(coverX, coverY, coverW, coverH);
+
+            let cy = coverY + coverH + 62;
+            ctx.fillStyle = theme.ink;
+            ctx.font = fontPack.title;
+            const titleLines = wrapCanvasText(ctx, decodeHtmlEntities(book.titulo || 'Libro terminado'), W - pad * 2 - 120, 2);
+            titleLines.forEach((line) => {
+              ctx.fillText(line, cx, cy);
+              cy += 42;
+            });
+
+            ctx.fillStyle = theme.muted;
+            ctx.font = 'italic 400 27px "Newsreader", Georgia, serif';
+            ctx.fillText(book.autor || '', cx, cy + 4);
+            cy += 58;
+
+            ctx.fillStyle = theme.dark ? '#E4C684' : '#B5842D';
+            ctx.font = '400 44px Georgia, serif';
+            ctx.fillText(renderStarsText(note.rating || 5), cx, cy);
+            cy += 58;
+
+            if (note.note_text) {
+              ctx.fillStyle = theme.ink;
+              ctx.font = fontPack.quote;
+              const qLines = wrapCanvasText(ctx, '“' + note.note_text + '”', W - pad * 2 - 150, 5);
+              qLines.forEach((line) => {
+                ctx.fillText(line, cx, cy);
+                cy += fontPack.quoteLH;
+              });
+            }
+
+            const footY = H - pad - 86;
+            ctx.strokeStyle = theme.border;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(pad + 120, footY - 46);
+            ctx.lineTo(W - pad - 120, footY - 46);
+            ctx.stroke();
+
+            const readersTxt = (Array.isArray(note.readers_names) && note.readers_names.length)
+              ? ('Leído por ' + note.readers_names.join(' y '))
+              : ('Leído por ' + authorName);
+            const notesNum = Number(note.notes_count || 0);
+            const statsTxt = readersTxt + '  ·  ' + notesNum + (notesNum === 1 ? ' nota compartida' : ' notas compartidas');
+            ctx.fillStyle = theme.muted;
+            ctx.font = '500 23px "DM Sans", sans-serif';
+            ctx.fillText(statsTxt, cx, footY);
+            ctx.textAlign = 'left';
+          };
+
+          if (note.cover_url) {
+            const covEntry = getMemoryBgEntry(note.cover_url);
+            if (covEntry && covEntry.status === 'loaded') {
+              drawClosingRest(covEntry.img);
+            } else {
+              drawClosingRest(null);
+            }
+          } else {
+            drawClosingRest(null);
+          }
+          return;
         }
 
         const innerX = pad + (hasPngBg ? 64 : 72);
@@ -13130,7 +13519,7 @@
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.9.0';
+      const APP_VERSION = 'v3.10.0';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
@@ -13407,8 +13796,70 @@
           year: '1890',
           museum: 'Museo Van Gogh, Ámsterdam',
           story: 'Regalo de Vincent para el nacimiento de su sobrino: ramas de almendro en flor recortadas contra un cielo turquesa luminoso como símbolo de vida nueva.'
+        },
+        {
+          slug: 'repin-ivan-el-terrible.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Iv%C3%A1n_el_Terrible_y_su_hijo,_por_Ili%C3%A1_Repin.jpg?width=1080',
+          title: 'Iván el Terrible y su hijo',
+          artist: 'Iliá Repin',
+          year: '1885',
+          museum: 'Galería Tretiakov, Moscú',
+          story: 'Una de las obras más sobrecogedoras del realismo ruso: retrata el instante de horror y arrepentimiento del zar sosteniendo a su hijo herido, con una intensidad psicológica inolvidable.'
+        },
+        {
+          slug: 'vangogh-terraza-cafe.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vincent_Willem_van_Gogh_-_Cafe_Terrace_at_Night_(Yorck).jpg?width=1080',
+          title: 'Terraza de café por la noche',
+          artist: 'Vincent van Gogh',
+          year: '1888',
+          museum: 'Museo Kröller-Müller, Otterlo',
+          story: 'Pintada al aire libre en Arlés sin usar pintura negra: la luz cálida de los faroles del café dialoga con un cielo azul profundo salpicado de estrellas.'
+        },
+        {
+          slug: 'vangogh-cafe-nocturno.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vincent_Willem_van_Gogh_076.jpg?width=1080',
+          title: 'El café nocturno',
+          artist: 'Vincent van Gogh',
+          year: '1888',
+          museum: 'Galería de Arte de la Universidad de Yale',
+          story: 'Un interior vibrante de rojos y verdes intensos iluminado por lámparas con halos dorados: Van Gogh buscó plasmar la atmósfera melancólica de las noches largas.'
+        },
+        {
+          slug: 'monet-jardin-giverny.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_Jardin_%C3%A0_Sainte-Adresse.jpg?width=1080',
+          title: 'Jardín en Sainte-Adresse',
+          artist: 'Claude Monet',
+          year: '1867',
+          museum: 'Museo Metropolitano de Arte, Nueva York',
+          story: 'Un jardín costero lleno de flores luminosas frente al mar y veleros lejanos: una postal impresionista de luz veraniega, brisa y calma.'
+        },
+        {
+          slug: 'vangogh-lirios.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Irises-Vincent_van_Gogh.jpg?width=1080',
+          title: 'Lirios',
+          artist: 'Vincent van Gogh',
+          year: '1889',
+          museum: 'Museo J. Paul Getty, Los Ángeles',
+          story: 'Pintada en el jardín del asilo de Saint-Rémy, cada flor tiene un contorno y un gesto distinto, como un estudio botánico sereno influido por las estampas japonesas.'
         }
       ];
+
+      const BACKDROP_ARTWORK_SLUGS = [
+        'vangogh-almendro-flor.jpg',
+        'vangogh-terraza-cafe.jpg',
+        'vangogh-cafe-nocturno.jpg',
+        'monet-nenufares.jpg',
+        'monet-jardin-giverny.jpg',
+        'vangogh-lirios.jpg',
+        'vangogh-noche-estrellada.jpg',
+        'hokusai-gran-ola.jpg',
+        'bocklin-isla-muertos.jpg'
+      ];
+      function getBackdropArtworks() {
+        return BACKDROP_ARTWORK_SLUGS
+          .map((slug) => LOGIN_ARTWORKS.find((a) => a.slug === slug))
+          .filter(Boolean);
+      }
 
       const LAST_ARTWORK_STORAGE_KEY = 'in_folio_last_artwork_slug_v1';
       let activeArtworkIndex = 0;
@@ -14131,18 +14582,20 @@
       ];
 
       const MUSEUM_PORTRAITS = [
-        { id: 'mp_vermeer',    label: 'La perla',      slug: 'vermeer-joven-perla.jpg',     pos: '50% 24%' },
-        { id: 'mp_fragonard',  label: 'La lectora',    slug: 'fragonard-la-lectora.jpg',    pos: '52% 24%' },
-        { id: 'mp_friedrich',  label: 'Caminante',     slug: 'friedrich-caminante-nubes.jpg', pos: '50% 22%' },
-        { id: 'mp_caravaggio', label: 'Narciso',       slug: 'caravaggio-narciso.jpg',      pos: '50% 25%' },
-        { id: 'mp_sargent',    label: 'Madame X',      slug: 'sargent-madame-x.jpg',        pos: '50% 18%' },
-        { id: 'mp_ofelia',     label: 'Ofelia',        slug: 'waterhouse-ofelia.jpg',       pos: '52% 28%' },
-        { id: 'mp_rosa',       label: 'La rosa',       slug: 'waterhouse-alma-rosa.jpg',    pos: '48% 24%' },
-        { id: 'mp_cabanel',    label: 'Ángel caído',   slug: 'cabanel-angel-caido.jpg',     pos: '52% 22%' },
-        { id: 'mp_mucha',      label: 'La luna',       slug: 'mucha-la-luna.jpg',           pos: '50% 22%' },
-        { id: 'mp_leighton',   label: 'Espaldarazo',   slug: 'leighton-el-espaldarazo.jpg', pos: '46% 24%' },
-        { id: 'mp_klimt',      label: 'El beso',       slug: 'klimt-el-beso.jpg',           pos: '52% 20%' },
-        { id: 'mp_vangogh',    label: 'Estrellada',    slug: 'vangogh-noche-estrellada.jpg', pos: '55% 40%' }
+        { id: 'mp_vermeer',    label: 'La perla',        slug: 'vermeer-joven-perla.jpg',     pos: '50% 24%' },
+        { id: 'mp_repin',      label: 'Iván el Terrible', slug: 'repin-ivan-el-terrible.jpg',  pos: '46% 24%' },
+        { id: 'mp_goya_aq',    label: 'El aquelarre',    slug: 'goya-el-aquelarre.jpg',       pos: '50% 34%' },
+        { id: 'mp_goya_vu',    label: 'Vuelo de brujas', slug: 'goya-vuelo-de-brujas.jpg',    pos: '50% 28%' },
+        { id: 'mp_fragonard',  label: 'La lectora',      slug: 'fragonard-la-lectora.jpg',    pos: '52% 24%' },
+        { id: 'mp_friedrich',  label: 'Caminante',       slug: 'friedrich-caminante-nubes.jpg', pos: '50% 22%' },
+        { id: 'mp_caravaggio', label: 'Narciso',         slug: 'caravaggio-narciso.jpg',      pos: '50% 25%' },
+        { id: 'mp_sargent',    label: 'Madame X',        slug: 'sargent-madame-x.jpg',        pos: '50% 18%' },
+        { id: 'mp_ofelia',     label: 'Ofelia',          slug: 'waterhouse-ofelia.jpg',       pos: '52% 28%' },
+        { id: 'mp_rosa',       label: 'La rosa',         slug: 'waterhouse-alma-rosa.jpg',    pos: '48% 24%' },
+        { id: 'mp_cabanel',    label: 'Ángel caído',     slug: 'cabanel-angel-caido.jpg',     pos: '52% 22%' },
+        { id: 'mp_mucha',      label: 'La luna',         slug: 'mucha-la-luna.jpg',           pos: '50% 22%' },
+        { id: 'mp_leighton',   label: 'Espaldarazo',     slug: 'leighton-el-espaldarazo.jpg', pos: '46% 24%' },
+        { id: 'mp_klimt',      label: 'El beso',         slug: 'klimt-el-beso.jpg',           pos: '52% 20%' }
       ];
 
       const MUSEUM_CAMEOS = [
@@ -14282,6 +14735,24 @@
       function renderAvatarStudio() {
         if ($('avatar-studio-stage')) {
           $('avatar-studio-stage').innerHTML = buildInkAvatarSvg(draftAvatarCfg);
+        }
+        const storyBox = $('museum-portrait-story-card');
+        if (storyBox) {
+          const mp = MUSEUM_PORTRAITS.find((p) => p.id === draftAvatarCfg.portraitId);
+          const art = mp ? LOGIN_ARTWORKS.find((a) => a.slug === mp.slug) : null;
+          if (art) {
+            storyBox.classList.remove('hidden');
+            storyBox.innerHTML =
+              '<div class="museum-story-head">' +
+                '<p class="museum-story-title">' + escapeHtml(art.title) + '</p>' +
+                '<span class="museum-story-meta">' + escapeHtml(art.artist) + ' · ' + escapeHtml(art.year) + '</span>' +
+              '</div>' +
+              '<p class="museum-story-museum">' + escapeHtml(art.museum) + '</p>' +
+              '<p class="museum-story-text">' + escapeHtml(art.story) + '</p>';
+          } else {
+            storyBox.classList.add('hidden');
+            storyBox.innerHTML = '';
+          }
         }
         if ($('museum-portraits-grid')) {
           $('museum-portraits-grid').innerHTML = MUSEUM_PORTRAITS.map((mp) => {
@@ -14617,12 +15088,13 @@
         const rotOn = Boolean(isOn && getSavedArtBgRotate());
         if ($('art-bg-rotate-row')) $('art-bg-rotate-row').classList.toggle('hidden', !isOn);
         if ($('toggle-art-bg-rotate')) $('toggle-art-bg-rotate').checked = getSavedArtBgRotate();
-        if (rotOn && LOGIN_ARTWORKS.length > 1) {
+        const bgPool = getBackdropArtworks();
+        if (rotOn && bgPool.length > 1) {
           artBgRotateTimer = setInterval(() => {
             if (document.hidden || !getSavedArtBgEnabled() || !getSavedArtBgRotate()) return;
             const cur = getSavedArtBgArtwork();
-            const idx = cur ? LOGIN_ARTWORKS.findIndex((a) => a.slug === cur.slug) : -1;
-            const next = LOGIN_ARTWORKS[(idx + 1) % LOGIN_ARTWORKS.length];
+            const idx = cur ? bgPool.findIndex((a) => a.slug === cur.slug) : -1;
+            const next = bgPool[(idx + 1) % bgPool.length];
             applyAppArtBackdrop(true, next);
           }, 240000);
         }
@@ -14633,15 +15105,16 @@
       }
 
       function getSavedArtBgArtwork() {
-        if (!Array.isArray(LOGIN_ARTWORKS) || !LOGIN_ARTWORKS.length) return null;
+        const bgPool = getBackdropArtworks();
+        if (!bgPool.length) return null;
         try {
           const slug = localStorage.getItem(ART_BG_SLUG_KEY);
           if (slug) {
-            const found = LOGIN_ARTWORKS.find((a) => a.slug === slug);
+            const found = bgPool.find((a) => a.slug === slug);
             if (found) return found;
           }
         } catch (_) {}
-        return LOGIN_ARTWORKS[0];
+        return bgPool[0];
       }
 
       function applyAppArtBackdrop(enabled, artworkObj) {
@@ -14686,9 +15159,10 @@
       if ($('toggle-art-bg')) {
         $('toggle-art-bg').addEventListener('change', (ev) => {
           const on = Boolean(ev.target.checked);
+          const bgPool = getBackdropArtworks();
           let art = getSavedArtBgArtwork();
-          if (on && !localStorage.getItem(ART_BG_SLUG_KEY) && LOGIN_ARTWORKS.length) {
-            art = LOGIN_ARTWORKS[Math.floor(Math.random() * LOGIN_ARTWORKS.length)];
+          if (on && !localStorage.getItem(ART_BG_SLUG_KEY) && bgPool.length) {
+            art = bgPool[Math.floor(Math.random() * bgPool.length)];
           }
           applyAppArtBackdrop(on, art);
         });
@@ -14696,27 +15170,29 @@
 
       if ($('btn-cycle-art-bg')) {
         $('btn-cycle-art-bg').addEventListener('click', () => {
-          if (!LOGIN_ARTWORKS.length) return;
+          const bgPool = getBackdropArtworks();
+          if (!bgPool.length) return;
           const cur = getSavedArtBgArtwork();
-          const idx = cur ? LOGIN_ARTWORKS.findIndex((a) => a.slug === cur.slug) : -1;
-          const next = LOGIN_ARTWORKS[(idx + 1) % LOGIN_ARTWORKS.length];
+          const idx = cur ? bgPool.findIndex((a) => a.slug === cur.slug) : -1;
+          const next = bgPool[(idx + 1) % bgPool.length];
           applyAppArtBackdrop(true, next);
         });
       }
 
       function renderArtBgGallery(isOn, activeArt) {
         const slot = $('art-bg-gallery-slot');
-        if (!slot || !Array.isArray(LOGIN_ARTWORKS) || !LOGIN_ARTWORKS.length) return;
+        const bgPool = getBackdropArtworks();
+        if (!slot || !bgPool.length) return;
         let wrap = slot.querySelector('.art-bg-gallery-wrap');
         if (!wrap) {
           wrap = document.createElement('div');
           wrap.className = 'art-bg-gallery-wrap';
           const hint = document.createElement('p');
           hint.className = 'art-bg-gallery-hint';
-          hint.textContent = 'Catálogo de 18 obras · difuminado suave en Libros y nítido en Repisas:';
+          hint.textContent = 'Paisajes, flores y cafés (9 obras) · difuminado en Libros y nítido en Repisas:';
           const grid = document.createElement('div');
           grid.className = 'art-bg-gallery-grid';
-          LOGIN_ARTWORKS.forEach((item) => {
+          bgPool.forEach((item) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'art-bg-thumb';
@@ -14765,10 +15241,11 @@
       }
 
       const initArtOn = getSavedArtBgEnabled();
+      const initBgPool = getBackdropArtworks();
       let initArtObj = getSavedArtBgArtwork();
-      if (initArtOn && getSavedArtBgRotate() && LOGIN_ARTWORKS.length > 1) {
-        const curIdx = initArtObj ? LOGIN_ARTWORKS.findIndex((a) => a.slug === initArtObj.slug) : -1;
-        initArtObj = LOGIN_ARTWORKS[(curIdx + 1) % LOGIN_ARTWORKS.length];
+      if (initArtOn && getSavedArtBgRotate() && initBgPool.length > 1) {
+        const curIdx = initArtObj ? initBgPool.findIndex((a) => a.slug === initArtObj.slug) : -1;
+        initArtObj = initBgPool[(curIdx + 1) % initBgPool.length];
       }
       applyAppArtBackdrop(initArtOn, initArtObj);
       refreshAllAvatarBadges();
