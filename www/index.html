@@ -7739,7 +7739,7 @@ body.lc-capacitor-native .reader-footer {
         </nav>
 
         <div class="topbar-actions">
-          <button id="btn-open-upload-book" type="button" class="topbar-icon-btn" title="Subir libro (.epub)" aria-label="Subir libro">
+          <button id="btn-open-upload-book" type="button" class="topbar-icon-btn hidden" style="display:none !important;" title="Subir libro (.epub)" aria-label="Subir libro">
             <svg class="icon-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
           <button id="btn-topbar-streak" type="button" class="topbar-streak-btn" title="Tu racha de lectura" aria-label="Racha de lectura">
@@ -7789,6 +7789,12 @@ body.lc-capacitor-native .reader-footer {
             <button type="button" class="dropdown-item" data-gear-sort="progress"><span>Progreso</span></button>
             <div id="gear-admin-section" class="hidden">
               <div class="dropdown-divider"></div>
+              <button id="gear-admin-upload-book" type="button" class="dropdown-item">
+                <span class="dropdown-item-left">
+                  <svg class="icon-svg" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Subir libro (.epub)</span>
+                </span>
+              </button>
               <button id="gear-admin-libraries" type="button" class="dropdown-item">
                 <span class="dropdown-item-left">
                   <svg class="icon-svg" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -9145,10 +9151,70 @@ body.lc-capacitor-native .reader-footer {
         }
       }
 
-      async function saveBookOffline(book) {
-        const res = await fetch(book.epub_path);
-        if (!res.ok) throw new Error('No se pudo descargar el EPUB para guardarlo offline.');
-        const buffer = await res.arrayBuffer();
+      function getRepoInfo() {
+        const rc = (state && state.repoConfig) || {};
+        return {
+          owner: String(rc.owner || 'PoisonedIsa').trim(),
+          repo: String(rc.repo || 'libreria-compartida').trim(),
+          branch: String(rc.branch || 'main').trim()
+        };
+      }
+
+      function resolveRepoAssetUrl(rawPath) {
+        const p = String(rawPath || '').trim();
+        if (!p) return '';
+        if (/^(https?:|data:|blob:)/i.test(p)) return p;
+        const clean = p.replace(/^\.?\/+/, '');
+        const info = getRepoInfo();
+        const pagesBase = 'https://' + info.owner.toLowerCase() + '.github.io/' + info.repo + '/';
+        if (typeof isCapacitorNative === 'function' && isCapacitorNative()) {
+          return pagesBase + encodeURI(clean);
+        }
+        return p;
+      }
+
+      function resolveRawGithubUrl(rawPath) {
+        const p = String(rawPath || '').trim();
+        if (!p) return '';
+        if (/^(https?:|data:|blob:)/i.test(p)) return p;
+        const clean = p.replace(/^\.?\/+/, '');
+        const info = getRepoInfo();
+        return 'https://raw.githubusercontent.com/' + info.owner + '/' + info.repo + '/' + info.branch + '/' + encodeURI(clean);
+      }
+
+      async function fetchWithTimeout(url, ms) {
+        const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, ms || 25000) : null;
+        try {
+          return await fetch(url, ctrl ? { signal: ctrl.signal, cache: 'no-cache' } : { cache: 'no-cache' });
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      async function fetchEpubArrayBuffer(rawPath) {
+        const candidates = [];
+        const primary = resolveRepoAssetUrl(rawPath);
+        const fallback = resolveRawGithubUrl(rawPath);
+        if (primary) candidates.push(primary);
+        if (fallback && fallback !== primary) candidates.push(fallback);
+        let lastErr = null;
+        for (let i = 0; i < candidates.length; i++) {
+          try {
+            const res = await fetchWithTimeout(candidates[i], 28000);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const buf = await res.arrayBuffer();
+            if (!buf || buf.byteLength < 100) throw new Error('Archivo EPUB vacío o incompleto.');
+            return buf;
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        throw lastErr || new Error('No se pudo descargar el EPUB.');
+      }
+
+      async function saveEpubBufferToOfflineDb(book, buffer, silentRerender) {
+        if (!book || !book.book_id || !buffer) return;
         const db = await openOfflineDb();
         await new Promise((resolve, reject) => {
           const tx = db.transaction(OFFLINE_STORE, 'readwrite');
@@ -9162,7 +9228,12 @@ body.lc-capacitor-native .reader-footer {
           tx.onerror = () => reject(tx.error || new Error('No se pudo guardar la copia offline.'));
         });
         state.offlineBookIds.add(book.book_id);
-        renderBookshelf();
+        if (!silentRerender && typeof renderBookshelf === 'function') renderBookshelf();
+      }
+
+      async function saveBookOffline(book) {
+        const buffer = await fetchEpubArrayBuffer(book.epub_path);
+        await saveEpubBufferToOfflineDb(book, buffer, false);
       }
 
       async function removeBookOffline(bookId) {
@@ -9220,14 +9291,34 @@ body.lc-capacitor-native .reader-footer {
           isInvite ? 'Conectando por invitación…' : 'Iniciando sesión…',
           isInvite ? 'Entrando sin escribir el PIN' : 'Verificando tu acceso'
         );
+        const authCacheKey = 'lc_auth_cache_' + cleanPin;
+        let bootedOffline = false;
         try {
-          const data = await apiGet({ action: 'auth_check', pin: cleanPin });
+          let data = null;
+          try {
+            data = await apiGet({ action: 'auth_check', pin: cleanPin });
+            writeLocalCache(authCacheKey, data);
+          } catch (netErr) {
+            const cachedAuth = readLocalCache(authCacheKey);
+            const isAuthRejected = netErr && /PIN|incorrecto|inválido|autorizado|FORBIDDEN|UNAUTHORIZED/i.test(String(netErr.message || ''));
+            if (cachedAuth && !isAuthRejected) {
+              data = cachedAuth;
+              bootedOffline = true;
+            } else {
+              throw netErr;
+            }
+          }
           state.pin = cleanPin;
           state.role = data.role;
           state.isAdmin = Boolean(data.is_admin);
           state.libraries = data.libraries || [];
           state.archivedLibraries = data.archived_libraries || [];
-          if (data.repo_config) state.repoConfig = data.repo_config;
+          if (data.repo_config) {
+            state.repoConfig = data.repo_config;
+            if (state.isAdmin && data.repo_config.github_token && String(data.repo_config.github_token).trim().length > 10) {
+              try { localStorage.setItem(GH_TOKEN_STORAGE_KEY, String(data.repo_config.github_token).trim()); } catch (_) {}
+            }
+          }
           state.offlineBookIds = await listOfflineBookIds();
 
           const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
@@ -9266,6 +9357,11 @@ body.lc-capacitor-native .reader-footer {
 
           if (isInvite) {
             showToast('Conectado por invitación a ' + (activeLibObj ? activeLibObj.nombre : 'tu biblioteca') + '.');
+          } else if (bootedOffline) {
+            showToast('Modo sin conexión: tus libros guardados están listos.');
+          }
+          if (!bootedOffline && typeof flushOfflineQueue === 'function') {
+            setTimeout(() => { flushOfflineQueue(true); }, 1200);
           }
 
           if (deepBookId) {
@@ -9297,7 +9393,7 @@ body.lc-capacitor-native .reader-footer {
           setLoginLoading(false);
           if (!silent) {
             $('login-error').textContent = err.message;
-          } else {
+          } else if (err && /PIN|incorrecto|inválido|autorizado/i.test(String(err.message || ''))) {
             localStorage.removeItem(SESSION_KEY);
           }
         } finally {
@@ -9932,8 +10028,9 @@ body.lc-capacitor-native .reader-footer {
             '<span class="fallback-author">' + escapeHtml(book.autor || 'Autor desconocido') + '</span>' +
           '</div>';
         if (!book.cover_path) return fallback;
+        const resolvedCover = resolveRepoAssetUrl(book.cover_path);
         return (
-          '<img class="book-cover-img" src="' + escapeHtml(book.cover_path) + '" alt="Portada de ' + escapeHtml(book.titulo) + '" loading="lazy" ' +
+          '<img class="book-cover-img" src="' + escapeHtml(resolvedCover) + '" alt="Portada de ' + escapeHtml(book.titulo) + '" loading="lazy" ' +
           'onerror="this.replaceWith(this.nextElementSibling.content.cloneNode(true))" />' +
           '<template>' + fallback + '</template>'
         );
@@ -11138,8 +11235,15 @@ body.lc-capacitor-native .reader-footer {
         $('epub-viewer').innerHTML = '';
 
         try {
-          const offlineBuf = await getOfflineEpubBuffer(book.book_id);
-          state.epubBook = offlineBuf ? window.ePub(offlineBuf) : window.ePub(book.epub_path);
+          let epubBuffer = await getOfflineEpubBuffer(book.book_id);
+          if (!epubBuffer) {
+            showBookLoadingOverlay(book, 'Descargando libro...');
+            epubBuffer = await fetchEpubArrayBuffer(book.epub_path);
+            // Guardar automáticamente copia offline en segundo plano para futuras lecturas sin internet
+            saveEpubBufferToOfflineDb(book, epubBuffer, true).catch(() => {});
+          }
+          showBookLoadingOverlay(book, 'Preparando páginas...');
+          state.epubBook = window.ePub(epubBuffer);
           const nav = await state.epubBook.loaded.navigation;
           state.tocItems = flattenToc(nav && nav.toc ? nav.toc : []);
           renderToc();
@@ -11667,6 +11771,98 @@ body.lc-capacitor-native .reader-footer {
         }
       }
 
+      const OFFLINE_QUEUE_KEY = 'lc_offline_sync_queue_v1';
+      let isFlushingOfflineQueue = false;
+
+      function readOfflineQueue() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || '[]');
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+
+      function writeOfflineQueue(arr) {
+        try { localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(arr || [])); } catch (e) {}
+      }
+
+      function enqueueOfflineOp(op) {
+        const q = readOfflineQueue();
+        if (op.action === 'update_progress') {
+          const idx = q.findIndex((x) => x.action === 'update_progress' && x.book_id === op.book_id);
+          if (idx !== -1) {
+            q[idx].progress_pct = Math.max(Number(q[idx].progress_pct) || 0, Number(op.progress_pct) || 0);
+            q[idx].queued_at = new Date().toISOString();
+          } else {
+            q.push(Object.assign({ queued_at: new Date().toISOString() }, op));
+          }
+        } else {
+          q.push(Object.assign({ queued_at: new Date().toISOString() }, op));
+        }
+        writeOfflineQueue(q);
+      }
+
+      async function flushOfflineQueue(silent) {
+        if (isFlushingOfflineQueue || !state.pin) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+        const q = readOfflineQueue();
+        if (!q.length) return;
+        isFlushingOfflineQueue = true;
+        let syncedCount = 0;
+        const remaining = [];
+        let stopForNetwork = false;
+        try {
+          for (let i = 0; i < q.length; i++) {
+            const item = q[i];
+            if (stopForNetwork) {
+              remaining.push(item);
+              continue;
+            }
+            const payload = Object.assign({}, item);
+            delete payload.queued_at;
+            try {
+              const res = await apiPost(payload);
+              syncedCount++;
+              // Limpiar marca _pending si coincide con el libro abierto
+              if (state.selectedBook && state.bookData && String(state.selectedBook.book_id) === String(item.book_id)) {
+                if (item.action === 'add_note' && item.note_id) {
+                  const nIdx = (state.bookData.notes || []).findIndex((n) => n.note_id === item.note_id);
+                  if (nIdx !== -1) {
+                    if (res && res.note) state.bookData.notes[nIdx] = res.note;
+                    else delete state.bookData.notes[nIdx]._pending;
+                  }
+                } else if (item.action === 'add_reply' && item.reply_id) {
+                  const rIdx = (state.bookData.replies || []).findIndex((r) => r.reply_id === item.reply_id);
+                  if (rIdx !== -1) {
+                    if (res && res.reply) state.bookData.replies[rIdx] = res.reply;
+                    else delete state.bookData.replies[rIdx]._pending;
+                  }
+                }
+              }
+            } catch (err) {
+              remaining.push(item);
+              stopForNetwork = true;
+            }
+          }
+          writeOfflineQueue(remaining);
+          if (syncedCount > 0) {
+            if (state.selectedBook && state.bookData) {
+              writeLocalCache('lc_bookdata_' + state.selectedBook.book_id + '_' + state.role, state.bookData);
+              if (typeof renderNotebookList === 'function') renderNotebookList();
+              if (typeof paintVisibleNoteHighlights === 'function') paintVisibleNoteHighlights();
+              if ($('reader-sync-status')) $('reader-sync-status').textContent = remaining.length ? 'Pendiente de subir' : 'Sincronizado';
+            }
+            if (typeof loadActivityHub === 'function') loadActivityHub(true);
+            showToast('Se sincronizaron ' + syncedCount + ' cambio(s) guardado(s) sin conexión.');
+          }
+        } finally {
+          isFlushingOfflineQueue = false;
+        }
+      }
+
+      window.addEventListener('online', () => {
+        flushOfflineQueue(false);
+      });
+
       async function syncReaderProgress(pct) {
         if (!state.selectedBook || pct <= state.lastSavedPct) return;
         $('reader-sync-status').textContent = 'Guardando progreso...';
@@ -11697,7 +11893,20 @@ body.lc-capacitor-native .reader-footer {
             showToast('Desbloqueaste ' + (nextCount - prevCount) + ' nota(s) en este tramo.');
           }
         } catch (err) {
-          $('reader-sync-status').textContent = 'Sin conexión';
+          state.lastSavedPct = Math.max(Number(state.lastSavedPct) || 0, pct);
+          if (state.selectedBook) {
+            state.selectedBook.my_progress = Math.max(Number(state.selectedBook.my_progress) || 0, pct);
+            enqueueOfflineOp({
+              action: 'update_progress',
+              book_id: state.selectedBook.book_id,
+              progress_pct: pct
+            });
+            if (state.bookData) {
+              state.bookData.user_progress = state.selectedBook.my_progress;
+              writeLocalCache('lc_bookdata_' + state.selectedBook.book_id + '_' + state.role, state.bookData);
+            }
+          }
+          $('reader-sync-status').textContent = 'Pendiente de subir';
         }
       }
 
@@ -12051,15 +12260,27 @@ body.lc-capacitor-native .reader-footer {
           loadActivityHub(true);
           showToast('Nota guardada.');
         } catch (err) {
+          enqueueOfflineOp({
+            action: 'add_note',
+            note_id: tempId,
+            book_id: bookId,
+            quote_text: sel.quoteText,
+            context_snippet: sel.contextSnippet,
+            note_text: noteText,
+            tag: chosen.label,
+            color: storedColor,
+            image_data: '',
+            progress_pct: pct,
+            chapter_title: chapTitle,
+            epub_cfi: sel.cfiRange
+          });
           if (state.bookData) {
-            const idx = state.bookData.notes.findIndex((n) => n.note_id === tempId);
-            if (idx !== -1) state.bookData.notes.splice(idx, 1);
-            updateReaderNotesCountUI();
-            renderToc();
+            writeLocalCache('lc_bookdata_' + bookId + '_' + state.role, state.bookData);
             renderNotebookList();
             paintVisibleNoteHighlights();
           }
-          showToast(err.message || 'No se pudo guardar la nota.');
+          if ($('reader-sync-status')) $('reader-sync-status').textContent = 'Pendiente de subir';
+          showToast('Nota guardada en el teléfono · se subirá al volver internet.');
         }
       }
 
@@ -12439,15 +12660,21 @@ body.lc-capacitor-native .reader-footer {
             loadActivityHub(true);
             showToast('Respuesta guardada.');
           } catch (err) {
+            enqueueOfflineOp({
+              action: 'add_reply',
+              reply_id: tempRepId,
+              note_id: note.note_id,
+              book_id: note.book_id,
+              reply_text: text
+            });
             if (state.bookData) {
-              const idx = state.bookData.replies.findIndex((r) => r.reply_id === tempRepId);
-              if (idx !== -1) state.bookData.replies.splice(idx, 1);
+              writeLocalCache('lc_bookdata_' + note.book_id + '_' + state.role, state.bookData);
             }
             if ($('note-thread-dialog').open && state.activeThreadNoteId === note.note_id) {
               openNoteThreadDialog(note);
             }
             renderNotebookList();
-            showToast(err.message || 'No se pudo enviar la respuesta.');
+            showToast('Respuesta guardada en el teléfono · se subirá al volver internet.');
           }
         });
       }
@@ -15193,7 +15420,7 @@ body.lc-capacitor-native .reader-footer {
       // ======================================================================
       // NOTIFICACIONES WEB PUSH (ONESIGNAL v16 — SIN SPOILERS)
       // ======================================================================
-      const APP_VERSION = 'v3.13.1';
+      const APP_VERSION = 'v3.14.0';
       if ($('app-version-badge')) $('app-version-badge').textContent = APP_VERSION;
 
       const ONESIGNAL_APP_ID = '7b301530-0da7-4d20-80c0-569a97b6bf36';
@@ -15352,7 +15579,7 @@ body.lc-capacitor-native .reader-footer {
               } else {
                 lastBackTs = now;
                 if (typeof showToast === 'function') {
-                  showToast('Presiona atrás de nuevo para salir de In-Folio');
+                  showToast('Pulsa atrás otra vez para salir');
                 }
               }
             });
@@ -15372,10 +15599,67 @@ body.lc-capacitor-native .reader-footer {
           await updatePushGearLabel();
           await syncOneSignalTags();
 
+          // Al volver a primer plano en Android, intentar subir cola offline pendiente
+          try {
+            const capAppRes = (bridge && bridge.App) ||
+              (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App);
+            if (capAppRes && typeof capAppRes.addListener === 'function') {
+              capAppRes.addListener('appStateChange', (st) => {
+                if (st && st.isActive && typeof flushOfflineQueue === 'function') {
+                  flushOfflineQueue(true);
+                }
+              });
+            }
+          } catch (_) {}
+
           if (OS.Notifications && typeof OS.Notifications.addPermissionObserver === 'function') {
             OS.Notifications.addPermissionObserver((granted) => {
               updatePushGearLabel(Boolean(granted));
               if (granted) syncOneSignalTags();
+            });
+          }
+
+          // Deep-link nativo: abrir biblioteca, libro y nota al tocar una notificación
+          if (OS.Notifications && typeof OS.Notifications.addClickListener === 'function') {
+            OS.Notifications.addClickListener((event) => {
+              try {
+                const notif = (event && event.notification) || {};
+                const data = notif.additionalData || notif.data || {};
+                const targetLibId = String(data.library_id || '').trim();
+                const targetBookId = String(data.book_id || '').trim();
+                const targetNoteId = String(data.note_id || '').trim();
+                if (!targetLibId && !targetBookId) return;
+                setTimeout(async () => {
+                  try {
+                    if (!state.pin) return;
+                    if (targetLibId && state.activeLibraryId !== targetLibId) {
+                      const hasLib = (state.libraries || []).some((l) => String(l.library_id) === targetLibId);
+                      if (hasLib) {
+                        state.activeLibraryId = targetLibId;
+                        await loadBooks();
+                      }
+                    }
+                    if (targetBookId) {
+                      const targetBook = (state.books || []).find((b) => String(b.book_id) === targetBookId);
+                      if (targetBook) {
+                        await openReader(targetBook);
+                        if (targetNoteId && state.bookData) {
+                          const matchedNote = (state.bookData.notes || []).find((n) => String(n.note_id) === targetNoteId);
+                          if (matchedNote) {
+                            openNoteThreadDialog(matchedNote);
+                          } else {
+                            const lockedMatch = (state.bookData.locked_stubs || []).find((s) => String(s.note_id) === targetNoteId);
+                            openNotebookDrawer();
+                            if (lockedMatch) {
+                              showToast('Nota bloqueada hasta el ' + Math.round(Number(lockedMatch.progress_pct) || 0) + '%.');
+                            }
+                          }
+                        }
+                      }
+                    }
+                  } catch (_) {}
+                }, 450);
+              } catch (_) {}
             });
           }
         } catch (e) {
@@ -16329,7 +16613,17 @@ body.lc-capacitor-native .reader-footer {
       }
 
       if ($('btn-open-upload-book')) {
-        $('btn-open-upload-book').addEventListener('click', openUploadBookDialog);
+        $('btn-open-upload-book').addEventListener('click', () => {
+          if (!state.isAdmin) return;
+          openUploadBookDialog();
+        });
+      }
+      if ($('gear-admin-upload-book')) {
+        $('gear-admin-upload-book').addEventListener('click', () => {
+          closeAllDropdowns();
+          if (!state.isAdmin) return;
+          openUploadBookDialog();
+        });
       }
       if ($('upload-epub-file')) {
         $('upload-epub-file').addEventListener('change', handleEpubFileSelected);
