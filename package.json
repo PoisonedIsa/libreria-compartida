@@ -1,6 +1,6 @@
 {
   "name": "in-folio-android",
-  "version": "3.13.1",
+  "version": "3.14.0",
   "private": true,
   "description": "In-Folio — Librería Editorial (App Android nativa con Capacitor 7 + OneSignal Push)",
   "scripts": {
