@@ -1,0 +1,26 @@
+{
+  "name": "in-folio-android",
+  "version": "3.13.1",
+  "private": true,
+  "description": "In-Folio — Librería Editorial (App Android nativa con Capacitor 7 + OneSignal Push)",
+  "scripts": {
+    "build:bridge": "esbuild src/capacitor-bridge.js --bundle --platform=browser --format=iife --outfile=www/capacitor-bridge.js",
+    "sync:assets": "node scripts/sync-assets.mjs && npm run build:bridge",
+    "android:icons": "node scripts/setup-android-icons.mjs",
+    "android:firebase": "node scripts/setup-firebase.mjs",
+    "android:prepare": "npm run sync:assets && npx cap sync android && npm run android:icons && npm run android:firebase",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0",
+    "@onesignal/capacitor-plugin": "^1.3.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "esbuild": "^0.24.2"
+  }
+}
